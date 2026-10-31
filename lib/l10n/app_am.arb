@@ -282,5 +282,10 @@
 "premiumWindowExpired": "የክፍያ ጊዜው አልፏል።",
 "premiumTryAgain": "እንደገና ይሞክሩ",
 "premiumChooseAnotherPlan": "ሌላ እቅድ ይምረጡ",
-"premiumClose": "ዝጋ"
+"premiumClose": "ዝጋ",
+"limitToMyArea": "ምላሾችን በአካባቢዬ ብቻ ገድብ",
+  "limitToMyAreaHint": "ከዚህ ቦታ ~50 ኪሜ ርቀት ውስጥ ያሉ ሰዎች ብቻ ምላሽ መስጠት ይችላሉ።",
+  "locationRequiredToReply": "ይህ ጥያቄ ለተወሰነ አካባቢ ብቻ ተገድቧል። ለመመለስ እባክዎ የአካባቢ ተደራሽነትን ያንቁ።",
+  "locationWillBeShared": "ግምታዊው አካባቢዎ በአቅራቢያዎ መሆንዎን ለማረጋገጥ ለጠያቂው ይጋራል።",
+  "loadMore": "ተጨማሪ ጫን"
 }

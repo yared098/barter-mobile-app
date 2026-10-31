@@ -852,4 +852,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumClose => 'Close';
+
+  @override
+  String get limitToMyArea => 'Limit replies to my area';
+
+  @override
+  String get limitToMyAreaHint =>
+      'Only people within ~50 km of this location will be able to reply.';
+
+  @override
+  String get locationRequiredToReply =>
+      'This request is limited to a specific area. Please enable location access to reply.';
+
+  @override
+  String get locationWillBeShared =>
+      'Your approximate location will be shared with the requester so they can verify you\'re nearby.';
+
+  @override
+  String get loadMore => 'Load more';
 }

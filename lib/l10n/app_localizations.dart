@@ -1633,6 +1633,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get premiumClose;
+
+  /// No description provided for @limitToMyArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit replies to my area'**
+  String get limitToMyArea;
+
+  /// No description provided for @limitToMyAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people within ~50 km of this location will be able to reply.'**
+  String get limitToMyAreaHint;
+
+  /// No description provided for @locationRequiredToReply.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is limited to a specific area. Please enable location access to reply.'**
+  String get locationRequiredToReply;
+
+  /// No description provided for @locationWillBeShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Your approximate location will be shared with the requester so they can verify you\'re nearby.'**
+  String get locationWillBeShared;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
 }
 
 class _AppLocalizationsDelegate

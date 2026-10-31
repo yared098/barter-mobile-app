@@ -361,31 +361,37 @@ class ApiService {
     return false;
   }
 
-  // ─────────────────────────── GENERIC HELPERS ───────────────────────────
+    // ⭐ stringify any query value so Uri.replace won't blow up on int/double/bool
+  Map<String, String>? _stringifyQuery(Map<String, dynamic>? q) {
+    if (q == null) return null;
+    return q.map((k, v) => MapEntry(k, v.toString()));
+  }
 
   Future<Map<String, dynamic>> get(
     String path, {
-    Map<String, String>? query,
+    Map<String, dynamic>? query,
     Duration timeout = const Duration(seconds: 20),
   }) =>
       _safe(() async {
         final uri = Uri.parse('${AppConfig.apiBaseUrl}$path')
-            .replace(queryParameters: query);
+            .replace(queryParameters: _stringifyQuery(query));   // ← fixed
         final res = await http.get(uri, headers: _headers).timeout(timeout);
         return _parse(res);
       });
 
   Future<List<dynamic>> getList(
     String path, {
-    Map<String, String>? query,
+    Map<String, dynamic>? query,
     Duration timeout = const Duration(seconds: 20),
   }) =>
       _safe(() async {
         final uri = Uri.parse('${AppConfig.apiBaseUrl}$path')
-            .replace(queryParameters: query);
+            .replace(queryParameters: _stringifyQuery(query));   // ← fixed
         final res = await http.get(uri, headers: _headers).timeout(timeout);
         return _parseList(res);
       });
+
+  // ─────────────────────────── GENERIC HELPERS ───────────────────────────
 
   Future<Map<String, dynamic>> post(
     String path, {

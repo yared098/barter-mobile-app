@@ -838,4 +838,22 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get premiumClose => 'ዝጋ';
+
+  @override
+  String get limitToMyArea => 'ምላሾችን በአካባቢዬ ብቻ ገድብ';
+
+  @override
+  String get limitToMyAreaHint =>
+      'ከዚህ ቦታ ~50 ኪሜ ርቀት ውስጥ ያሉ ሰዎች ብቻ ምላሽ መስጠት ይችላሉ።';
+
+  @override
+  String get locationRequiredToReply =>
+      'ይህ ጥያቄ ለተወሰነ አካባቢ ብቻ ተገድቧል። ለመመለስ እባክዎ የአካባቢ ተደራሽነትን ያንቁ።';
+
+  @override
+  String get locationWillBeShared =>
+      'ግምታዊው አካባቢዎ በአቅራቢያዎ መሆንዎን ለማረጋገጥ ለጠያቂው ይጋራል።';
+
+  @override
+  String get loadMore => 'ተጨማሪ ጫን';
 }

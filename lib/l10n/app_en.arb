@@ -521,5 +521,11 @@
 "premiumWindowExpired": "The payment window has expired.",
 "premiumTryAgain": "Try again",
 "premiumChooseAnotherPlan": "Choose another plan",
-"premiumClose": "Close"
+"premiumClose": "Close",
+
+"limitToMyArea": "Limit replies to my area",
+"limitToMyAreaHint": "Only people within ~50 km of this location will be able to reply.",
+"locationRequiredToReply": "This request is limited to a specific area. Please enable location access to reply.",
+"locationWillBeShared": "Your approximate location will be shared with the requester so they can verify you're nearby.",
+"loadMore": "Load more"
 }
