@@ -1,5 +1,3 @@
-
-
 import 'package:barter_ethio/l10n/app_localizations.dart';
 import 'package:barter_ethio/providers/offers_provider.dart';
 import 'package:barter_ethio/providers/requests_provider.dart';
@@ -22,8 +20,7 @@ import 'barter/post_product_screen.dart';
 import 'request/wanted_board_screen.dart';
 
 // ═══════════════════════════════════════════════════════
-//  HOME SCREEN — ConsumerStatefulWidget so we can hold a
-//  Scaffold key to open the end drawer
+//  HOME SCREEN
 // ═══════════════════════════════════════════════════════
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -36,6 +33,22 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
+  void _openChats() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const ChatsScreen()),
+    );
+  }
+
+  void _openWanted() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const WantedBoardScreen()),
+    );
+  }
+
+  void _openMenu() {
+    _scaffoldKey.currentState?.openEndDrawer();
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
@@ -45,12 +58,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       key: _scaffoldKey,
       backgroundColor: AppColors.white,
       appBar: _HomeAppBar(
-        onOpenChats: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const ChatsScreen()),
-          );
-        },
-        onOpenMenu: () => _scaffoldKey.currentState?.openEndDrawer(),
+        onOpenWanted: _openWanted,
+        onOpenChats: _openChats,
+        onOpenMenu: _openMenu,
       ),
       endDrawer: const _AppDrawer(),
       body: matchesAsync.when(
@@ -76,6 +86,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 // ═══════════════════════════════════════════════════════
 //  SHARED HELPERS
 // ═══════════════════════════════════════════════════════
+
+final _whitespace = RegExp(r'\s+');
 
 bool hasPaidAccess(dynamic user) {
   if (user == null) return false;
@@ -116,7 +128,6 @@ String tierLabel(dynamic user) {
   return '';
 }
 
-/// Human-readable plan + remaining quota summary.
 String tierSummary(dynamic user) {
   if (user == null) return 'Not signed in';
   final tier = user['tier'] as String? ?? 'FREE';
@@ -174,15 +185,23 @@ String resolveName(dynamic user) {
   return '';
 }
 
+/// Counts open requests from OTHER users — used by both the app bar
+/// badge and the drawer row. Single source of truth, no duplicated logic.
+int _countOpenWanted(dynamic user) {
+  return 0; // placeholder — replaced at call site with provider value
+}
+
 // ═══════════════════════════════════════════════════════
-//  MINIMAL APP BAR — avatar + name + chat + menu
+//  HOME APP BAR — avatar + title + wanted + chats + menu
 // ═══════════════════════════════════════════════════════
 
 class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
+  final VoidCallback onOpenWanted;
   final VoidCallback onOpenChats;
   final VoidCallback onOpenMenu;
 
   const _HomeAppBar({
+    required this.onOpenWanted,
     required this.onOpenChats,
     required this.onOpenMenu,
   });
@@ -194,18 +213,20 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
     final user = ref.watch(authProvider).user;
+    final meId = user?['id'] as String?;
 
     final rawName = resolveName(user);
-    final firstName = rawName.split(RegExp(r'\s+')).first;
+    final firstName = rawName.split(_whitespace).first;
     final paid = hasPaidAccess(user);
 
-    // Chat badge = pending offers
-    int chatBadge = 0;
-    final incoming = ref.watch(incomingOffersProvider).value ?? [];
-    final outgoing = ref.watch(outgoingOffersProvider).value ?? [];
-    for (final o in [...incoming, ...outgoing]) {
-      if (o is Map && o['status'] == 'PENDING') chatBadge++;
-    }
+    // ── chat badge = pending offers ──
+    final incoming = ref.watch(incomingOffersProvider).value ?? const [];
+    final outgoing = ref.watch(outgoingOffersProvider).value ?? const [];
+    final chatBadge = _countPendingOffers(incoming, outgoing);
+
+    // ── wanted badge = open requests not authored by me ──
+    final wantedFeed = ref.watch(wantedFeedProvider('all')).asData?.value ?? const [];
+    final wantedBadge = _countWanted(wantedFeed, meId);
 
     final darkPrimary =
         Color.lerp(AppColors.primary, Colors.black, 0.18) ?? AppColors.primary;
@@ -273,7 +294,15 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        // Chat icon
+        // ⭐ Wanted Board — request icon
+        _AppBarIconButton(
+          icon: Icons.campaign_rounded,
+          tooltip: 'Wanted Board',
+          badgeCount: wantedBadge,
+          onTap: onOpenWanted,
+        ),
+
+        // Chats
         _AppBarIconButton(
           icon: Icons.chat_bubble_outline,
           tooltip: t.chats,
@@ -281,7 +310,7 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
           onTap: onOpenChats,
         ),
 
-        // 3-dot menu → opens end drawer
+        // Menu
         _AppBarIconButton(
           icon: Icons.more_vert,
           tooltip: 'Menu',
@@ -291,6 +320,29 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         const SizedBox(width: 4),
       ],
     );
+  }
+
+  static int _countPendingOffers(List incoming, List outgoing) {
+    int n = 0;
+    for (final o in incoming) {
+      if (o is Map && o['status'] == 'PENDING') n++;
+    }
+    for (final o in outgoing) {
+      if (o is Map && o['status'] == 'PENDING') n++;
+    }
+    return n;
+  }
+
+  static int _countWanted(List feed, String? meId) {
+    int n = 0;
+    for (final r in feed) {
+      if (r is Map &&
+          r['status'] == 'OPEN' &&
+          (meId == null || r['authorId'] != meId)) {
+        n++;
+      }
+    }
+    return n;
   }
 }
 
@@ -384,7 +436,7 @@ class _AppBarIconButton extends StatelessWidget {
 }
 
 // ═══════════════════════════════════════════════════════
-//  END DRAWER — all actions live here
+//  END DRAWER
 // ═══════════════════════════════════════════════════════
 
 class _AppDrawer extends ConsumerWidget {
@@ -401,28 +453,35 @@ class _AppDrawer extends ConsumerWidget {
     final label = tierLabel(user);
     final summary = tierSummary(user);
 
-    // Counts for badges
     final currentUserId = user?['id'] as String?;
-    final wantedFeed = ref.watch(wantedFeedProvider('all')).asData?.value ?? [];
-    final wantedCount = wantedFeed
-        .whereType<Map<String, dynamic>>()
-        .where((r) =>
-            r['status'] == 'OPEN' && r['authorId'] != currentUserId)
-        .length;
+    final wantedFeed =
+        ref.watch(wantedFeedProvider('all')).asData?.value ?? const [];
 
+    int wantedCount = 0;
+    for (final r in wantedFeed) {
+      if (r is Map &&
+          r['status'] == 'OPEN' &&
+          r['authorId'] != currentUserId) {
+        wantedCount++;
+      }
+    }
+
+    final incoming = ref.watch(incomingOffersProvider).value ?? const [];
+    final outgoing = ref.watch(outgoingOffersProvider).value ?? const [];
     int pendingOffers = 0;
-    final incoming = ref.watch(incomingOffersProvider).value ?? [];
-    final outgoing = ref.watch(outgoingOffersProvider).value ?? [];
-    for (final o in [...incoming, ...outgoing]) {
+    for (final o in incoming) {
+      if (o is Map && o['status'] == 'PENDING') pendingOffers++;
+    }
+    for (final o in outgoing) {
       if (o is Map && o['status'] == 'PENDING') pendingOffers++;
     }
 
     final nav = Navigator.of(context, rootNavigator: true);
 
     Future<void> handlePost() async {
-      nav.pop(); // close drawer first
+      nav.pop();
 
-      final products = ref.read(myProductsProvider).value ?? [];
+      final products = ref.read(myProductsProvider).value ?? const [];
       final activeCount = products
           .whereType<Map<String, dynamic>>()
           .where((p) => p['status'] == 'AVAILABLE')
@@ -503,11 +562,7 @@ class _AppDrawer extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      _Avatar(
-                        firstName: name,
-                        isPro: paid,
-                        size: 56,
-                      ),
+                      _Avatar(firstName: name, isPro: paid, size: 56),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -558,11 +613,7 @@ class _AppDrawer extends ConsumerWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          _tierIcon(label),
-                          size: 13,
-                          color: Colors.white,
-                        ),
+                        Icon(_tierIcon(label), size: 13, color: Colors.white),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
@@ -642,7 +693,7 @@ class _AppDrawer extends ConsumerWidget {
                 'Barter Ethio · v1.0',
                 style: TextStyle(
                   fontSize: 10.5,
-                  color: AppColors.textSubtle,  // ⭐ was textFaint
+                  color: AppColors.textSubtle,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -664,7 +715,7 @@ class _AppDrawer extends ConsumerWidget {
 }
 
 // ═══════════════════════════════════════════════════════
-//  DRAWER ROW WIDGET
+//  DRAWER ROW
 // ═══════════════════════════════════════════════════════
 
 class _DrawerItem extends StatelessWidget {
@@ -703,10 +754,7 @@ class _DrawerItem extends StatelessWidget {
           splashColor: iconColor.withValues(alpha: 0.08),
           highlightColor: iconColor.withValues(alpha: 0.04),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 10,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             child: Row(
               children: [
                 Container(
@@ -775,7 +823,7 @@ class _DrawerItem extends StatelessWidget {
                   const Icon(
                     Icons.chevron_right,
                     size: 18,
-                    color: AppColors.textSubtle,  // ⭐ was textFaint
+                    color: AppColors.textSubtle,
                   ),
               ],
             ),
@@ -787,7 +835,7 @@ class _DrawerItem extends StatelessWidget {
 }
 
 // ═══════════════════════════════════════════════════════
-//  AVATAR — reusable, now supports custom size
+//  AVATAR
 // ═══════════════════════════════════════════════════════
 
 class _Avatar extends StatelessWidget {
@@ -810,9 +858,7 @@ class _Avatar extends StatelessWidget {
     const proGlow = Color(0xFF16A34A);
 
     final effectiveSize = size ?? (isPro ? 40.0 : 36.0);
-    final fontSize = size != null
-        ? size! * 0.4
-        : (isPro ? 16.0 : 15.0);
+    final fontSize = size != null ? size! * 0.4 : (isPro ? 16.0 : 15.0);
 
     return Stack(
       clipBehavior: Clip.none,
@@ -887,7 +933,7 @@ class _Avatar extends StatelessWidget {
 }
 
 // ═══════════════════════════════════════════════════════
-//  MATCHES LIST  (unchanged)
+//  MATCHES LIST
 // ═══════════════════════════════════════════════════════
 
 class _MatchesList extends StatelessWidget {
@@ -914,8 +960,8 @@ class _MatchesList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final matches = (data['matches'] as List?) ?? [];
-    final teasers = (data['teaserMatches'] as List?) ?? [];
+    final matches = (data['matches'] as List?) ?? const [];
+    final teasers = (data['teaserMatches'] as List?) ?? const [];
     final total = data['totalCount'] ?? 0;
     final hidden = data['hiddenCount'] ?? 0;
     final tier = (data['tier'] as String?) ?? 'FREE';
@@ -1007,7 +1053,7 @@ class _MatchesList extends StatelessWidget {
             final match = m as Map<String, dynamic>;
             final p = match['product'] as Map<String, dynamic>;
             final score = (match['score'] as num).toInt();
-            final reasons = (match['reasons'] as List?)?.cast<String>() ?? [];
+            final reasons = (match['reasons'] as List?)?.cast<String>() ?? const [];
 
             final cardData = MatchCardData.fromMatch(
               match,

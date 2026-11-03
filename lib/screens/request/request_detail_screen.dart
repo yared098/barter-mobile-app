@@ -872,274 +872,10 @@ class _ReplyTile extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════
-//  REPLY SHEET
-// ═══════════════════════════════════════════════════════
-
-// class _ReplySheet extends ConsumerStatefulWidget {
-//   final String requestId;
-//   const _ReplySheet({required this.requestId});
-
-//   @override
-//   ConsumerState<_ReplySheet> createState() => _ReplySheetState();
-// }
-
-// class _ReplySheetState extends ConsumerState<_ReplySheet> {
-//   final _msgCtrl = TextEditingController();
-//   final _priceCtrl = TextEditingController();
-//   String? _productId;
-//   bool _sending = false;
-
-//   @override
-//   void dispose() {
-//     _msgCtrl.dispose();
-//     _priceCtrl.dispose();
-//     super.dispose();
-//   }
-
-//   Future<void> _send() async {
-//     final msg = _msgCtrl.text.trim();
-//     if (msg.isEmpty) return;
-//     setState(() => _sending = true);
-//     try {
-//       await ref.read(requestsServiceProvider).reply(
-//             widget.requestId,
-//             message: msg,
-//             productId: _productId,
-//             offeredPrice: double.tryParse(_priceCtrl.text.trim()),
-//           );
-//       if (!mounted) return;
-//       Navigator.of(context).pop(true);
-//     } catch (e) {
-//       if (!mounted) return;
-//       ScaffoldMessenger.of(context).showSnackBar(
-//         SnackBar(
-//           content: Text(e.toString().replaceFirst('Exception: ', '')),
-//           backgroundColor: AppColors.error,
-//         ),
-//       );
-//     } finally {
-//       if (mounted) setState(() => _sending = false);
-//     }
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     final t = AppLocalizations.of(context)!;
-//     final productsAsync = ref.watch(myProductsProvider);
-//     final viewInsets = MediaQuery.of(context).viewInsets.bottom;
-
-//     return Container(
-//       decoration: const BoxDecoration(
-//         color: Colors.white,
-//         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-//       ),
-//       padding: EdgeInsets.only(
-//         left: 16,
-//         right: 16,
-//         top: 12,
-//         bottom: 16 + viewInsets,
-//       ),
-//       child: SafeArea(
-//         top: false,
-//         child: SingleChildScrollView(
-//           child: Column(
-//             mainAxisSize: MainAxisSize.min,
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Center(
-//                 child: Container(
-//                   width: 40,
-//                   height: 4,
-//                   decoration: BoxDecoration(
-//                     color: AppColors.border,
-//                     borderRadius: BorderRadius.circular(4),
-//                   ),
-//                 ),
-//               ),
-//               const SizedBox(height: 12),
-//               Text(
-//                 t.replyToRequest,
-//                 style: const TextStyle(
-//                   fontSize: 16,
-//                   fontWeight: FontWeight.w800,
-//                   color: AppColors.text,
-//                 ),
-//               ),
-//               const SizedBox(height: 4),
-//               Text(
-//                 t.requesterWillBeNotified,
-//                 style: const TextStyle(
-//                   fontSize: 12,
-//                   color: AppColors.textMuted,
-//                 ),
-//               ),
-//               const SizedBox(height: 14),
-
-//               Text(
-//                 t.attachProductOptional,
-//                 style: const TextStyle(
-//                   fontSize: 11.5,
-//                   fontWeight: FontWeight.w700,
-//                   color: AppColors.textMuted,
-//                 ),
-//               ),
-//               const SizedBox(height: 6),
-//               productsAsync.when(
-//                 loading: () => const LinearProgressIndicator(minHeight: 2),
-//                 error: (_, __) => const SizedBox.shrink(),
-//                 data: (list) {
-//                   final items = (list ?? [])
-//                       .whereType<Map<String, dynamic>>()
-//                       .where((p) => p['status'] == 'AVAILABLE')
-//                       .toList();
-//                   if (items.isEmpty) {
-//                     return Text(
-//                       t.noAvailableProductsMessage,
-//                       style: const TextStyle(
-//                         fontSize: 11.5,
-//                         color: AppColors.textMuted,
-//                       ),
-//                     );
-//                   }
-//                   return Wrap(
-//                     spacing: 8,
-//                     runSpacing: 8,
-//                     children: items.map((p) {
-//                       final id = p['id'] as String;
-//                       final title = p['title'] as String? ?? '—';
-//                       final selected = _productId == id;
-//                       return GestureDetector(
-//                         onTap: () => setState(() {
-//                           _productId = selected ? null : id;
-//                         }),
-//                         child: Container(
-//                           padding: const EdgeInsets.symmetric(
-//                             horizontal: 10,
-//                             vertical: 6,
-//                           ),
-//                           decoration: BoxDecoration(
-//                             color: selected
-//                                 ? AppColors.primary
-//                                 : AppColors.primaryLight,
-//                             borderRadius: BorderRadius.circular(16),
-//                             border: Border.all(
-//                               color: selected
-//                                   ? AppColors.primary
-//                                   : AppColors.primary
-//                                       .withValues(alpha: 0.2),
-//                             ),
-//                           ),
-//                           child: Text(
-//                             title,
-//                             style: TextStyle(
-//                               fontSize: 11.5,
-//                               fontWeight: FontWeight.w700,
-//                               color: selected
-//                                   ? Colors.white
-//                                   : AppColors.primary,
-//                             ),
-//                           ),
-//                         ),
-//                       );
-//                     }).toList(),
-//                   );
-//                 },
-//               ),
-//               const SizedBox(height: 12),
-
-//               TextField(
-//                 controller: _priceCtrl,
-//                 keyboardType:
-//                     const TextInputType.numberWithOptions(decimal: true),
-//                 style: const TextStyle(fontSize: 13.5),
-//                 decoration: InputDecoration(
-//                   hintText: t.askPriceOptional,
-//                   hintStyle: const TextStyle(
-//                     fontSize: 13,
-//                     color: AppColors.textMuted,
-//                   ),
-//                   filled: true,
-//                   fillColor: AppColors.primaryLight.withValues(alpha: 0.4),
-//                   contentPadding: const EdgeInsets.symmetric(
-//                     horizontal: 12,
-//                     vertical: 12,
-//                   ),
-//                   border: OutlineInputBorder(
-//                     borderRadius: BorderRadius.circular(12),
-//                     borderSide: BorderSide.none,
-//                   ),
-//                 ),
-//               ),
-//               const SizedBox(height: 10),
-
-//               TextField(
-//                 controller: _msgCtrl,
-//                 maxLines: 4,
-//                 minLines: 3,
-//                 style: const TextStyle(fontSize: 13.5),
-//                 decoration: InputDecoration(
-//                   hintText: t.replyMessageHint,
-//                   hintStyle: const TextStyle(
-//                     fontSize: 13,
-//                     color: AppColors.textMuted,
-//                   ),
-//                   filled: true,
-//                   fillColor: AppColors.primaryLight.withValues(alpha: 0.4),
-//                   contentPadding: const EdgeInsets.symmetric(
-//                     horizontal: 12,
-//                     vertical: 12,
-//                   ),
-//                   border: OutlineInputBorder(
-//                     borderRadius: BorderRadius.circular(12),
-//                     borderSide: BorderSide.none,
-//                   ),
-//                 ),
-//               ),
-//               const SizedBox(height: 14),
-
-//               SizedBox(
-//                 width: double.infinity,
-//                 child: ElevatedButton(
-//                   onPressed: _sending ? null : _send,
-//                   style: ElevatedButton.styleFrom(
-//                     backgroundColor: AppColors.primary,
-//                     foregroundColor: Colors.white,
-//                     minimumSize: const Size.fromHeight(48),
-//                     shape: RoundedRectangleBorder(
-//                       borderRadius: BorderRadius.circular(12),
-//                     ),
-//                     elevation: 0,
-//                   ),
-//                   child: _sending
-//                       ? const SizedBox(
-//                           width: 20,
-//                           height: 20,
-//                           child: CircularProgressIndicator(
-//                             strokeWidth: 2,
-//                             color: Colors.white,
-//                           ),
-//                         )
-//                       : Text(
-//                           t.sendReply,
-//                           style: const TextStyle(
-//                             fontSize: 14,
-//                             fontWeight: FontWeight.w800,
-//                           ),
-//                         ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }  
 
 class _ReplySheet extends ConsumerStatefulWidget {
   final String requestId;
-  final Map<String, dynamic> request;   // ← NEW
+  final Map<String, dynamic> request;
   const _ReplySheet({
     required this.requestId,
     required this.request,
@@ -1155,16 +891,34 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
   String? _productId;
   bool _sending = false;
 
-  // ⭐ captured viewer location (used only when request is restricted)
+  // ⭐ NEW — inline error state (never a hidden snackbar)
+  String? _error;
+
   double? _viewerLat;
   double? _viewerLng;
   String? _viewerLocationName;
 
   @override
+  void initState() {
+    super.initState();
+    // Clear the error as soon as the user edits anything
+    _msgCtrl.addListener(_clearError);
+    _priceCtrl.addListener(_clearError);
+  }
+
+  @override
   void dispose() {
+    _msgCtrl.removeListener(_clearError);
+    _priceCtrl.removeListener(_clearError);
     _msgCtrl.dispose();
     _priceCtrl.dispose();
     super.dispose();
+  }
+
+  void _clearError() {
+    if (_error != null && mounted) {
+      setState(() => _error = null);
+    }
   }
 
   bool get _requestRestricted =>
@@ -1216,20 +970,21 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
   Future<void> _send() async {
     final t = AppLocalizations.of(context)!;
     final msg = _msgCtrl.text.trim();
-    if (msg.isEmpty) return;
 
-    // If the request is geo-restricted, we MUST capture the viewer location
-    // before hitting the backend, otherwise it throws a 400.
+    // ⭐ inline validation — the user sees exactly why Send did nothing
+    if (msg.isEmpty) {
+      setState(() => _error = 'Please write a message before sending.');
+      return;
+    }
+
+    setState(() => _error = null);
+
+    // If the request is geo-restricted, we MUST capture viewer location first
     if (_requestRestricted) {
       final ok = await _captureViewerLocation();
       if (!ok) {
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(t.locationRequiredToReply),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        setState(() => _error = t.locationRequiredToReply);
         return;
       }
     }
@@ -1250,12 +1005,8 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: AppColors.error,
-        ),
-      );
+      // ⭐ inline error — NOT a snackbar, so it's visible above the button
+      setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -1313,7 +1064,7 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                 ),
               ),
 
-              // ⭐ NEW — banner when the request is location-gated
+              // ── location-gated request banner ──
               if (_requestRestricted) ...[
                 const SizedBox(height: 10),
                 Container(
@@ -1388,9 +1139,11 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                       final title = p['title'] as String? ?? '—';
                       final selected = _productId == id;
                       return GestureDetector(
-                        onTap: () => setState(() {
-                          _productId = selected ? null : id;
-                        }),
+                        onTap: _sending
+                            ? null
+                            : () => setState(() {
+                                  _productId = selected ? null : id;
+                                }),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -1428,6 +1181,7 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
 
               TextField(
                 controller: _priceCtrl,
+                enabled: !_sending,
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
                 style: const TextStyle(fontSize: 13.5),
@@ -1453,6 +1207,7 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
 
               TextField(
                 controller: _msgCtrl,
+                enabled: !_sending,
                 maxLines: 4,
                 minLines: 3,
                 style: const TextStyle(fontSize: 13.5),
@@ -1474,6 +1229,56 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                   ),
                 ),
               ),
+
+              // ⭐⭐⭐ THE FIX — inline error banner, visible above the button
+              if (_error != null) ...[
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.error.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.error.withValues(alpha: 0.35),
+                      width: 1,
+                    ),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.error_outline_rounded,
+                        size: 16,
+                        color: AppColors.error,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.error,
+                            height: 1.35,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => setState(() => _error = null),
+                        child: const Icon(
+                          Icons.close,
+                          size: 14,
+                          color: AppColors.error,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+
               const SizedBox(height: 14),
 
               SizedBox(

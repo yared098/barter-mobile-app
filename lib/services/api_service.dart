@@ -1,5 +1,3 @@
-
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -16,29 +14,28 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config.dart';
 
 // ══════════════════════════════════════════════════════════════════════════
-// ERROR CODES — let your UI branch on these instead of parsing messages
+// ERROR CODES
 // ══════════════════════════════════════════════════════════════════════════
 enum ApiErrorCode {
-  network,         // no internet / DNS / socket
-  timeout,         // request took too long
-  unauthorized,    // 401 during login (wrong creds)
-  sessionExpired,  // 401 on any other endpoint → user must sign in again
-  forbidden,       // 403
-  notFound,        // 404
-  validation,      // 400 / 422
-  conflict,        // 409
-  rateLimited,     // 429
-  server,          // 5xx
-  parse,           // server sent non-JSON
+  network,
+  timeout,
+  unauthorized,
+  sessionExpired,
+  forbidden,
+  notFound,
+  validation,
+  conflict,
+  rateLimited,
+  server,
+  parse,
   unknown,
 }
 
+// ⭐ TOP-LEVEL enum (not inside ApiService)
+enum _RefreshResult { success, authFailed, networkFailed }
+
 // ══════════════════════════════════════════════════════════════════════════
 // CUSTOM EXCEPTION
-//   .message   → friendly, safe to show to the user (SnackBar, dialog)
-//   .code      → enum for branching logic
-//   .statusCode→ raw HTTP status (nullable)
-//   .detail    → technical text, for logs ONLY — never show to user
 // ══════════════════════════════════════════════════════════════════════════
 class ApiException implements Exception {
   final String message;
@@ -53,7 +50,6 @@ class ApiException implements Exception {
     this.detail,
   });
 
-  // ── Convenience getters for your UI ──
   bool get isNetworkError => code == ApiErrorCode.network;
   bool get isTimeout => code == ApiErrorCode.timeout;
   bool get isAuthError =>
@@ -64,7 +60,6 @@ class ApiException implements Exception {
       code == ApiErrorCode.timeout ||
       code == ApiErrorCode.server;
 
-  // ── Factory constructors ──
   factory ApiException.network({String? detail}) => ApiException(
         'No internet connection. Please check your network and try again.',
         code: ApiErrorCode.network,
@@ -89,10 +84,6 @@ class ApiException implements Exception {
         detail: detail,
       );
 
-  /// Build a friendly exception from an HTTP status code + server message.
-  /// The [serverMessage] is only used verbatim for validation-type errors
-  /// (400 / 422) and auth-flow 401s, where the backend usually writes
-  /// human-readable text like "Password is too short".
   factory ApiException.fromStatus(
     int status,
     String? serverMessage, {
@@ -101,7 +92,8 @@ class ApiException implements Exception {
     switch (status) {
       case 400:
         return ApiException(
-          serverMessage ?? 'Some information is missing or incorrect. Please check and try again.',
+          serverMessage ??
+              'Some information is missing or incorrect. Please check and try again.',
           code: ApiErrorCode.validation,
           statusCode: 400,
           detail: serverMessage,
@@ -169,14 +161,11 @@ class ApiException implements Exception {
     }
   }
 
-  /// Convert any low-level exception into a friendly one.
   factory ApiException.fromException(Object e, [StackTrace? st]) {
     if (e is ApiException) return e;
     if (e is SocketException) return ApiException.network(detail: e.message);
     if (e is HandshakeException) {
-      return ApiException.network(
-        detail: 'TLS handshake failed: ${e.message}',
-      );
+      return ApiException.network(detail: 'TLS handshake failed: ${e.message}');
     }
     if (e is http.ClientException) {
       return ApiException.network(detail: e.message);
@@ -190,7 +179,7 @@ class ApiException implements Exception {
   }
 
   @override
-  String toString() => message; // safe for `Text(e.toString())` in UI
+  String toString() => message;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -203,6 +192,9 @@ class ApiService {
 
   String? _accessToken;
   String? _refreshToken;
+
+  // ⭐ class-level so only ONE refresh runs at a time
+  Future<_RefreshResult>? _refreshInFlight;
 
   // ─────────────────────────── TOKEN MANAGEMENT ───────────────────────────
 
@@ -229,11 +221,6 @@ class ApiService {
 
   // ─────────────────────────── SAFE EXECUTION WRAPPER ─────────────────────
 
-  /// Runs [fn]. On 401 tries to refresh once and retries. Converts every
-  /// low-level error into a friendly [ApiException].
-  ///
-  /// Set [allowRefresh] to `false` for login/refresh endpoints — you never
-  /// want to trigger a token refresh while logging in.
   Future<T> _safe<T>(
     Future<T> Function() fn, {
     bool allowRefresh = true,
@@ -242,8 +229,9 @@ class ApiService {
       return await fn();
     } on ApiException catch (e) {
       if (allowRefresh && e.statusCode == 401 && _refreshToken != null) {
-        final ok = await _tryRefresh();
-        if (ok) {
+        final result = await _tryRefresh();
+
+        if (result == _RefreshResult.success) {
           try {
             return await fn();
           } catch (e2, st2) {
@@ -251,7 +239,15 @@ class ApiService {
             throw ApiException.fromException(e2, st2);
           }
         }
-        throw ApiException.sessionExpired(detail: e.detail);
+
+        if (result == _RefreshResult.authFailed) {
+          throw ApiException.sessionExpired(detail: e.detail);
+        }
+
+        // networkFailed — do NOT wipe tokens, do NOT say session expired
+        throw ApiException.network(
+          detail: 'Auth refresh failed (network): ${e.detail ?? ''}',
+        );
       }
       rethrow;
     } catch (e, st) {
@@ -268,16 +264,16 @@ class ApiService {
   }
 
   Future<List<PlanOption>> getPlans() => _safe(() async {
-      final res = await http.get(
-        Uri.parse('${AppConfig.apiBaseUrl}/payments/plans'),
-        headers: _headers,
-      );
-      final list = _parseList(res);
-      return list
-          .whereType<Map>()
-          .map((j) => PlanOption.fromJson(Map<String, dynamic>.from(j)))
-          .toList();
-    }, allowRefresh: false);
+        final res = await http.get(
+          Uri.parse('${AppConfig.apiBaseUrl}/payments/plans'),
+          headers: _headers,
+        );
+        final list = _parseList(res);
+        return list
+            .whereType<Map>()
+            .map((j) => PlanOption.fromJson(Map<String, dynamic>.from(j)))
+            .toList();
+      }, allowRefresh: false);
 
   // ─────────────────────────── RESPONSE PARSING ───────────────────────────
 
@@ -325,7 +321,6 @@ class ApiService {
       }
     }
 
-    // try to pull a message
     String? serverMsg;
     try {
       final body = jsonDecode(res.body);
@@ -340,7 +335,23 @@ class ApiService {
 
   // ─────────────────────────── TOKEN REFRESH ───────────────────────────
 
-  Future<bool> _tryRefresh() async {
+  Future<_RefreshResult> _tryRefresh() async {
+    // dedupe: if a refresh is already running, wait for it
+    final existing = _refreshInFlight;
+    if (existing != null) return existing;
+
+    final future = _doRefresh();
+    _refreshInFlight = future;
+    try {
+      return await future;
+    } finally {
+      _refreshInFlight = null;
+    }
+  }
+
+  Future<_RefreshResult> _doRefresh() async {
+    if (_refreshToken == null) return _RefreshResult.authFailed;
+
     try {
       final res = await http
           .post(
@@ -348,20 +359,34 @@ class ApiService {
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({'refreshToken': _refreshToken}),
           )
-          .timeout(const Duration(seconds: 10));
+          .timeout(const Duration(seconds: 20));
 
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
-        await _saveTokens(data['accessToken'], data['refreshToken']);
-        return true;
+        final newAccess = data['accessToken'] as String?;
+        final newRefresh = data['refreshToken'] as String?;
+        if (newAccess == null || newRefresh == null) {
+          _log('refresh 200 but missing tokens', 'missing-tokens');
+          return _RefreshResult.authFailed;
+        }
+        await _saveTokens(newAccess, newRefresh);
+        return _RefreshResult.success;
       }
+
+      if (res.statusCode == 401 || res.statusCode == 403) {
+        return _RefreshResult.authFailed;
+      }
+
+      _log('refresh returned ${res.statusCode}', 'status-${res.statusCode}');
+      return _RefreshResult.networkFailed;
     } catch (e, st) {
-      _log('token refresh failed', e, st);
+      _log('refresh network error', e, st);
+      return _RefreshResult.networkFailed;
     }
-    return false;
   }
 
-    // ⭐ stringify any query value so Uri.replace won't blow up on int/double/bool
+  // ─────────────────────────── GENERIC HELPERS ───────────────────────────
+
   Map<String, String>? _stringifyQuery(Map<String, dynamic>? q) {
     if (q == null) return null;
     return q.map((k, v) => MapEntry(k, v.toString()));
@@ -374,7 +399,7 @@ class ApiService {
   }) =>
       _safe(() async {
         final uri = Uri.parse('${AppConfig.apiBaseUrl}$path')
-            .replace(queryParameters: _stringifyQuery(query));   // ← fixed
+            .replace(queryParameters: _stringifyQuery(query));
         final res = await http.get(uri, headers: _headers).timeout(timeout);
         return _parse(res);
       });
@@ -386,12 +411,10 @@ class ApiService {
   }) =>
       _safe(() async {
         final uri = Uri.parse('${AppConfig.apiBaseUrl}$path')
-            .replace(queryParameters: _stringifyQuery(query));   // ← fixed
+            .replace(queryParameters: _stringifyQuery(query));
         final res = await http.get(uri, headers: _headers).timeout(timeout);
         return _parseList(res);
       });
-
-  // ─────────────────────────── GENERIC HELPERS ───────────────────────────
 
   Future<Map<String, dynamic>> post(
     String path, {
@@ -459,7 +482,7 @@ class ApiService {
           await _saveTokens(data['accessToken'], data['refreshToken']);
           return data;
         },
-        allowRefresh: false, // never refresh during login
+        allowRefresh: false,
       );
 
   Future<Map<String, dynamic>> loginWithOtpDev(String email, String otp) =>
@@ -518,7 +541,6 @@ class ApiService {
       });
 
   Future<void> logout() async {
-    // Best-effort server logout, don't block on failure
     try {
       await http
           .post(
@@ -526,9 +548,7 @@ class ApiService {
             headers: _headers,
           )
           .timeout(const Duration(seconds: 3));
-    } catch (_) {
-      // ignore — we wipe locally below regardless
-    }
+    } catch (_) {}
     await clearAllLocalData();
   }
 
@@ -569,8 +589,7 @@ class ApiService {
         return _parseList(res);
       });
 
-  Future<Map<String, dynamic>> getProduct(String productId) =>
-      _safe(() async {
+  Future<Map<String, dynamic>> getProduct(String productId) => _safe(() async {
         final res = await http.get(
           Uri.parse('${AppConfig.apiBaseUrl}/products/$productId'),
           headers: _headers,
@@ -626,8 +645,7 @@ class ApiService {
         return _parse(res);
       });
 
-  Future<List<dynamic>> offers({String box = 'incoming'}) =>
-      _safe(() async {
+  Future<List<dynamic>> offers({String box = 'incoming'}) => _safe(() async {
         final res = await http.get(
           Uri.parse('${AppConfig.apiBaseUrl}/offers?box=$box'),
           headers: _headers,
@@ -710,9 +728,8 @@ class ApiService {
           ),
         );
 
-        final streamed = await req.send().timeout(
-              const Duration(seconds: 60),
-            );
+        final streamed =
+            await req.send().timeout(const Duration(seconds: 60));
         final res = await http.Response.fromStream(streamed);
 
         final raw = res.body.isEmpty ? '{}' : res.body;
@@ -758,8 +775,7 @@ class ApiService {
     }
   }
 
-
-    // ─────────────────────────── PAYMENTS ───────────────────────────
+  // ─────────────────────────── PAYMENTS ───────────────────────────
 
   Future<Map<String, dynamic>> initPayment(String planId) => _safe(() async {
         final res = await http.post(

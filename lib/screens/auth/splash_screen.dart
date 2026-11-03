@@ -15,19 +15,38 @@ class SplashScreen extends ConsumerStatefulWidget {
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends ConsumerState<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _fadeCtrl;
+  late final Animation<double> _fadeAnim;
+  late final Animation<Offset> _slideAnim;
+
   @override
   void initState() {
     super.initState();
+    _fadeCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    );
+    _fadeAnim = CurvedAnimation(parent: _fadeCtrl, curve: Curves.easeOutCubic);
+    _slideAnim = Tween<Offset>(
+      begin: const Offset(0, 0.08),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _fadeCtrl, curve: Curves.easeOutCubic));
+    _fadeCtrl.forward();
     Future.microtask(_navigate);
   }
 
+  @override
+  void dispose() {
+    _fadeCtrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _navigate() async {
-    // Minimum splash time — feels intentional
     await Future.delayed(const Duration(milliseconds: 1200));
     if (!mounted) return;
 
-    // Wait for AuthNotifier to resolve (up to 10s)
     var auth = ref.read(authProvider);
     var waited = 0;
     while (auth.status == AuthStatus.unknown && waited < 10000) {
@@ -39,13 +58,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
     debugPrint('[Splash] auth resolved: ${auth.status} after ${waited}ms');
 
-    // Unauthenticated → login
     if (auth.status != AuthStatus.authenticated) {
       _go(const LoginScreen());
       return;
     }
 
-    // Authenticated → decide where to land
     try {
       final products = await ref.read(myProductsProvider.future);
       if (!mounted) return;
@@ -69,58 +86,261 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: AppColors.primary,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 96,
-              height: 96,
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(24),
+      body: Stack(
+        children: [
+          // ── Background gradient — fills screen ──
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.primary, AppColors.primaryDark],
               ),
-              child: const Center(
-                child: Text(
-                  'B',
-                  style: TextStyle(
-                    fontSize: 56,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.primary,
-                    height: 1,
-                  ),
+            ),
+          ),
+
+          // ── Radial glow (top-left) ──
+          Positioned(
+            top: -size.height * 0.15,
+            left: -size.width * 0.2,
+            child: Container(
+              width: size.width * 0.9,
+              height: size.width * 0.9,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0.08),
+                    Colors.white.withValues(alpha: 0.0),
+                  ],
                 ),
               ),
             ),
-            const SizedBox(height: 24),
-            const Text(
-              'Barter Ethio',
-              style: TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w700,
-                color: AppColors.white,
-                letterSpacing: -0.5,
+          ),
+
+          // ── Radial glow (bottom-right) ──
+          Positioned(
+            bottom: -size.height * 0.2,
+            right: -size.width * 0.25,
+            child: Container(
+              width: size.width * 0.9,
+              height: size.width * 0.9,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.primaryMid.withValues(alpha: 0.15),
+                    AppColors.primaryMid.withValues(alpha: 0.0),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Trade what you have',
-              style: TextStyle(fontSize: 14, color: AppColors.white),
-            ),
-            const SizedBox(height: 48),
-            const SizedBox(
-              width: 28,
-              height: 28,
-              child: CircularProgressIndicator(
-                color: AppColors.white,
-                strokeWidth: 2.5,
+          ),
+
+          // ── ⭐ THE FIX — fill the screen, then center ──
+          Positioned.fill(
+            child: SafeArea(
+              left: false,
+              right: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Spacer(flex: 4),
+
+                  // Logo + wordmark
+                  FadeTransition(
+                    opacity: _fadeAnim,
+                    child: SlideTransition(
+                      position: _slideAnim,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const _LogoBadge(),
+                          const SizedBox(height: 28),
+                          const Text(
+                            'Barter Ethio',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: -0.8,
+                              height: 1.1,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Trade what you have',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.white.withValues(alpha: 0.82),
+                              letterSpacing: 0.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  const Spacer(flex: 5),
+
+                  // Loader dots
+                  FadeTransition(
+                    opacity: _fadeAnim,
+                    child: const _LoaderDot(),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Loading text
+                  FadeTransition(
+                    opacity: _fadeAnim,
+                    child: Text(
+                      'Loading your barter',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white.withValues(alpha: 0.7),
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                  ),
+
+                  const Spacer(flex: 1),
+
+                  // Footer
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: Text(
+                      'v1.0 · Made in Ethiopia 🇪🇹',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.white.withValues(alpha: 0.5),
+                        letterSpacing: 0.4,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  LOGO BADGE
+// ═══════════════════════════════════════════════════════
+
+class _LogoBadge extends StatelessWidget {
+  const _LogoBadge();   // ⭐ add const constructor so `const _LogoBadge()` works
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 108,
+      height: 108,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.15),
+            blurRadius: 30,
+            offset: const Offset(0, 12),
+          ),
+          BoxShadow(
+            color: Colors.white.withValues(alpha: 0.2),
+            blurRadius: 1,
+            offset: const Offset(0, -1),
+          ),
+        ],
+      ),
+      alignment: Alignment.center,
+      child: const Text(
+        'B',
+        style: TextStyle(
+          fontSize: 64,
+          fontWeight: FontWeight.w900,
+          color: AppColors.primary,
+          height: 1,
+          letterSpacing: -3,
         ),
       ),
+    );
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  LOADER DOTS
+// ═══════════════════════════════════════════════════════
+
+class _LoaderDot extends StatefulWidget {
+  const _LoaderDot({super.key});
+
+  @override
+  State<_LoaderDot> createState() => _LoaderDotState();
+}
+
+class _LoaderDotState extends State<_LoaderDot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _ctrl,
+      builder: (_, __) {
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(3, (i) {
+            final t = (_ctrl.value + i * 0.15) % 1.0;
+            final opacity =
+                (0.3 + 0.7 * (1 - (t - 0.5).abs() * 2)).clamp(0.3, 1.0);
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Opacity(
+                opacity: opacity,
+                child: Container(
+                  width: 7,
+                  height: 7,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            );
+          }),
+        );
+      },
     );
   }
 }
