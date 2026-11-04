@@ -607,6 +607,15 @@ class ApiService {
         return _parse(res);
       });
 
+  Future<Map<String, dynamic>> updateProduct(
+    String productId,
+    Map<String, dynamic> payload,
+  ) =>
+      patch('/products/$productId', body: payload);
+
+  Future<Map<String, dynamic>> deleteProduct(String productId) =>
+      delete('/products/$productId');
+
   // ─────────────────────────── MATCHES ───────────────────────────
 
   Future<Map<String, dynamic>> matches() => _safe(() async {
@@ -793,6 +802,14 @@ class ApiService {
           headers: _headers,
         );
         return _parse(res);
+      });
+
+  Future<List<dynamic>> getPaymentHistory() => _safe(() async {
+        final res = await http.get(
+          Uri.parse('${AppConfig.apiBaseUrl}/payments/me/history'),
+          headers: _headers,
+        );
+        return _parseList(res);
       });
 
   Future<PostingStatus> getPostingStatus() => _safe(() async {

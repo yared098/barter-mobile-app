@@ -21,7 +21,8 @@ class ChatDetailScreen extends ConsumerStatefulWidget {
   ConsumerState<ChatDetailScreen> createState() => _ChatDetailScreenState();
 }
 
-class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
+class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
+    with WidgetsBindingObserver {
   final _msgCtrl = TextEditingController();
   final _scrollController = ScrollController();
   bool _sending = false;
@@ -32,15 +33,35 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
   @override
   void initState() {
     super.initState();
-    _pollTimer = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (mounted) {
-        ref.invalidate(offerDetailProvider(widget.offerId));
+    WidgetsBinding.instance.addObserver(this);
+    _startPolling();
+  }
+
+  void _startPolling() {
+    _pollTimer?.cancel();
+    _pollTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (!mounted ||
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+        return;
       }
+      ref.invalidate(offerDetailProvider(widget.offerId));
     });
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.invalidate(offerDetailProvider(widget.offerId));
+      _startPolling();
+    } else {
+      _pollTimer?.cancel();
+      _pollTimer = null;
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pollTimer?.cancel();
     _msgCtrl.dispose();
     _scrollController.dispose();
@@ -71,6 +92,9 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
       await api.sendOfferMessage(widget.offerId, text);
       _msgCtrl.clear();
       ref.invalidate(offerDetailProvider(widget.offerId));
+      ref.invalidate(incomingOffersProvider);
+      ref.invalidate(outgoingOffersProvider);
+      ref.invalidate(allChatsProvider);
       WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
     } catch (e) {
       if (!mounted) return;
@@ -239,55 +263,50 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen> {
     String? currentUserId,
     AppLocalizations t,
   ) {
-    // Build items with optional date separators
-    final items = <Widget>[];
-    DateTime? previousDate;
-
-    for (var i = 0; i < messages.length; i++) {
-      final m = messages[i] as Map<String, dynamic>;
-
-      DateTime? dt;
-      final raw = m['createdAt'];
-      if (raw is String) {
-        try {
-          dt = DateTime.parse(raw).toLocal();
-        } catch (_) {}
-      }
-
-      // Date separator
-      if (dt != null) {
-        final dateOnly = DateTime(dt.year, dt.month, dt.day);
-        if (previousDate == null ||
-            !(previousDate.year == dateOnly.year &&
-                previousDate.month == dateOnly.month &&
-                previousDate.day == dateOnly.day)) {
-          items.add(_DateSeparator(date: dt, t: t));
-          previousDate = dateOnly;
-        }
-      }
-
-      final mine = m['senderId'] == currentUserId ||
-          (m['sender'] is Map &&
-              (m['sender'] as Map)['id'] == currentUserId);
-      final senderName =
-          (m['sender'] is Map ? (m['sender'] as Map)['name'] : null)
-                  as String? ??
-              t.someone;
-      final content = m['content'] as String? ?? '';
-
-      items.add(_MessageBubble(
-        content: content,
-        mine: mine,
-        senderName: senderName,
-        time: dt,
-      ));
-    }
-
     return ListView.builder(
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      itemCount: items.length,
-      itemBuilder: (_, i) => items[i],
+      itemCount: messages.length,
+      itemBuilder: (_, i) {
+        final message = messages[i] as Map<String, dynamic>;
+        final rawTime = message['createdAt'];
+        final time = rawTime is String
+            ? DateTime.tryParse(rawTime)?.toLocal()
+            : null;
+        var showDate = time != null;
+
+        if (showDate && i > 0) {
+          final previous = messages[i - 1] as Map<String, dynamic>;
+          final previousRawTime = previous['createdAt'];
+          final previousTime = previousRawTime is String
+              ? DateTime.tryParse(previousRawTime)?.toLocal()
+              : null;
+          if (previousTime != null) {
+            showDate = previousTime.year != time.year ||
+                previousTime.month != time.month ||
+                previousTime.day != time.day;
+          }
+        }
+
+        final sender = message['sender'];
+        final mine = message['senderId'] == currentUserId ||
+            (sender is Map && sender['id'] == currentUserId);
+        final senderName =
+            (sender is Map ? sender['name'] : null) as String? ?? t.someone;
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (showDate) _DateSeparator(date: time!, t: t),
+            _MessageBubble(
+              content: message['content'] as String? ?? '',
+              mine: mine,
+              senderName: senderName,
+              time: time,
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -902,6 +921,8 @@ class _ProductMini extends StatelessWidget {
               child: imageUrl != null
                   ? Image.network(
                       imageUrl!,
+                      cacheWidth: 126,
+                      cacheHeight: 126,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Icon(
                         Icons.broken_image_outlined,

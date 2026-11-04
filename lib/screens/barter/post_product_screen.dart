@@ -11,11 +11,18 @@ import '../../providers/matches_provider.dart';
 import '../../providers/products_provider.dart';
 import '../../theme.dart';
 import '../../widgets/primary_button.dart';
+import '../../config.dart';
 import '../home_screen.dart';
 
 class PostProductScreen extends ConsumerStatefulWidget {
   final bool isFirstProduct;
-  const PostProductScreen({super.key, this.isFirstProduct = false});
+  final Map<String, dynamic>? product;
+
+  const PostProductScreen({
+    super.key,
+    this.isFirstProduct = false,
+    this.product,
+  });
 
   @override
   ConsumerState<PostProductScreen> createState() => _PostProductScreenState();
@@ -29,10 +36,37 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
 
   String? _haveCategoryId;
   final List<String> _wantCategoryIds = [];
+  final Map<String, String?> _wantKeywordsByCategoryId = {};
   String _condition = 'GOOD';
   File? _image;
+  final List<String> _existingImages = [];
   bool _loading = false;
   String? _error;
+
+  bool get _isEditing => widget.product != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final product = widget.product;
+    if (product == null) return;
+
+    _titleCtrl.text = product['title'] as String? ?? '';
+    _descCtrl.text = product['description'] as String? ?? '';
+    _valueCtrl.text = product['estimatedValue']?.toString() ?? '';
+    _haveCategoryId = product['categoryId'] as String?;
+    _condition = product['condition'] as String? ?? 'GOOD';
+    _existingImages.addAll(
+      (product['images'] as List? ?? []).whereType<String>(),
+    );
+    for (final want in product['wants'] as List? ?? []) {
+      if (want is Map && want['categoryId'] is String) {
+        final categoryId = want['categoryId'] as String;
+        _wantCategoryIds.add(categoryId);
+        _wantKeywordsByCategoryId[categoryId] = want['keywords'] as String?;
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -71,26 +105,45 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
 
     try {
       final api = ref.read(apiProvider);
-      final images = <String>[];
+      final images = List<String>.from(_existingImages);
       if (_image != null) {
         final url = await api.uploadImage(_image!);
         images.add(url);
       }
 
-      await api.createProduct({
+      final payload = {
         'title': _titleCtrl.text.trim(),
         'description': _descCtrl.text.trim(),
         'images': images,
         'condition': _condition,
         'estimatedValue': double.parse(_valueCtrl.text.trim()),
         'categoryId': _haveCategoryId,
-        'wants': _wantCategoryIds.map((id) => {'categoryId': id}).toList(),
-      });
+        'wants': _wantCategoryIds
+            .map(
+              (id) => {
+                'categoryId': id,
+                if (_isEditing && _wantKeywordsByCategoryId.containsKey(id))
+                  'keywords': _wantKeywordsByCategoryId[id],
+              },
+            )
+            .toList(),
+      };
+
+      final product = widget.product;
+      if (product != null) {
+        await api.updateProduct(product['id'] as String, payload);
+      } else {
+        await api.createProduct(payload);
+      }
 
       ref.invalidate(myProductsProvider);
       ref.invalidate(matchesProvider);
 
       if (!mounted) return;
+      if (_isEditing) {
+        Navigator.of(context).pop(true);
+        return;
+      }
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (_) => const HomeScreen()),
         (_) => false,
@@ -113,12 +166,14 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
       backgroundColor: AppColors.white,
       appBar: AppBar(
         title: Text(
-          widget.isFirstProduct
+          _isEditing
+              ? 'Edit post'
+              : widget.isFirstProduct
               ? t.postYourFirstProduct
               : t.postProductTitle,
         ),
         actions: [
-          if (!widget.isFirstProduct)
+          if (!widget.isFirstProduct || _isEditing)
             IconButton(
               icon: const Icon(Icons.close),
               onPressed: () => Navigator.of(context).pop(),
@@ -135,10 +190,7 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  '${t.errorGeneric}\n$e',
-                  textAlign: TextAlign.center,
-                ),
+                Text('${t.errorGeneric}\n$e', textAlign: TextAlign.center),
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () => ref.invalidate(categoriesProvider),
@@ -175,9 +227,16 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
                           image: FileImage(_image!),
                           fit: BoxFit.cover,
                         )
+                      : _existingImages.isNotEmpty
+                      ? DecorationImage(
+                          image: NetworkImage(
+                            AppConfig.resolveImageUrl(_existingImages.first),
+                          ),
+                          fit: BoxFit.cover,
+                        )
                       : null,
                 ),
-                child: _image == null
+                child: _image == null && _existingImages.isEmpty
                     ? Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -199,6 +258,21 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
                     : null,
               ),
             ),
+            if (_existingImages.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _existingImages.map((url) {
+                  return InputChip(
+                    avatar: const Icon(Icons.image_outlined, size: 18),
+                    label: Text('Photo ${_existingImages.indexOf(url) + 1}'),
+                    onDeleted: () =>
+                        setState(() => _existingImages.remove(url)),
+                  );
+                }).toList(),
+              ),
+            ],
             const SizedBox(height: 24),
 
             // ── Title ──
@@ -310,16 +384,13 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
               const SizedBox(height: 16),
               Text(
                 _error!,
-                style: const TextStyle(
-                  color: AppColors.error,
-                  fontSize: 13,
-                ),
+                style: const TextStyle(color: AppColors.error, fontSize: 13),
               ),
             ],
 
             const SizedBox(height: 32),
             PrimaryButton(
-              label: t.postProduct,
+              label: _isEditing ? 'Save changes' : t.postProduct,
               onPressed: _submit,
               loading: _loading,
             ),
@@ -331,14 +402,14 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
   }
 
   Widget _label(String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: AppColors.text,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: AppColors.text,
+      ),
+    ),
+  );
 }

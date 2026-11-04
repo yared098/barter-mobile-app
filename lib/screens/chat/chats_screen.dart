@@ -11,21 +11,69 @@ import '../../widgets/error_view.dart';
 import '../../widgets/loading_view.dart';
 import 'chat_detail_screen.dart';
 
-class ChatsScreen extends ConsumerWidget {
+class ChatsScreen extends ConsumerStatefulWidget {
   const ChatsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ChatsScreen> createState() => _ChatsScreenState();
+}
+
+class _ChatsScreenState extends ConsumerState<ChatsScreen> {
+  final _searchController = TextEditingController();
+  String _query = '';
+  String _filter = 'all';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<Map<String, dynamic>> _filterChats(List<Map<String, dynamic>> chats) {
+    final query = _query.trim().toLowerCase();
+    return chats.where((chat) {
+      final status = (chat['status'] as String? ?? '').toUpperCase();
+      final unread = (chat['unreadCount'] as num?)?.toInt() ?? 0;
+      final matchesFilter = switch (_filter) {
+        'unread' => unread > 0,
+        'active' => status == 'PENDING' || status == 'ACCEPTED',
+        'closed' => const {'COMPLETED', 'DECLINED', 'CANCELLED'}
+            .contains(status),
+        _ => true,
+      };
+      if (!matchesFilter || query.isEmpty) return matchesFilter;
+
+      final incoming = chat['_direction'] == 'incoming';
+      final person = incoming ? chat['sender'] : chat['receiver'];
+      final product =
+          incoming ? chat['offeredProduct'] : chat['requestedProduct'];
+      final messages = (chat['messages'] as List?) ?? const [];
+      var latestMessage = chat['message']?.toString() ?? '';
+      if (messages.isNotEmpty && messages.last is Map) {
+        latestMessage =
+            (messages.last as Map)['content']?.toString() ?? latestMessage;
+      }
+      final personName = person is Map ? person['name']?.toString() : '';
+      final productTitle = product is Map ? product['title']?.toString() : '';
+
+      return '$personName $productTitle $latestMessage'
+          .toLowerCase()
+          .contains(query);
+    }).toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final chatsAsync = ref.watch(allChatsProvider);
     final currentUserId = ref.watch(authProvider).user?['id'] as String?;
 
     final chatCount = chatsAsync.asData?.value.length ?? 0;
 
-    void refreshAll() {
+    Future<void> refreshAll() async {
       ref.invalidate(incomingOffersProvider);
       ref.invalidate(outgoingOffersProvider);
-      ref.refresh(allChatsProvider.future);
+      await ref.refresh(allChatsProvider.future);
     }
 
     return Scaffold(
@@ -33,48 +81,174 @@ class ChatsScreen extends ConsumerWidget {
       appBar: _ChatsAppBar(
         title: t.chats,
         count: chatCount,
-        onRefresh: refreshAll,
+        onRefresh: () => refreshAll(),
       ),
-      body: chatsAsync.when(
-        skipLoadingOnRefresh: true,
-        loading: () => LoadingView(message: t.loadingConversations),
-        error: (e, _) => ErrorView(
-          message: e.toString().replaceFirst('Exception: ', ''),
-          onRetry: () {
-            ref.invalidate(incomingOffersProvider);
-            ref.invalidate(outgoingOffersProvider);
-          },
-        ),
-        data: (chats) {
-          if (chats.isEmpty) {
-            return EmptyView(
-              icon: Icons.chat_bubble_outline,
-              title: t.noChatsYet,
-              message: t.noChatsMessage,
-            );
-          }
-
-          return RefreshIndicator(
-            color: AppColors.primary,
-            onRefresh: () async {
-              ref.invalidate(incomingOffersProvider);
-              ref.invalidate(outgoingOffersProvider);
-              await ref.refresh(allChatsProvider.future);
-            },
-            child: ListView.builder(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
-              itemCount: chats.length,
-              itemBuilder: (_, i) => _ChatCard(
-                offer: chats[i] as Map<String, dynamic>,
-                currentUserId: currentUserId,
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+            child: TextField(
+              controller: _searchController,
+              onChanged: (value) => setState(() => _query = value),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: 'Search people, items, or messages',
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _query.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Clear search',
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() => _query = '');
+                        },
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+                filled: true,
+                fillColor: AppColors.primaryLight.withValues(alpha: 0.55),
+                contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
-          );
-        },
+          ),
+          SizedBox(
+            height: 42,
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              scrollDirection: Axis.horizontal,
+              children: [
+                _InboxFilter(
+                  label: 'All',
+                  selected: _filter == 'all',
+                  onTap: () => setState(() => _filter = 'all'),
+                ),
+                _InboxFilter(
+                  label: 'Unread',
+                  selected: _filter == 'unread',
+                  onTap: () => setState(() => _filter = 'unread'),
+                ),
+                _InboxFilter(
+                  label: 'Active',
+                  selected: _filter == 'active',
+                  onTap: () => setState(() => _filter = 'active'),
+                ),
+                _InboxFilter(
+                  label: 'Closed',
+                  selected: _filter == 'closed',
+                  onTap: () => setState(() => _filter = 'closed'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Expanded(
+            child: chatsAsync.when(
+              skipLoadingOnRefresh: true,
+              loading: () => LoadingView(message: t.loadingConversations),
+              error: (e, _) => ErrorView(
+                message: e.toString().replaceFirst('Exception: ', ''),
+                onRetry: refreshAll,
+              ),
+              data: (chats) {
+                if (chats.isEmpty) {
+                  return RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: refreshAll,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        SizedBox(
+                          height: 440,
+                          child: EmptyView(
+                            icon: Icons.chat_bubble_outline,
+                            title: t.noChatsYet,
+                            message: t.noChatsMessage,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                final visible = _filterChats(chats);
+                if (visible.isEmpty) {
+                  return RefreshIndicator(
+                    color: AppColors.primary,
+                    onRefresh: refreshAll,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: const [
+                        SizedBox(
+                          height: 360,
+                          child: Center(
+                            child: Text(
+                              'No conversations match these filters.',
+                              style: TextStyle(color: AppColors.textMuted),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                return RefreshIndicator(
+                  color: AppColors.primary,
+                  onRefresh: refreshAll,
+                  child: ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(14, 4, 14, 24),
+                    itemCount: visible.length,
+                    itemBuilder: (_, i) => _ChatCard(
+                      offer: visible[i],
+                      currentUserId: currentUserId,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _InboxFilter extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _InboxFilter({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(right: 8),
+    child: ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) => onTap(),
+      showCheckmark: false,
+      backgroundColor: Colors.white,
+      selectedColor: AppColors.primaryLight,
+      side: BorderSide(
+        color: selected ? AppColors.primary : AppColors.border,
+      ),
+      labelStyle: TextStyle(
+        color: selected ? AppColors.primary : AppColors.textMuted,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    ),
+  );
 }
 
 // ═══════════════════════════════════════════════════════
@@ -284,7 +458,18 @@ class _ChatCard extends StatelessWidget {
                             child: imageUrl != null
                                 ? Image.network(
                                     imageUrl,
+                                    cacheWidth: 174,
+                                    cacheHeight: 174,
                                     fit: BoxFit.cover,
+                                    frameBuilder:
+                                        (context, child, frame, syncLoaded) =>
+                                            frame == null && !syncLoaded
+                                                ? const Icon(
+                                                    Icons.inventory_2_outlined,
+                                                    color: AppColors.primary,
+                                                    size: 24,
+                                                  )
+                                                : child,
                                     errorBuilder: (_, __, ___) => const Icon(
                                       Icons.broken_image_outlined,
                                       color: AppColors.textMuted,

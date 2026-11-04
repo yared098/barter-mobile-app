@@ -3,15 +3,19 @@ import 'package:barter_ethio/providers/offers_provider.dart';
 import 'package:barter_ethio/providers/requests_provider.dart';
 import 'package:barter_ethio/screens/chat/chats_screen.dart';
 import 'package:barter_ethio/screens/barter/product_detail_screen.dart';
+import 'package:barter_ethio/screens/barter/my_products_screen.dart';
 import 'package:barter_ethio/widgets/image_gallery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'subscription_history_screen.dart';
 import '../widgets/match_card.dart';
 import '../widgets/upgrade_prompt_sheet.dart';
 import '../providers/auth_provider.dart';
 import '../providers/matches_provider.dart';
 import '../providers/products_provider.dart';
 import '../theme.dart';
+import '../utils/subscription_access.dart';
+import '../widgets/premium_checkout_sheet.dart';
 import '../widgets/empty_view.dart';
 import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
@@ -83,92 +87,117 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
+class _DrawerSectionLabel extends StatelessWidget {
+  final String label;
+
+  const _DrawerSectionLabel({required this.label});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
+    child: Text(
+      label,
+      style: const TextStyle(
+        color: AppColors.textSubtle,
+        fontSize: 10,
+        letterSpacing: 1,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+  );
+}
+
+class _DrawerSubscriptionCard extends StatelessWidget {
+  final String summary;
+  final bool paid;
+  final VoidCallback onTap;
+  final VoidCallback onUpgrade;
+
+  const _DrawerSubscriptionCard({
+    required this.summary,
+    required this.paid,
+    required this.onTap,
+    required this.onUpgrade,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.symmetric(horizontal: 8),
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: AppColors.primaryLight.withValues(alpha: 0.65),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: AppColors.primary.withValues(alpha: 0.12)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(
+              Icons.workspace_premium_rounded,
+              color: AppColors.primary,
+              size: 19,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                paid ? 'Your plan' : 'Get more from Barter',
+                style: const TextStyle(
+                  color: AppColors.text,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: 'Plans & payments',
+              onPressed: onTap,
+              icon: const Icon(
+                Icons.receipt_long_outlined,
+                color: AppColors.primary,
+                size: 20,
+              ),
+            ),
+          ],
+        ),
+        Text(
+          summary,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: AppColors.textMuted,
+            fontSize: 11,
+            height: 1.35,
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton(
+            onPressed: paid ? onTap : onUpgrade,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(38),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: Text(paid ? 'Manage plan' : 'Explore plans'),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 // ═══════════════════════════════════════════════════════
 //  SHARED HELPERS
 // ═══════════════════════════════════════════════════════
 
 final _whitespace = RegExp(r'\s+');
-
-bool hasPaidAccess(dynamic user) {
-  if (user == null) return false;
-  final tier = user['tier'] as String?;
-  final now = DateTime.now();
-
-  if (tier == 'PRO') {
-    final exp = user['proExpiresAt'];
-    if (exp == null) return true;
-    try {
-      return DateTime.parse(exp as String).isAfter(now);
-    } catch (_) {
-      return true;
-    }
-  }
-
-  if (tier == 'DAILY') {
-    final exp = user['dailyPassExpiresAt'];
-    if (exp == null) return false;
-    try {
-      return DateTime.parse(exp as String).isAfter(now);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  if (tier == 'CREDIT') {
-    final credits = (user['creditsRemaining'] as num?)?.toInt() ?? 0;
-    return credits > 0;
-  }
-
-  return false;
-}
-
-String tierLabel(dynamic user) {
-  final tier = user?['tier'] as String?;
-  if (tier == 'PRO' || tier == 'DAILY' || tier == 'CREDIT') return tier!;
-  return '';
-}
-
-String tierSummary(dynamic user) {
-  if (user == null) return 'Not signed in';
-  final tier = user['tier'] as String? ?? 'FREE';
-  final now = DateTime.now();
-
-  if (tier == 'PRO') {
-    final exp = user['proExpiresAt'];
-    if (exp != null) {
-      try {
-        final dt = DateTime.parse(exp as String);
-        if (dt.isAfter(now)) {
-          final days = dt.difference(now).inDays;
-          final budget = (user['proBudgetRemaining'] as num?)?.toInt() ?? 0;
-          return 'PRO · $budget posts left · $days days';
-        }
-      } catch (_) {}
-    }
-    return 'PRO';
-  }
-
-  if (tier == 'DAILY') {
-    final exp = user['dailyPassExpiresAt'];
-    if (exp != null) {
-      try {
-        final dt = DateTime.parse(exp as String);
-        if (dt.isAfter(now)) {
-          final hrs = dt.difference(now).inHours;
-          return 'Daily Pass · ${hrs}h left';
-        }
-      } catch (_) {}
-    }
-    return 'Daily Pass (expired)';
-  }
-
-  if (tier == 'CREDIT') {
-    final credits = (user['creditsRemaining'] as num?)?.toInt() ?? 0;
-    return '$credits post credits';
-  }
-
-  return 'Free plan · 1 post/day';
-}
 
 String resolveName(dynamic user) {
   final name = (user?['name'] as String?)?.trim();
@@ -454,6 +483,11 @@ class _AppDrawer extends ConsumerWidget {
     final summary = tierSummary(user);
 
     final currentUserId = user?['id'] as String?;
+    final products = ref.watch(myProductsProvider).value ?? const [];
+    final activeProductCount = products
+        .whereType<Map<String, dynamic>>()
+        .where((product) => product['status'] == 'AVAILABLE')
+        .length;
     final wantedFeed =
         ref.watch(wantedFeedProvider('all')).asData?.value ?? const [];
 
@@ -513,11 +547,35 @@ class _AppDrawer extends ConsumerWidget {
       );
     }
 
+    void handleMyProducts() {
+      nav.pop();
+      nav.push(
+        MaterialPageRoute(builder: (_) => const MyProductsScreen()),
+      );
+    }
+
     void handleChats() {
       nav.pop();
       nav.push(
         MaterialPageRoute(builder: (_) => const ChatsScreen()),
       );
+    }
+
+    void handleSubscriptionHistory() {
+      nav.pop();
+      nav.push(
+        MaterialPageRoute(
+          builder: (_) => const SubscriptionHistoryScreen(),
+        ),
+      );
+    }
+
+    Future<void> handleUpgrade() async {
+      nav.pop();
+      final upgraded = await showPremiumSheet(context);
+      if (!context.mounted || !upgraded) return;
+      await ref.read(authProvider.notifier).refreshUser();
+      ref.invalidate(matchesProvider);
     }
 
     Future<void> handleRefresh() async {
@@ -541,7 +599,9 @@ class _AppDrawer extends ConsumerWidget {
     }
 
     return Drawer(
-      width: MediaQuery.of(context).size.width * 0.82,
+      width: (MediaQuery.of(context).size.width * 0.88)
+          .clamp(300.0, 400.0)
+          .toDouble(),
       backgroundColor: Colors.white,
       child: SafeArea(
         child: Column(
@@ -549,7 +609,7 @@ class _AppDrawer extends ConsumerWidget {
           children: [
             // ── Header ──
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -599,10 +659,7 @@ class _AppDrawer extends ConsumerWidget {
                   ),
                   const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 6,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
@@ -638,15 +695,30 @@ class _AppDrawer extends ConsumerWidget {
             // ── Actions ──
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.symmetric(vertical: 8),
+                padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
                 children: [
+                  const _DrawerSectionLabel(label: 'YOUR ACCOUNT'),
+                  _DrawerSubscriptionCard(
+                    summary: summary,
+                    paid: paid,
+                    onTap: handleSubscriptionHistory,
+                    onUpgrade: handleUpgrade,
+                  ),
+                  const SizedBox(height: 12),
+                  const _DrawerSectionLabel(label: 'EXPLORE'),
                   _DrawerItem(
                     icon: Icons.add_circle_outline_rounded,
                     label: 'Post Product',
-                    subtitle: paid || pendingOffers == 0
-                        ? 'Share something you want to swap'
-                        : 'Post another item',
+                    subtitle: !paid && activeProductCount > 0
+                        ? 'Upgrade to post another item'
+                        : 'Share something you want to swap',
                     onTap: handlePost,
+                  ),
+                  _DrawerItem(
+                    icon: Icons.inventory_2_outlined,
+                    label: 'My posts',
+                    subtitle: 'Manage your listings and matches',
+                    onTap: handleMyProducts,
                   ),
                   _DrawerItem(
                     icon: Icons.campaign_rounded,
@@ -662,12 +734,13 @@ class _AppDrawer extends ConsumerWidget {
                     trailingCount: pendingOffers,
                     onTap: handleChats,
                   ),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 8,
-                    ),
-                    child: Divider(height: 1, color: AppColors.divider),
+                  const SizedBox(height: 12),
+                  const _DrawerSectionLabel(label: 'SETTINGS'),
+                  _DrawerItem(
+                    icon: Icons.receipt_long_outlined,
+                    label: 'Plans & payments',
+                    subtitle: 'View your plan and payment history',
+                    onTap: handleSubscriptionHistory,
                   ),
                   _DrawerItem(
                     icon: Icons.refresh_rounded,
@@ -675,27 +748,31 @@ class _AppDrawer extends ConsumerWidget {
                     subtitle: 'Sync your matches and profile',
                     onTap: handleRefresh,
                   ),
-                  _DrawerItem(
-                    icon: Icons.logout_rounded,
-                    label: t.signOut,
-                    subtitle: 'Sign out of your account',
-                    destructive: true,
-                    onTap: handleLogout,
-                  ),
                 ],
               ),
             ),
 
             // ── Footer ──
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
-              child: Text(
-                'Barter Ethio · v1.0',
-                style: TextStyle(
-                  fontSize: 10.5,
-                  color: AppColors.textSubtle,
-                  fontWeight: FontWeight.w500,
-                ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+              child: Column(
+                children: [
+                  _DrawerItem(
+                    icon: Icons.logout_rounded,
+                    label: t.signOut,
+                    destructive: true,
+                    onTap: handleLogout,
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Barter Ethio · v1.0',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      color: AppColors.textSubtle,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -967,7 +1044,7 @@ class _MatchesList extends StatelessWidget {
     final tier = (data['tier'] as String?) ?? 'FREE';
     final isFree = tier == 'FREE';
 
-    if (matches.isEmpty) {
+    if (matches.isEmpty && teasers.isEmpty) {
       return EmptyView(
         icon: Icons.explore_outlined,
         title: t.noMatchesYet,
@@ -986,68 +1063,29 @@ class _MatchesList extends StatelessWidget {
       onRefresh: onRefresh,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryLight,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    isFree
-                        ? '${matches.length} of $total'
-                        : t.matchesCount(total),
-                    style: const TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 11.5,
-                    ),
-                  ),
-                ),
-                const Spacer(),
-                if (isFree && hidden > 0)
-                  Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: openUpgrade,
-                      borderRadius: BorderRadius.circular(20),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        child: Row(
-                          children: const [
-                            Icon(
-                              Icons.workspace_premium,
-                              size: 13,
-                              color: AppColors.primary,
-                            ),
-                            SizedBox(width: 3),
-                            Text(
-                              'Upgrade',
-                              style: TextStyle(
-                                fontSize: 11.5,
-                                color: AppColors.primary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
+          _MatchesHero(
+            visible: matches.length,
+            total: total is num ? total.toInt() : matches.length,
+            hidden: hidden is num ? hidden.toInt() : 0,
+            isFree: isFree,
+            onUpgrade: openUpgrade,
           ),
+          const SizedBox(height: 14),
+          if (matches.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 22),
+              child: Text(
+                t.noMatchesYet,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppColors.textMuted,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
 
           ...matches.map((m) {
             final match = m as Map<String, dynamic>;
@@ -1092,6 +1130,100 @@ class _MatchesList extends StatelessWidget {
               onOpenUpgrade: openUpgrade,
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _MatchesHero extends StatelessWidget {
+  final int visible;
+  final int total;
+  final int hidden;
+  final bool isFree;
+  final VoidCallback onUpgrade;
+
+  const _MatchesHero({
+    required this.visible,
+    required this.total,
+    required this.hidden,
+    required this.isFree,
+    required this.onUpgrade,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final title = isFree ? '$visible of $total matches' : '$total matches';
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.primary, AppColors.primaryDark],
+        ),
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.18),
+            blurRadius: 16,
+            offset: const Offset(0, 7),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: const Icon(
+              Icons.auto_awesome_rounded,
+              color: Colors.white,
+              size: 25,
+            ),
+          ),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Picked for you',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.82),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (isFree && hidden > 0)
+            IconButton(
+              tooltip: 'Unlock all matches',
+              onPressed: onUpgrade,
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white.withValues(alpha: 0.16),
+              ),
+              icon: const Icon(
+                Icons.lock_open_rounded,
+                color: Colors.white,
+                size: 20,
+              ),
+            ),
         ],
       ),
     );

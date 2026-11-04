@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../config.dart';
@@ -194,8 +195,7 @@ class MatchCard extends StatelessWidget {
               bottom: 3,
               right: 3,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(8),
@@ -228,8 +228,7 @@ class MatchCard extends StatelessWidget {
               top: 4,
               right: 4,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.95),
                   borderRadius: BorderRadius.circular(6),
@@ -262,9 +261,9 @@ class MatchCard extends StatelessWidget {
   }
 
   Widget _imageFallback(Color primary) => Container(
-        color: primary.withValues(alpha: 0.08),
-        child: Icon(Icons.swap_horiz_rounded, color: primary, size: 26),
-      );
+    color: primary.withValues(alpha: 0.08),
+    child: Icon(Icons.swap_horiz_rounded, color: primary, size: 26),
+  );
 
   // ─────────────────────────────────────────────────
   //  BODY
@@ -404,10 +403,7 @@ class MatchCard extends StatelessWidget {
             data.owner ?? '',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontSize: 10.5,
-              color: AppColors.textMuted,
-            ),
+            style: const TextStyle(fontSize: 10.5, color: AppColors.textMuted),
           ),
         ),
         Container(
@@ -453,10 +449,7 @@ class MatchCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: primary.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(5),
-        border: Border.all(
-          color: primary.withValues(alpha: 0.18),
-          width: 0.8,
-        ),
+        border: Border.all(color: primary.withValues(alpha: 0.18), width: 0.8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
