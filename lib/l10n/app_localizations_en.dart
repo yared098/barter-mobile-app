@@ -870,4 +870,280 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loadMore => 'Load more';
+
+  @override
+  String get introDiscoverTitle => 'Discover things to trade';
+
+  @override
+  String get introDiscoverBody =>
+      'Browse local items and find a match for something you already own.';
+
+  @override
+  String get introWantedTitle => 'Say what you need';
+
+  @override
+  String get introWantedBody =>
+      'Post a wanted request or browse nearby requests to find the right swap.';
+
+  @override
+  String get introChatTitle => 'Chat and make a swap';
+
+  @override
+  String get introChatBody =>
+      'Talk through the details, agree on an exchange, and meet to swap safely.';
+
+  @override
+  String get introSkip => 'Skip';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introStart => 'Get started';
+
+  @override
+  String get plansAndPayments => 'Plans & payments';
+
+  @override
+  String get getMoreFromBarter => 'Get more from Barter';
+
+  @override
+  String get managePlan => 'Manage plan';
+
+  @override
+  String get paymentHistory => 'Payment history';
+
+  @override
+  String get noPaymentsYet => 'No payments yet';
+
+  @override
+  String get paymentHistoryEmptyMessage =>
+      'Your completed and pending plan purchases will appear here.';
+
+  @override
+  String get explorePlans => 'Explore plans';
+
+  @override
+  String get currentPlan => 'Current plan';
+
+  @override
+  String get dateUnavailable => 'Date unavailable';
+
+  @override
+  String get deletePostConfirm => 'Delete this post?';
+
+  @override
+  String deletePostBody(String title) {
+    return '\"$title\" will be permanently removed.';
+  }
+
+  @override
+  String get postDeleted => 'Post deleted';
+
+  @override
+  String get myPosts => 'My posts';
+
+  @override
+  String get allPosts => 'All posts';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get viewMatches => 'View matches';
+
+  @override
+  String get matched => 'Matched';
+
+  @override
+  String matchesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count matches found',
+      one: '1 match found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get editDeleteAvailableHint =>
+      'Editing and deleting are available only for available posts.';
+
+  @override
+  String get noPostsYet => 'No posts yet';
+
+  @override
+  String get myPostsEmptyMessage =>
+      'Your items and their match activity will appear here.';
+
+  @override
+  String postCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posts',
+      one: '1 post',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String availableForMatching(int count) {
+    return '$count available for matching';
+  }
+
+  @override
+  String matchActivityLoadError(String error) {
+    return 'Match activity could not be loaded: $error';
+  }
+
+  @override
+  String get matchActivityUnavailable =>
+      'Match activity is unavailable. Try again above.';
+
+  @override
+  String get noMatchesForPosts => 'No matches for your available posts yet.';
+
+  @override
+  String get noPostsToShow => 'No posts to show.';
+
+  @override
+  String get untitledPost => 'Untitled post';
+
+  @override
+  String get searchChatsHint => 'Search people, items, or messages';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get allItems => 'All';
+
+  @override
+  String get unread => 'Unread';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String get menu => 'Menu';
+
+  @override
+  String get unlockAllMatches => 'Unlock all matches';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String photoNumber(int number) {
+    return 'Photo $number';
+  }
+
+  @override
+  String offerTradeForProduct(String title) {
+    return 'Trade your product for \"$title\"';
+  }
+
+  @override
+  String get chooseProductToOffer => 'Choose which product to offer';
+
+  @override
+  String loadMyProductsFailed(String error) {
+    return 'Could not load your products: $error';
+  }
+
+  @override
+  String get messageOptional => 'Message (optional)';
+
+  @override
+  String get offerNoteHint => 'Add a note for the other person...';
+
+  @override
+  String get noProductsAvailable => 'No products available';
+
+  @override
+  String get needProductToOffer =>
+      'You need at least one available product to make an offer.';
+
+  @override
+  String get cancelPayment => 'Cancel payment';
+
+  @override
+  String get checkoutLoadFailed => 'Could not load checkout';
+
+  @override
+  String get checkInternetAndRetry =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get imageLoadFailed => 'Failed to load image';
+
+  @override
+  String get yourAccount => 'YOUR ACCOUNT';
+
+  @override
+  String get explore => 'EXPLORE';
+
+  @override
+  String get settings => 'SETTINGS';
+
+  @override
+  String get matchedItemsSubtitle => 'See items matched to your posts';
+
+  @override
+  String get upgradeToPostAnotherItem => 'Upgrade to post another item';
+
+  @override
+  String get shareSwapItem => 'Share something you want to swap';
+
+  @override
+  String get managePostsSubtitle => 'Manage your listings and matches';
+
+  @override
+  String get seeWantedRequests => 'See what people are looking for';
+
+  @override
+  String get activeConversations => 'Your active barter conversations';
+
+  @override
+  String get viewPlanPaymentHistory => 'View your plan and payment history';
+
+  @override
+  String get syncMatchesProfile => 'Sync your matches and profile';
+
+  @override
+  String themeSaveFailed(String error) {
+    return 'Could not save theme setting: $error';
+  }
+
+  @override
+  String get otpCheckEmail => 'Check your email';
+
+  @override
+  String otpCodeSentTo(String email) {
+    return 'We sent a 6-digit code to\n$email';
+  }
+
+  @override
+  String get verificationCode => 'Verification code';
+
+  @override
+  String get verifyContinue => 'Verify & continue';
+
+  @override
+  String get devOtpHint =>
+      'Dev mode: no code is actually sent. Use any 6 digits.';
+
+  @override
+  String get invalidOtpCode => 'Enter the 6-digit code';
+
+  @override
+  String get loadingBarter => 'Loading your barter';
 }

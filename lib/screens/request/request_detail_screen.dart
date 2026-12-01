@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+
 import '../chat/chat_detail_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/auth_provider.dart';
@@ -13,7 +14,6 @@ import '../../widgets/error_view.dart';
 import '../../widgets/loading_view.dart';
 import '../../config.dart';
 import '../../widgets/image_gallery.dart';
-
 
 class RequestDetailScreen extends ConsumerStatefulWidget {
   final String requestId;
@@ -40,31 +40,35 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
   //     ref.invalidate(requestDetailProvider(widget.requestId));
   //     _snack(_t.replySentSuccess);
   //   }
-  // }  
+  // }
 
   Future<void> _respond() async {
-  final data = ref.read(requestDetailProvider(widget.requestId)).asData?.value;
-  if (data == null) return;
+    final data = ref
+        .read(requestDetailProvider(widget.requestId))
+        .asData
+        ?.value;
+    if (data == null) return;
 
-  final result = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    builder: (_) => _ReplySheet(
-      requestId: widget.requestId,
-      request: data,          // ← NEW
-    ),
-  );
-  if (result == true) {
-    ref.invalidate(requestDetailProvider(widget.requestId));
-    _snack(_t.replySentSuccess);
+    final result = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _ReplySheet(
+        requestId: widget.requestId,
+        request: data, // ← NEW
+      ),
+    );
+    if (result == true) {
+      ref.invalidate(requestDetailProvider(widget.requestId));
+      _snack(_t.replySentSuccess);
+    }
   }
-}
 
   Future<void> _accept(String replyId) async {
     final t = _t;
 
-    final confirmed = await showDialog<bool>(
+    final confirmed =
+        await showDialog<bool>(
           context: context,
           builder: (_) => AlertDialog(
             title: Text(t.acceptThisReply),
@@ -98,19 +102,16 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
 
       ref.invalidate(requestDetailProvider(widget.requestId));
       ref.invalidate(wantedFeedProvider('mine'));
-      ref.invalidate(incomingOffersProvider);   // ← NEW
-      ref.invalidate(outgoingOffersProvider);   // ← NEW
-      ref.invalidate(allChatsProvider);         // ← NEW
-
+      ref.invalidate(incomingOffersProvider); // ← NEW
+      ref.invalidate(outgoingOffersProvider); // ← NEW
+      ref.invalidate(allChatsProvider); // ← NEW
 
       if (!mounted) return;
 
       final offerId = result['offerId'] as String?;
       if (offerId != null) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (_) => ChatDetailScreen(offerId: offerId),
-          ),
+          MaterialPageRoute(builder: (_) => ChatDetailScreen(offerId: offerId)),
         );
       } else {
         _snack(t.replyAcceptedSuccess);
@@ -148,19 +149,17 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final t = _t;
+    final colors = Theme.of(context).colorScheme;
     final async = ref.watch(requestDetailProvider(widget.requestId));
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
+        toolbarHeight: 56,
         title: Text(
           t.request,
-          style: const TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: 16.5,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5),
         ),
-        backgroundColor: AppColors.white,
         elevation: 0,
       ),
       body: async.when(
@@ -171,37 +170,41 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
               ref.invalidate(requestDetailProvider(widget.requestId)),
         ),
         data: (r) {
-  // ── Robust flag resolution ──
-  // Prefer backend flags. Fall back to comparing IDs directly
-  // if the backend is a stale version that doesn't return them yet.
-  final me = ref.read(authProvider).user?['id'] as String?;
-  final author = r['author'] as Map<String, dynamic>?;
-  final authorId = r['authorId'] as String? ?? author?['id'] as String?;
+          // ── Robust flag resolution ──
+          // Prefer backend flags. Fall back to comparing IDs directly
+          // if the backend is a stale version that doesn't return them yet.
+          final me = ref.read(authProvider).user?['id'] as String?;
+          final author = r['author'] as Map<String, dynamic>?;
+          final authorId = r['authorId'] as String? ?? author?['id'] as String?;
 
-  final responses = (r['responses'] as List?) ?? [];
-  final status = r['status'] as String? ?? 'OPEN';
+          final responses = (r['responses'] as List?) ?? [];
+          final status = r['status'] as String? ?? 'OPEN';
 
-  final isAuthor = (r['isAuthor'] as bool?) ??
-      (me != null && me == authorId);
+          final isAuthor =
+              (r['isAuthor'] as bool?) ?? (me != null && me == authorId);
 
-  final canRespond = (r['canRespond'] as bool?) ??
-      (!isAuthor && status == 'OPEN' && responses.isEmpty);
+          final canRespond =
+              (r['canRespond'] as bool?) ??
+              (!isAuthor && status == 'OPEN' && responses.isEmpty);
 
-  final canAccept = (r['canAccept'] as bool?) ??
-      (isAuthor && status == 'OPEN' && responses.isNotEmpty);
+          final canAccept =
+              (r['canAccept'] as bool?) ??
+              (isAuthor && status == 'OPEN' && responses.isNotEmpty);
 
-  // ── Debug log (remove after verifying) ──
-  // ignore: avoid_print
-  print('[RequestDetail] me=$me authorId=$authorId '
-      'isAuthor=$isAuthor canRespond=$canRespond canAccept=$canAccept '
-      'responses=${responses.length} status=$status');
+          // ── Debug log (remove after verifying) ──
+          // ignore: avoid_print
+          print(
+            '[RequestDetail] me=$me authorId=$authorId '
+            'isAuthor=$isAuthor canRespond=$canRespond canAccept=$canAccept '
+            'responses=${responses.length} status=$status',
+          );
 
-  return RefreshIndicator(
-    color: AppColors.primary,
-    onRefresh: () async {
-      ref.invalidate(requestDetailProvider(widget.requestId));
-      await ref.read(requestDetailProvider(widget.requestId).future);
-    },
+          return RefreshIndicator(
+            color: AppColors.primary,
+            onRefresh: () async {
+              ref.invalidate(requestDetailProvider(widget.requestId));
+              await ref.read(requestDetailProvider(widget.requestId).future);
+            },
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
@@ -246,10 +249,10 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                           canAccept
                               ? t.pickBestOffer
                               : t.replyCount(responses.length),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.text,
+                            color: colors.onSurface,
                           ),
                         ),
                       ),
@@ -279,7 +282,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryLight.withValues(alpha: 0.5),
+                        color: colors.primaryContainer.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -293,9 +296,9 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                           Expanded(
                             child: Text(
                               t.noRepliesPullToRefresh,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
-                                color: AppColors.textMuted,
+                                color: colors.onSurfaceVariant,
                               ),
                             ),
                           ),
@@ -320,10 +323,10 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                   const SizedBox(height: 14),
                   Text(
                     t.yourReply,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.text,
+                      color: colors.onSurface,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -345,8 +348,7 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2E7D32)
-                          .withValues(alpha: 0.10),
+                      color: const Color(0xFF2E7D32).withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -379,276 +381,273 @@ class _RequestDetailScreenState extends ConsumerState<RequestDetailScreen> {
     );
   }
 
-Widget _headerCard(Map<String, dynamic> r) {
-  final t = _t;
-  final primary = AppColors.primary;
-  final author = r['author'] as Map<String, dynamic>?;
-  final authorName = (author?['name'] as String?) ?? t.someone;
-  final title = r['title'] as String? ?? '—';
-  final desc = r['description'] as String? ?? '';
-  final status = r['status'] as String? ?? 'OPEN';
-  final type = r['type'] as String? ?? 'BUY';
-  final location = r['location'] as String?;
-  final budgetMin = (r['budgetMin'] as num?)?.toDouble();
-  final budgetMax = (r['budgetMax'] as num?)?.toDouble();
-  final specs = (r['specifications'] as Map?) ?? {};
+  Widget _headerCard(Map<String, dynamic> r) {
+    final t = _t;
+    final primary = AppColors.primary;
+    final colors = Theme.of(context).colorScheme;
+    final author = r['author'] as Map<String, dynamic>?;
+    final authorName = (author?['name'] as String?) ?? t.someone;
+    final title = r['title'] as String? ?? '—';
+    final desc = r['description'] as String? ?? '';
+    final status = r['status'] as String? ?? 'OPEN';
+    final type = r['type'] as String? ?? 'BUY';
+    final location = r['location'] as String?;
+    final budgetMin = (r['budgetMin'] as num?)?.toDouble();
+    final budgetMax = (r['budgetMax'] as num?)?.toDouble();
+    final specs = (r['specifications'] as Map?) ?? {};
 
-  // ⭐ NEW: collect image URLs
-  final rawImages = r['images'];
-  final List<String> images = [];
-  if (rawImages is List) {
-    for (final item in rawImages) {
-      if (item is String && item.trim().isNotEmpty) {
-        final resolved = AppConfig.resolveImageUrl(item);
-        if (resolved.isNotEmpty) images.add(resolved);
+    // ⭐ NEW: collect image URLs
+    final rawImages = r['images'];
+    final List<String> images = [];
+    if (rawImages is List) {
+      for (final item in rawImages) {
+        if (item is String && item.trim().isNotEmpty) {
+          final resolved = AppConfig.resolveImageUrl(item);
+          if (resolved.isNotEmpty) images.add(resolved);
+        }
       }
+    } else if (rawImages is String && rawImages.trim().isNotEmpty) {
+      final resolved = AppConfig.resolveImageUrl(rawImages);
+      if (resolved.isNotEmpty) images.add(resolved);
     }
-  } else if (rawImages is String && rawImages.trim().isNotEmpty) {
-    final resolved = AppConfig.resolveImageUrl(rawImages);
-    if (resolved.isNotEmpty) images.add(resolved);
-  }
 
-  return Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: AppColors.white,
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(
-        color: primary.withValues(alpha: 0.12),
-        width: 1,
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: primary.withValues(alpha: 0.12), width: 1),
+        boxShadow: [
+          BoxShadow(
+            color: primary.withValues(alpha: 0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
-      boxShadow: [
-        BoxShadow(
-          color: primary.withValues(alpha: 0.05),
-          blurRadius: 12,
-          offset: const Offset(0, 3),
-        ),
-      ],
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // ── Top chips: status + type + author ──
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: primary.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                _statusLabel(status, t),
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                  color: primary,
-                  letterSpacing: 0.3,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // ── Top chips: status + type + author ──
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: primary.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  _statusLabel(status, t),
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    color: primary,
+                    letterSpacing: 0.3,
+                  ),
                 ),
               ),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: colors.outline.withValues(alpha: 0.4),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  _typeLabel(type, t),
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w800,
+                    color: colors.onSurfaceVariant,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Flexible(
+                child: Text(
+                  t.postedBy(authorName),
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: colors.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          // ── Title ──
+          const SizedBox(height: 12),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: colors.onSurface,
+              height: 1.3,
             ),
-            const SizedBox(width: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.border.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                _typeLabel(type, t),
-                style: const TextStyle(
-                  fontSize: 9.5,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textMuted,
-                  letterSpacing: 0.3,
-                ),
-              ),
-            ),
-            const Spacer(),
-            Flexible(
-              child: Text(
-                t.postedBy(authorName),
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.textMuted,
-                  fontWeight: FontWeight.w600,
-                ),
+          ),
+
+          // ── Description ──
+          if (desc.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              desc,
+              style: TextStyle(
+                fontSize: 13,
+                color: colors.onSurfaceVariant,
+                height: 1.45,
               ),
             ),
           ],
-        ),
 
-        // ── Title ──
-        const SizedBox(height: 12),
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: AppColors.text,
-            height: 1.3,
-          ),
-        ),
-
-        // ── Description ──
-        if (desc.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text(
-            desc,
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.textMuted,
-              height: 1.45,
-            ),
-          ),
-        ],
-
-        // ⭐ NEW — Image gallery (shown only if images exist)
-        // ⭐ Image gallery — tap to open full-screen viewer
-if (images.isNotEmpty) ...[
-  const SizedBox(height: 12),
-  SizedBox(
-    height: 90,
-    child: ListView.separated(
-      scrollDirection: Axis.horizontal,
-      itemCount: images.length,
-      separatorBuilder: (_, __) => const SizedBox(width: 8),
-      itemBuilder: (_, i) {
-        return GestureDetector(
-          onTap: () => showImageGallery(
-            context,
-            images: images,
-            initialIndex: i,   // ⭐ opens at the tapped image
-          ),
-          child: Hero(
-            tag: 'request-image-$i',
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.network(
-                images[i],
-                width: 90,
-                height: 90,
-                fit: BoxFit.cover,
-                loadingBuilder: (_, child, progress) {
-                  if (progress == null) return child;
-                  return Container(
-                    width: 90,
-                    height: 90,
-                    color: Colors.grey.shade200,
-                    child: const Center(
-                      child: SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+          // ⭐ NEW — Image gallery (shown only if images exist)
+          // ⭐ Image gallery — tap to open full-screen viewer
+          if (images.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 90,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: images.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (_, i) {
+                  return GestureDetector(
+                    onTap: () => showImageGallery(
+                      context,
+                      images: images,
+                      initialIndex: i, // ⭐ opens at the tapped image
+                    ),
+                    child: Hero(
+                      tag: 'request-image-$i',
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.network(
+                          images[i],
+                          width: 90,
+                          height: 90,
+                          fit: BoxFit.cover,
+                          loadingBuilder: (_, child, progress) {
+                            if (progress == null) return child;
+                            return Container(
+                              width: 90,
+                              height: 90,
+                              color: colors.surfaceContainerHighest,
+                              child: const Center(
+                                child: SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                          errorBuilder: (_, __, ___) => Container(
+                            width: 90,
+                            height: 90,
+                            color: colors.surfaceContainerHighest,
+                            child: Center(
+                              child: Icon(
+                                Icons.broken_image_outlined,
+                                size: 20,
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   );
                 },
-                errorBuilder: (_, __, ___) => Container(
-                  width: 90,
-                  height: 90,
-                  color: Colors.grey.shade200,
-                  child: const Center(
-                    child: Icon(
-                      Icons.broken_image_outlined,
-                      size: 20,
-                      color: Colors.grey,
+              ),
+            ),
+          ],
+
+          // ── Specifications ──
+          if (specs.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: specs.entries.map((e) {
+                return Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: primary.withValues(alpha: 0.07),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    '${e.key}: ${e.value}',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: primary,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+
+          // ── Budget + location row ──
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              if (budgetMin != null || budgetMax != null) ...[
+                Icon(
+                  Icons.payments_outlined,
+                  size: 14,
+                  color: primary.withValues(alpha: 0.7),
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  _budgetLabel(t, budgetMin, budgetMax),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: colors.onSurface,
+                  ),
+                ),
+              ],
+              if ((budgetMin != null || budgetMax != null) && location != null)
+                const SizedBox(width: 12),
+              if (location != null) ...[
+                Icon(
+                  Icons.place_outlined,
+                  size: 14,
+                  color: primary.withValues(alpha: 0.7),
+                ),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    location,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
                 ),
-              ),
-            ),
-          ),
-        );
-      },
-    ),
-  ),
-],
-
-        // ── Specifications ──
-        if (specs.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: specs.entries.map((e) {
-              return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: primary.withValues(alpha: 0.07),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  '${e.key}: ${e.value}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: primary,
-                  ),
-                ),
-              );
-            }).toList(),
+              ],
+            ],
           ),
         ],
-
-        // ── Budget + location row ──
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            if (budgetMin != null || budgetMax != null) ...[
-              Icon(
-                Icons.payments_outlined,
-                size: 14,
-                color: primary.withValues(alpha: 0.7),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                _budgetLabel(t, budgetMin, budgetMax),
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.text,
-                ),
-              ),
-            ],
-            if ((budgetMin != null || budgetMax != null) && location != null)
-              const SizedBox(width: 12),
-            if (location != null) ...[
-              Icon(
-                Icons.place_outlined,
-                size: 14,
-                color: primary.withValues(alpha: 0.7),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(
-                  location,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textMuted,
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ],
-    ),
-  );
-}
+      ),
+    );
+  }
 
   String _budgetLabel(AppLocalizations t, double? min, double? max) {
     if (min != null && max != null) {
-      return t.etbRange(
-        min.toStringAsFixed(0),
-        max.toStringAsFixed(0),
-      );
+      return t.etbRange(min.toStringAsFixed(0), max.toStringAsFixed(0));
     }
     if (min != null) return t.etbMinPlus(min.toStringAsFixed(0));
     return t.etbUpTo(max!.toStringAsFixed(0));
@@ -708,6 +707,7 @@ class _ReplyTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final primary = AppColors.primary;
+    final colors = Theme.of(context).colorScheme;
     final responder = reply['responder'] as Map<String, dynamic>?;
     final responderName = (responder?['name'] as String?) ?? t.someone;
     final message = reply['message'] as String? ?? '';
@@ -719,7 +719,7 @@ class _ReplyTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: status == 'ACCEPTED'
@@ -736,10 +736,10 @@ class _ReplyTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   responderName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.text,
+                    color: colors.onSurface,
                   ),
                 ),
               ),
@@ -755,13 +755,16 @@ class _ReplyTile extends StatelessWidget {
               const SizedBox(width: 6),
               if (status != 'PENDING')
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
-                    color: (status == 'ACCEPTED'
-                            ? const Color(0xFF2E7D32)
-                            : AppColors.textMuted)
-                        .withValues(alpha: 0.10),
+                    color:
+                        (status == 'ACCEPTED'
+                                ? const Color(0xFF2E7D32)
+                                : colors.onSurfaceVariant)
+                            .withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(5),
                   ),
                   child: Text(
@@ -771,7 +774,7 @@ class _ReplyTile extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: status == 'ACCEPTED'
                           ? const Color(0xFF2E7D32)
-                          : AppColors.textMuted,
+                          : colors.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -781,18 +784,15 @@ class _ReplyTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               t.offers(product['title'] ?? '—'),
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppColors.textMuted,
-              ),
+              style: TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
             ),
           ],
           const SizedBox(height: 6),
           Text(
             message,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
-              color: AppColors.text,
+              color: colors.onSurface,
               height: 1.4,
             ),
           ),
@@ -806,9 +806,7 @@ class _ReplyTile extends StatelessWidget {
                       onPressed: busy ? null : onAccept,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: primary,
-                        side: BorderSide(
-                          color: primary.withValues(alpha: 0.5),
-                        ),
+                        side: BorderSide(color: primary.withValues(alpha: 0.5)),
                         minimumSize: const Size.fromHeight(36),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -832,8 +830,8 @@ class _ReplyTile extends StatelessWidget {
                     child: OutlinedButton(
                       onPressed: busy ? null : onWithdraw,
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textMuted,
-                        side: const BorderSide(color: AppColors.border),
+                        foregroundColor: colors.onSurfaceVariant,
+                        side: BorderSide(color: colors.outline),
                         minimumSize: const Size.fromHeight(36),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -872,14 +870,10 @@ class _ReplyTile extends StatelessWidget {
   }
 }
 
-
 class _ReplySheet extends ConsumerStatefulWidget {
   final String requestId;
   final Map<String, dynamic> request;
-  const _ReplySheet({
-    required this.requestId,
-    required this.request,
-  });
+  const _ReplySheet({required this.requestId, required this.request});
 
   @override
   ConsumerState<_ReplySheet> createState() => _ReplySheetState();
@@ -947,8 +941,10 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
       _viewerLng = pos.longitude;
 
       try {
-        final places =
-            await placemarkFromCoordinates(pos.latitude, pos.longitude);
+        final places = await placemarkFromCoordinates(
+          pos.latitude,
+          pos.longitude,
+        );
         if (places.isNotEmpty) {
           final p = places.first;
           final parts = <String>[
@@ -991,15 +987,16 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
 
     setState(() => _sending = true);
     try {
-      await ref.read(requestsServiceProvider).reply(
+      await ref
+          .read(requestsServiceProvider)
+          .reply(
             widget.requestId,
             message: msg,
             productId: _productId,
             offeredPrice: double.tryParse(_priceCtrl.text.trim()),
             viewerLat: _requestRestricted ? _viewerLat : null,
             viewerLng: _requestRestricted ? _viewerLng : null,
-            viewerLocation:
-                _requestRestricted ? _viewerLocationName : null,
+            viewerLocation: _requestRestricted ? _viewerLocationName : null,
           );
       if (!mounted) return;
       Navigator.of(context).pop(true);
@@ -1017,10 +1014,11 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
     final t = AppLocalizations.of(context)!;
     final productsAsync = ref.watch(myProductsProvider);
     final viewInsets = MediaQuery.of(context).viewInsets.bottom;
+    final colors = Theme.of(context).colorScheme;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: colors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       padding: EdgeInsets.only(
@@ -1041,7 +1039,7 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.border,
+                    color: colors.outline,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -1049,19 +1047,16 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
               const SizedBox(height: 12),
               Text(
                 t.replyToRequest,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.text,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 t.requesterWillBeNotified,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textMuted,
-                ),
+                style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant),
               ),
 
               // ── location-gated request banner ──
@@ -1107,10 +1102,10 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
 
               Text(
                 t.attachProductOptional,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textMuted,
+                  color: colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: 6),
@@ -1125,9 +1120,9 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                   if (items.isEmpty) {
                     return Text(
                       t.noAvailableProductsMessage,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: AppColors.textMuted,
+                        color: colors.onSurfaceVariant,
                       ),
                     );
                   }
@@ -1142,8 +1137,8 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                         onTap: _sending
                             ? null
                             : () => setState(() {
-                                  _productId = selected ? null : id;
-                                }),
+                                _productId = selected ? null : id;
+                              }),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -1152,13 +1147,12 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                           decoration: BoxDecoration(
                             color: selected
                                 ? AppColors.primary
-                                : AppColors.primaryLight,
+                                : colors.primaryContainer,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: selected
                                   ? AppColors.primary
-                                  : AppColors.primary
-                                      .withValues(alpha: 0.2),
+                                  : AppColors.primary.withValues(alpha: 0.2),
                             ),
                           ),
                           child: Text(
@@ -1167,7 +1161,7 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: selected
-                                  ? Colors.white
+                                  ? colors.onPrimary
                                   : AppColors.primary,
                             ),
                           ),
@@ -1182,17 +1176,18 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
               TextField(
                 controller: _priceCtrl,
                 enabled: !_sending,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 style: const TextStyle(fontSize: 13.5),
                 decoration: InputDecoration(
                   hintText: t.askPriceOptional,
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     fontSize: 13,
-                    color: AppColors.textMuted,
+                    color: colors.onSurfaceVariant,
                   ),
                   filled: true,
-                  fillColor: AppColors.primaryLight.withValues(alpha: 0.4),
+                  fillColor: colors.surfaceContainerHighest,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 12,
@@ -1213,12 +1208,12 @@ class _ReplySheetState extends ConsumerState<_ReplySheet> {
                 style: const TextStyle(fontSize: 13.5),
                 decoration: InputDecoration(
                   hintText: t.replyMessageHint,
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     fontSize: 13,
-                    color: AppColors.textMuted,
+                    color: colors.onSurfaceVariant,
                   ),
                   filled: true,
-                  fillColor: AppColors.primaryLight.withValues(alpha: 0.4),
+                  fillColor: colors.surfaceContainerHighest,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 12,

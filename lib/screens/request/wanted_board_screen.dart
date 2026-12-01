@@ -18,7 +18,9 @@ import 'create_request_screen.dart';
 import 'request_detail_screen.dart';
 
 class WantedBoardScreen extends ConsumerStatefulWidget {
-  const WantedBoardScreen({super.key});
+  final bool showAppBar;
+
+  const WantedBoardScreen({super.key, this.showAppBar = true});
 
   @override
   ConsumerState<WantedBoardScreen> createState() => _WantedBoardScreenState();
@@ -29,7 +31,6 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
 
   String _scope = 'all';
 
-  bool _useLocation = false;
   bool _fetchingLocation = false;
 
   @override
@@ -48,9 +49,8 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
   Future<void> _toggleLocation() async {
     if (_fetchingLocation) return;
 
-    if (_useLocation) {
+    if (ref.read(userLocationProvider) != null) {
       ref.read(userLocationProvider.notifier).state = null;
-      setState(() => _useLocation = false);
       await _reloadActiveFeed();
       _snack('Showing all requests');
       return;
@@ -84,7 +84,6 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
         pos.longitude,
       );
       if (!mounted) return;
-      setState(() => _useLocation = true);
       await _reloadActiveFeed();
       _snack('Showing requests near you (~50 km)');
     } catch (e) {
@@ -149,15 +148,16 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final usingLocation = ref.watch(userLocationProvider) != null;
     final showFab = _scope == 'mine';
 
     return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: _buildAppBar(t),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      appBar: widget.showAppBar ? _buildAppBar(t, usingLocation) : null,
       floatingActionButton: showFab ? _buildPostFab(t) : null,
       body: Column(
         children: [
-          _buildScopeSelector(t),
+          _buildScopeSelector(t, usingLocation),
           Expanded(
             child: _FeedTab(
               key: ValueKey(_scope),
@@ -174,7 +174,8 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
     );
   }
 
-  Widget _buildScopeSelector(AppLocalizations t) {
+  Widget _buildScopeSelector(AppLocalizations t, bool usingLocation) {
+    final colors = Theme.of(context).colorScheme;
     final labels = {
       'all': t.browse,
       'mine': t.myRequests,
@@ -188,72 +189,108 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
-      child: Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: AppColors.primaryLight,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Row(
-          children: _scopes.map((scope) {
-            final selected = _scope == scope;
-            return Expanded(
-              child: Semantics(
-                button: true,
-                selected: selected,
-                label: labels[scope],
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(14),
-                    onTap: () => _switchScope(scope),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOut,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 5,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selected
-                            ? AppColors.primary
-                            : Colors.transparent,
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: _scopes.map((scope) {
+                final selected = _scope == scope;
+                return Expanded(
+                  child: Semantics(
+                    button: true,
+                    selected: selected,
+                    label: labels[scope],
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
                         borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            icons[scope],
-                            size: 16,
-                            color: selected
-                                ? Colors.white
-                                : AppColors.textMuted,
+                        onTap: () => _switchScope(scope),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          curve: Curves.easeOut,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 10,
                           ),
-                          const SizedBox(width: 5),
-                          Flexible(
-                            child: Text(
-                              labels[scope]!,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
+                          decoration: BoxDecoration(
+                            color: selected
+                                ? AppColors.primary
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                icons[scope],
+                                size: 16,
                                 color: selected
                                     ? Colors.white
-                                    : AppColors.textMuted,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
+                                    : colors.onSurfaceVariant,
                               ),
-                            ),
+                              const SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  labels[scope]!,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: selected
+                                        ? Colors.white
+                                        : colors.onSurfaceVariant,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
+                );
+              }).toList(),
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: _fetchingLocation ? null : _toggleLocation,
+              icon: _fetchingLocation
+                  ? SizedBox.square(
+                      dimension: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.primary,
+                      ),
+                    )
+                  : Icon(
+                      usingLocation
+                          ? Icons.location_on_rounded
+                          : Icons.near_me_outlined,
+                      size: 17,
+                    ),
+              label: Text(
+                _fetchingLocation
+                    ? 'Finding nearby requests…'
+                    : usingLocation
+                    ? 'Nearby · On'
+                    : 'Show nearby',
               ),
-            );
-          }).toList(),
-        ),
+              style: TextButton.styleFrom(
+                foregroundColor: colors.primary,
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -261,6 +298,7 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
   Widget _buildPostFab(AppLocalizations t) {
     final user = ref.watch(authProvider).user;
     final paid = hasPaidAccess(user);
+    final colors = Theme.of(context).colorScheme;
 
     final mineState = ref.watch(wantedFeedPagedProvider('mine'));
     final openCount = mineState.items
@@ -284,8 +322,8 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
     }
 
     return FloatingActionButton.extended(
-      backgroundColor: Colors.white,
-      foregroundColor: AppColors.primary,
+      backgroundColor: colors.surfaceContainerHighest,
+      foregroundColor: colors.primary,
       elevation: 5,
       onPressed: () =>
           showUpgradePromptSheet(context, reason: UpgradeReason.products),
@@ -299,8 +337,8 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
       icon: Container(
         width: 22,
         height: 22,
-        decoration: const BoxDecoration(
-          color: AppColors.primaryLight,
+        decoration: BoxDecoration(
+          color: colors.primaryContainer,
           shape: BoxShape.circle,
         ),
         child: const Icon(
@@ -320,7 +358,7 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar(AppLocalizations t) {
+  PreferredSizeWidget _buildAppBar(AppLocalizations t, bool usingLocation) {
     final darkPrimary =
         Color.lerp(AppColors.primary, Colors.black, 0.18) ?? AppColors.primary;
 
@@ -331,7 +369,7 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
     };
 
     return AppBar(
-      toolbarHeight: 60,
+      toolbarHeight: 56,
       elevation: 0,
       scrolledUnderElevation: 0,
       backgroundColor: Colors.transparent,
@@ -371,7 +409,7 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
       ),
       actions: [
         IconButton(
-          tooltip: _useLocation ? 'Showing nearby' : 'Show nearby',
+          tooltip: usingLocation ? 'Showing nearby' : 'Show nearby',
           onPressed: _fetchingLocation ? null : _toggleLocation,
           icon: _fetchingLocation
               ? const SizedBox(
@@ -386,13 +424,13 @@ class _WantedBoardScreenState extends ConsumerState<WantedBoardScreen> {
                   width: 34,
                   height: 34,
                   decoration: BoxDecoration(
-                    color: _useLocation
+                    color: usingLocation
                         ? Colors.white.withValues(alpha: 0.28)
                         : Colors.transparent,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    _useLocation
+                    usingLocation
                         ? Icons.location_on
                         : Icons.location_off_outlined,
                     color: Colors.white,
@@ -755,10 +793,13 @@ class _ReplyChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasReplies = count > 0;
+    final colors = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: hasReplies ? AppColors.primaryLight : Colors.grey.shade200,
+        color: hasReplies
+            ? colors.primaryContainer
+            : colors.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
@@ -774,7 +815,7 @@ class _ReplyChip extends StatelessWidget {
           Icon(
             Icons.chat_bubble_outline_rounded,
             size: 11,
-            color: hasReplies ? AppColors.primary : Colors.grey.shade700,
+            color: hasReplies ? colors.primary : colors.onSurfaceVariant,
           ),
           const SizedBox(width: 4),
           Text(

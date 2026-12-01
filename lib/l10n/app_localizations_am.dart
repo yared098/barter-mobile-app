@@ -856,4 +856,274 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get loadMore => 'ተጨማሪ ጫን';
+
+  @override
+  String get introDiscoverTitle => 'ለመለዋወጥ እቃዎችን ያግኙ';
+
+  @override
+  String get introDiscoverBody =>
+      'በአቅራቢያዎ ያሉ እቃዎችን ይመልከቱ እና ካለዎት እቃ ጋር የሚስማማውን ያግኙ።';
+
+  @override
+  String get introWantedTitle => 'የሚፈልጉትን ይናገሩ';
+
+  @override
+  String get introWantedBody =>
+      'የሚፈልጉትን እቃ ይለጥፉ ወይም ተስማሚ ልውውጥ ለማግኘት በአቅራቢያዎ ያሉ ጥያቄዎችን ይመልከቱ።';
+
+  @override
+  String get introChatTitle => 'ይወያዩ እና ይለዋወጡ';
+
+  @override
+  String get introChatBody =>
+      'ዝርዝሮችን ይወያዩ፣ በልውውጡ ይስማሙ እና እቃዎችን በደህና ለመለዋወጥ ይገናኙ።';
+
+  @override
+  String get introSkip => 'ዝለል';
+
+  @override
+  String get introNext => 'ቀጣይ';
+
+  @override
+  String get introStart => 'ይጀምሩ';
+
+  @override
+  String get plansAndPayments => 'እቅዶች እና ክፍያዎች';
+
+  @override
+  String get getMoreFromBarter => 'ከባርተር የበለጠ ያግኙ';
+
+  @override
+  String get managePlan => 'እቅድን ያስተዳድሩ';
+
+  @override
+  String get paymentHistory => 'የክፍያ ታሪክ';
+
+  @override
+  String get noPaymentsYet => 'እስካሁን ክፍያ የለም';
+
+  @override
+  String get paymentHistoryEmptyMessage =>
+      'የተጠናቀቁ እና በመጠባበቅ ላይ ያሉ የእቅድ ግዢዎችዎ እዚህ ይታያሉ።';
+
+  @override
+  String get explorePlans => 'እቅዶችን ይመልከቱ';
+
+  @override
+  String get currentPlan => 'የአሁኑ እቅድ';
+
+  @override
+  String get dateUnavailable => 'ቀኑ አልተገኘም';
+
+  @override
+  String get deletePostConfirm => 'ይህን ልጥፍ ይሰርዙ?';
+
+  @override
+  String deletePostBody(String title) {
+    return '\"$title\" በቋሚነት ይወገዳል።';
+  }
+
+  @override
+  String get postDeleted => 'ልጥፉ ተሰርዟል';
+
+  @override
+  String get myPosts => 'የእኔ ልጥፎች';
+
+  @override
+  String get allPosts => 'ሁሉም ልጥፎች';
+
+  @override
+  String get edit => 'አርትዕ';
+
+  @override
+  String get delete => 'ሰርዝ';
+
+  @override
+  String get viewMatches => 'ግጥሚያዎችን ይመልከቱ';
+
+  @override
+  String get matched => 'የተዛመደ';
+
+  @override
+  String matchesFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ግጥሚያዎች ተገኝተዋል',
+      one: '1 ግጥሚያ ተገኝቷል',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get editDeleteAvailableHint => 'ማስተካከል እና መሰረዝ የሚቻለው ለሚገኙ ልጥፎች ብቻ ነው።';
+
+  @override
+  String get noPostsYet => 'እስካሁን ልጥፍ የለም';
+
+  @override
+  String get myPostsEmptyMessage => 'እቃዎችዎ እና የግጥሚያ እንቅስቃሴያቸው እዚህ ይታያሉ።';
+
+  @override
+  String postCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ልጥፎች',
+      one: '1 ልጥፍ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String availableForMatching(int count) {
+    return '$count ለግጥሚያ ይገኛሉ';
+  }
+
+  @override
+  String matchActivityLoadError(String error) {
+    return 'የግጥሚያ እንቅስቃሴ መጫን አልተቻለም: $error';
+  }
+
+  @override
+  String get matchActivityUnavailable => 'የግጥሚያ እንቅስቃሴ አይገኝም። ከላይ እንደገና ይሞክሩ።';
+
+  @override
+  String get noMatchesForPosts => 'ለሚገኙ ልጥፎችዎ እስካሁን ግጥሚያ የለም።';
+
+  @override
+  String get noPostsToShow => 'የሚታይ ልጥፍ የለም።';
+
+  @override
+  String get untitledPost => 'ርዕስ የሌለው ልጥፍ';
+
+  @override
+  String get searchChatsHint => 'ሰዎችን፣ እቃዎችን ወይም መልእክቶችን ይፈልጉ';
+
+  @override
+  String get clearSearch => 'ፍለጋን አጽዳ';
+
+  @override
+  String get allItems => 'ሁሉም';
+
+  @override
+  String get unread => 'ያልተነበቡ';
+
+  @override
+  String get active => 'ንቁ';
+
+  @override
+  String get closed => 'ዝግ';
+
+  @override
+  String get menu => 'ምናሌ';
+
+  @override
+  String get unlockAllMatches => 'ሁሉንም ግጥሚያዎች ይክፈቱ';
+
+  @override
+  String get resendCode => 'ኮዱን እንደገና ላክ';
+
+  @override
+  String photoNumber(int number) {
+    return 'ፎቶ $number';
+  }
+
+  @override
+  String offerTradeForProduct(String title) {
+    return 'ምርትዎን በ\"$title\" ይለዋወጡ';
+  }
+
+  @override
+  String get chooseProductToOffer => 'ለመለዋወጥ የሚያቀርቡትን ምርት ይምረጡ';
+
+  @override
+  String loadMyProductsFailed(String error) {
+    return 'ምርቶችዎን መጫን አልተቻለም: $error';
+  }
+
+  @override
+  String get messageOptional => 'መልእክት (አማራጭ)';
+
+  @override
+  String get offerNoteHint => 'ለሌላው ሰው ማስታወሻ ይጨምሩ...';
+
+  @override
+  String get noProductsAvailable => 'ምንም ምርት የለም';
+
+  @override
+  String get needProductToOffer => 'ቅናሽ ለማቅረብ ቢያንስ አንድ የሚገኝ ምርት ያስፈልግዎታል።';
+
+  @override
+  String get cancelPayment => 'ክፍያን ሰርዝ';
+
+  @override
+  String get checkoutLoadFailed => 'የክፍያ ገጹን መጫን አልተቻለም';
+
+  @override
+  String get checkInternetAndRetry => 'የኢንተርኔት ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።';
+
+  @override
+  String get imageLoadFailed => 'ምስሉን መጫን አልተቻለም';
+
+  @override
+  String get yourAccount => 'መለያዎ';
+
+  @override
+  String get explore => 'ያስሱ';
+
+  @override
+  String get settings => 'ቅንብሮች';
+
+  @override
+  String get matchedItemsSubtitle => 'ከልጥፎችዎ ጋር የተዛመዱ እቃዎችን ይመልከቱ';
+
+  @override
+  String get upgradeToPostAnotherItem => 'ሌላ እቃ ለመለጠፍ እቅድዎን ያሻሽሉ';
+
+  @override
+  String get shareSwapItem => 'ለመለዋወጥ የሚፈልጉትን ያጋሩ';
+
+  @override
+  String get managePostsSubtitle => 'ልጥፎችዎን እና ግጥሚያዎችዎን ያስተዳድሩ';
+
+  @override
+  String get seeWantedRequests => 'ሰዎች ምን እንደሚፈልጉ ይመልከቱ';
+
+  @override
+  String get activeConversations => 'ንቁ የባርተር ውይይቶችዎ';
+
+  @override
+  String get viewPlanPaymentHistory => 'የእቅድዎን እና የክፍያ ታሪክዎን ይመልከቱ';
+
+  @override
+  String get syncMatchesProfile => 'ግጥሚያዎችዎን እና መገለጫዎን ያመሳስሉ';
+
+  @override
+  String themeSaveFailed(String error) {
+    return 'የገጽታ ቅንብርን ማስቀመጥ አልተቻለም: $error';
+  }
+
+  @override
+  String get otpCheckEmail => 'ኢሜይልዎን ያረጋግጡ';
+
+  @override
+  String otpCodeSentTo(String email) {
+    return 'የ6 አሃዝ ኮድ ወደዚህ ልከናል\n$email';
+  }
+
+  @override
+  String get verificationCode => 'የማረጋገጫ ኮድ';
+
+  @override
+  String get verifyContinue => 'ያረጋግጡ እና ይቀጥሉ';
+
+  @override
+  String get devOtpHint => 'የሙከራ ሁነታ፦ ኮድ አይላክም። ማንኛውንም 6 አሃዝ ይጠቀሙ።';
+
+  @override
+  String get invalidOtpCode => 'የ6 አሃዝ ኮዱን ያስገቡ';
+
+  @override
+  String get loadingBarter => 'ባርተርዎን በመጫን ላይ';
 }

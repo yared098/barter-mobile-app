@@ -121,7 +121,8 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
       ref.invalidate(allChatsProvider);
 
       if (!mounted) return;
-      final label = {
+      final label =
+          {
             'accept': t.offerAccepted,
             'decline': t.offerDeclined,
             'cancel': t.offerCancelled,
@@ -203,7 +204,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
     });
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8F7), // very light neutral
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: _ChatAppBar(
         title: otherName,
         initial: otherInitial,
@@ -230,14 +231,15 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
     final amIReceiver = offer['receiverId'] == currentUserId;
     final status = offer['status'] as String? ?? 'PENDING';
 
-    final myProduct =
-        amISender ? offer['offeredProduct'] : offer['requestedProduct'];
-    final theirProduct =
-        amISender ? offer['requestedProduct'] : offer['offeredProduct'];
+    final myProduct = amISender
+        ? offer['offeredProduct']
+        : offer['requestedProduct'];
+    final theirProduct = amISender
+        ? offer['requestedProduct']
+        : offer['offeredProduct'];
 
     final messages = (offer['messages'] as List?) ?? [];
-    final chatClosed =
-        ['COMPLETED', 'DECLINED', 'CANCELLED'].contains(status);
+    final chatClosed = ['COMPLETED', 'DECLINED', 'CANCELLED'].contains(status);
 
     return Column(
       children: [
@@ -282,14 +284,16 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
               ? DateTime.tryParse(previousRawTime)?.toLocal()
               : null;
           if (previousTime != null) {
-            showDate = previousTime.year != time.year ||
+            showDate =
+                previousTime.year != time.year ||
                 previousTime.month != time.month ||
                 previousTime.day != time.day;
           }
         }
 
         final sender = message['sender'];
-        final mine = message['senderId'] == currentUserId ||
+        final mine =
+            message['senderId'] == currentUserId ||
             (sender is Map && sender['id'] == currentUserId);
         final senderName =
             (sender is Map ? sender['name'] : null) as String? ?? t.someone;
@@ -316,6 +320,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
     bool amIReceiver,
     AppLocalizations t,
   ) {
+    final colors = Theme.of(context).colorScheme;
     if (_actionLoading) {
       return const Padding(
         padding: EdgeInsets.all(12),
@@ -403,8 +408,8 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
           icon: const Icon(Icons.close_rounded, size: 16),
           label: Text(t.cancelOffer),
           style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.textMuted,
-            side: const BorderSide(color: AppColors.border, width: 1.2),
+            foregroundColor: colors.onSurfaceVariant,
+            side: BorderSide(color: colors.outline, width: 1.2),
             minimumSize: const Size.fromHeight(44),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -444,6 +449,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
   }
 
   Widget _emptyChat(AppLocalizations t) {
+    final colors = Theme.of(context).colorScheme;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -454,7 +460,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
               width: 76,
               height: 76,
               decoration: BoxDecoration(
-                color: AppColors.primaryLight,
+                color: colors.primaryContainer,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: AppColors.primary.withValues(alpha: 0.15),
@@ -470,17 +476,17 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
             const SizedBox(height: 18),
             Text(
               t.noMessagesYet,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                color: AppColors.text,
+                color: colors.onSurface,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               t.sayHi,
-              style: const TextStyle(
-                color: AppColors.textMuted,
+              style: TextStyle(
+                color: colors.onSurfaceVariant,
                 fontSize: 13,
                 height: 1.4,
               ),
@@ -493,6 +499,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
   }
 
   Widget _buildInput(AppLocalizations t) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.only(
         left: 12,
@@ -501,11 +508,9 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
         bottom: 8 + MediaQuery.of(context).viewPadding.bottom,
       ),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colors.surface,
         border: Border(
-          top: BorderSide(
-            color: AppColors.border.withValues(alpha: 0.6),
-          ),
+          top: BorderSide(color: colors.outline.withValues(alpha: 0.6)),
         ),
       ),
       child: Row(
@@ -515,7 +520,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
-                color: AppColors.primaryLight.withValues(alpha: 0.6),
+                color: colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(22),
                 border: Border.all(
                   color: AppColors.primary.withValues(alpha: 0.12),
@@ -531,8 +536,8 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
                 style: const TextStyle(fontSize: 14.5, height: 1.35),
                 decoration: InputDecoration(
                   hintText: t.replyMessageHint,
-                  hintStyle: const TextStyle(
-                    color: AppColors.textMuted,
+                  hintStyle: TextStyle(
+                    color: colors.onSurfaceVariant,
                     fontSize: 14,
                   ),
                   border: InputBorder.none,
@@ -577,6 +582,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
   }
 
   Widget _closedNotice(String status, AppLocalizations t) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.only(
@@ -585,7 +591,7 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
         top: 14,
         bottom: 14 + MediaQuery.of(context).viewPadding.bottom,
       ),
-      color: AppColors.primaryLight,
+      color: colors.primaryContainer,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -603,8 +609,8 @@ class _ChatDetailScreenState extends ConsumerState<ChatDetailScreen>
                   ? t.chatClosedCompleted
                   : t.chatClosedOther(_statusLabel(status, t)),
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.textMuted,
+              style: TextStyle(
+                color: colors.onSurfaceVariant,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
@@ -651,7 +657,7 @@ class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(64);
+  Size get preferredSize => const Size.fromHeight(56);
 
   @override
   Widget build(BuildContext context) {
@@ -659,7 +665,7 @@ class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
         Color.lerp(AppColors.primary, Colors.black, 0.18) ?? AppColors.primary;
 
     return AppBar(
-      toolbarHeight: 64,
+      toolbarHeight: 56,
       elevation: 0,
       scrolledUnderElevation: 0,
       backgroundColor: Colors.transparent,
@@ -686,8 +692,8 @@ class _ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Row(
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 34,
+            height: 34,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: Colors.white.withValues(alpha: 0.20),
@@ -801,6 +807,7 @@ class _ProductPairHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final t = AppLocalizations.of(context)!;
     final primary = AppColors.primary;
 
@@ -820,12 +827,9 @@ class _ProductPairHeader extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: primary.withValues(alpha: 0.10),
-          width: 1,
-        ),
+        border: Border.all(color: primary.withValues(alpha: 0.10), width: 1),
         boxShadow: [
           BoxShadow(
             color: primary.withValues(alpha: 0.04),
@@ -856,11 +860,7 @@ class _ProductPairHeader extends StatelessWidget {
                 color: primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.swap_horiz_rounded,
-                size: 16,
-                color: primary,
-              ),
+              child: Icon(Icons.swap_horiz_rounded, size: 16, color: primary),
             ),
           ),
           // YOU GET
@@ -902,14 +902,15 @@ class _ProductMini extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = AppColors.primary;
+    final colors = Theme.of(context).colorScheme;
 
     return GestureDetector(
       onTap: allImages.isEmpty
           ? null
           : () => showImageGallery(
-                context,
-                images: allImages.map(AppConfig.resolveImageUrl).toList(),
-              ),
+              context,
+              images: allImages.map(AppConfig.resolveImageUrl).toList(),
+            ),
       child: Row(
         children: [
           ClipRRect(
@@ -926,15 +927,11 @@ class _ProductMini extends StatelessWidget {
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Icon(
                         Icons.broken_image_outlined,
-                        color: AppColors.textMuted,
+                        color: colors.onSurfaceVariant,
                         size: 18,
                       ),
                     )
-                  : Icon(
-                      Icons.inventory_2_outlined,
-                      color: primary,
-                      size: 20,
-                    ),
+                  : Icon(Icons.inventory_2_outlined, color: primary, size: 20),
             ),
           ),
           const SizedBox(width: 8),
@@ -959,9 +956,8 @@ class _ProductMini extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight:
-                        highlight ? FontWeight.w700 : FontWeight.w600,
-                    color: highlight ? primary : AppColors.text,
+                    fontWeight: highlight ? FontWeight.w700 : FontWeight.w600,
+                    color: highlight ? primary : colors.onSurface,
                     height: 1.25,
                   ),
                 ),
@@ -986,6 +982,7 @@ class _DateSeparator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final d = DateTime(date.year, date.month, date.day);
@@ -1006,22 +1003,18 @@ class _DateSeparator extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Center(
         child: Container(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: colors.surface,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AppColors.border,
-              width: 0.8,
-            ),
+            border: Border.all(color: colors.outline, width: 0.8),
           ),
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w700,
-              color: AppColors.textMuted,
+              color: colors.onSurfaceVariant,
               letterSpacing: 0.2,
             ),
           ),
@@ -1050,6 +1043,7 @@ class _MessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
@@ -1059,7 +1053,7 @@ class _MessageBubble extends StatelessWidget {
         ),
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
         decoration: BoxDecoration(
-          color: mine ? AppColors.primary : AppColors.white,
+          color: mine ? AppColors.primary : colors.surface,
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(16),
             topRight: const Radius.circular(16),
@@ -1069,7 +1063,7 @@ class _MessageBubble extends StatelessWidget {
           border: mine
               ? null
               : Border.all(
-                  color: AppColors.border.withValues(alpha: 0.8),
+                  color: colors.outline.withValues(alpha: 0.8),
                   width: 1,
                 ),
           boxShadow: mine
@@ -1109,7 +1103,7 @@ class _MessageBubble extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 height: 1.35,
-                color: mine ? AppColors.white : AppColors.text,
+                color: mine ? AppColors.white : colors.onSurface,
               ),
             ),
             if (time != null)
@@ -1125,7 +1119,7 @@ class _MessageBubble extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         color: mine
                             ? AppColors.white.withValues(alpha: 0.75)
-                            : AppColors.textMuted,
+                            : colors.onSurfaceVariant,
                       ),
                     ),
                     if (mine) ...[

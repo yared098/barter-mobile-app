@@ -7,6 +7,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/locale_provider.dart';
 import '../../providers/products_provider.dart';
 import '../../theme.dart';
+import '../../widgets/language_picker_sheet.dart';
 import '../home_screen.dart';
 import '../barter/post_product_screen.dart';
 
@@ -107,80 +108,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _showLanguageSheet() {
-    final t = AppLocalizations.of(context)!;
-    final current = ref.read(localeProvider).languageCode;
-
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (_) => Container(
-        decoration: const BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // drag handle
-              Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(top: 12, bottom: 16),
-                decoration: BoxDecoration(
-                  color: AppColors.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.language_rounded,
-                      size: 20,
-                      color: AppColors.primary,
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      t.language,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.text,
-                        letterSpacing: -0.3,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
-              for (final lang in supportedLanguages)
-                _LanguageOption(
-                  name: lang['name']!,
-                  code: lang['code']!,
-                  selected: current == lang['code'],
-                  onTap: () async {
-                    await ref
-                        .read(localeProvider.notifier)
-                        .setLanguage(lang['code']!);
-                    if (context.mounted) Navigator.of(context).pop();
-                  },
-                ),
-              const SizedBox(height: 12),
-            ],
-          ),
-        ),
-      ),
-    );
+    showLanguagePickerSheet(context);
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
+    final t = AppLocalizations.of(context);
     final currentLang = ref.watch(localeProvider).languageCode;
-    final langLabel = currentLang == 'am' ? 'አማርኛ' : 'English';
+    final langLabel = supportedLanguages
+        .firstWhere(
+          (language) => language['code'] == currentLang,
+          orElse: () => supportedLanguages.first,
+        )['name']!;
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -863,68 +802,4 @@ class _GoogleLogoPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-// ═══════════════════════════════════════════════════════
-//  Language option row (for the bottom sheet)
-// ═══════════════════════════════════════════════════════
-
-class _LanguageOption extends StatelessWidget {
-  final String name;
-  final String code;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _LanguageOption({
-    required this.name,
-    required this.code,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-      child: Material(
-        color: selected
-            ? AppColors.primaryLight.withValues(alpha: 0.6)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          splashColor: AppColors.primary.withValues(alpha: 0.1),
-          highlightColor: AppColors.primary.withValues(alpha: 0.05),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 14,
-            ),
-            child: Row(
-              children: [
-                Text(
-                  name,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight:
-                        selected ? FontWeight.w700 : FontWeight.w500,
-                    color:
-                        selected ? AppColors.primary : AppColors.text,
-                  ),
-                ),
-                const Spacer(),
-                if (selected)
-                  const Icon(
-                    Icons.check_circle_rounded,
-                    size: 20,
-                    color: AppColors.primary,
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }

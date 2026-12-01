@@ -7,6 +7,9 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_am.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_om.dart';
+import 'app_localizations_so.dart';
+import 'app_localizations_ti.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +99,9 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('am'),
     Locale('en'),
+    Locale('om'),
+    Locale('so'),
+    Locale('ti'),
   ];
 
   /// Application name
@@ -1663,6 +1669,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Load more'**
   String get loadMore;
+
+  /// No description provided for @introDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover things to trade'**
+  String get introDiscoverTitle;
+
+  /// No description provided for @introDiscoverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse local items and find a match for something you already own.'**
+  String get introDiscoverBody;
+
+  /// No description provided for @introWantedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what you need'**
+  String get introWantedTitle;
+
+  /// No description provided for @introWantedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Post a wanted request or browse nearby requests to find the right swap.'**
+  String get introWantedBody;
+
+  /// No description provided for @introChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat and make a swap'**
+  String get introChatTitle;
+
+  /// No description provided for @introChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk through the details, agree on an exchange, and meet to swap safely.'**
+  String get introChatBody;
+
+  /// No description provided for @introSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get introSkip;
+
+  /// No description provided for @introNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get introNext;
+
+  /// No description provided for @introStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get introStart;
+
+  /// No description provided for @plansAndPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans & payments'**
+  String get plansAndPayments;
+
+  /// No description provided for @getMoreFromBarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Get more from Barter'**
+  String get getMoreFromBarter;
+
+  /// No description provided for @managePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage plan'**
+  String get managePlan;
+
+  /// No description provided for @paymentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment history'**
+  String get paymentHistory;
+
+  /// No description provided for @noPaymentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get noPaymentsYet;
+
+  /// No description provided for @paymentHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your completed and pending plan purchases will appear here.'**
+  String get paymentHistoryEmptyMessage;
+
+  /// No description provided for @explorePlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore plans'**
+  String get explorePlans;
+
+  /// No description provided for @currentPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Current plan'**
+  String get currentPlan;
+
+  /// No description provided for @dateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Date unavailable'**
+  String get dateUnavailable;
+
+  /// No description provided for @deletePostConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this post?'**
+  String get deletePostConfirm;
+
+  /// No description provided for @deletePostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" will be permanently removed.'**
+  String deletePostBody(String title);
+
+  /// No description provided for @postDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Post deleted'**
+  String get postDeleted;
+
+  /// No description provided for @myPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'My posts'**
+  String get myPosts;
+
+  /// No description provided for @allPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'All posts'**
+  String get allPosts;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @viewMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'View matches'**
+  String get viewMatches;
+
+  /// No description provided for @matched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get matched;
+
+  /// No description provided for @matchesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 match found} other{{count} matches found}}'**
+  String matchesFound(int count);
+
+  /// No description provided for @editDeleteAvailableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing and deleting are available only for available posts.'**
+  String get editDeleteAvailableHint;
+
+  /// No description provided for @noPostsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts yet'**
+  String get noPostsYet;
+
+  /// No description provided for @myPostsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your items and their match activity will appear here.'**
+  String get myPostsEmptyMessage;
+
+  /// No description provided for @postCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 post} other{{count} posts}}'**
+  String postCount(int count);
+
+  /// No description provided for @availableForMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} available for matching'**
+  String availableForMatching(int count);
+
+  /// No description provided for @matchActivityLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Match activity could not be loaded: {error}'**
+  String matchActivityLoadError(String error);
+
+  /// No description provided for @matchActivityUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Match activity is unavailable. Try again above.'**
+  String get matchActivityUnavailable;
+
+  /// No description provided for @noMatchesForPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for your available posts yet.'**
+  String get noMatchesForPosts;
+
+  /// No description provided for @noPostsToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts to show.'**
+  String get noPostsToShow;
+
+  /// No description provided for @untitledPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled post'**
+  String get untitledPost;
+
+  /// No description provided for @searchChatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search people, items, or messages'**
+  String get searchChatsHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @allItems.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allItems;
+
+  /// No description provided for @unread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get unread;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closed;
+
+  /// No description provided for @menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menu;
+
+  /// No description provided for @unlockAllMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all matches'**
+  String get unlockAllMatches;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @photoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String photoNumber(int number);
+
+  /// No description provided for @offerTradeForProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade your product for \"{title}\"'**
+  String offerTradeForProduct(String title);
+
+  /// No description provided for @chooseProductToOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which product to offer'**
+  String get chooseProductToOffer;
+
+  /// No description provided for @loadMyProductsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your products: {error}'**
+  String loadMyProductsFailed(String error);
+
+  /// No description provided for @messageOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get messageOptional;
+
+  /// No description provided for @offerNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note for the other person...'**
+  String get offerNoteHint;
+
+  /// No description provided for @noProductsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available'**
+  String get noProductsAvailable;
+
+  /// No description provided for @needProductToOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'You need at least one available product to make an offer.'**
+  String get needProductToOffer;
+
+  /// No description provided for @cancelPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel payment'**
+  String get cancelPayment;
+
+  /// No description provided for @checkoutLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load checkout'**
+  String get checkoutLoadFailed;
+
+  /// No description provided for @checkInternetAndRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get checkInternetAndRetry;
+
+  /// No description provided for @imageLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load image'**
+  String get imageLoadFailed;
+
+  /// No description provided for @yourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR ACCOUNT'**
+  String get yourAccount;
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'EXPLORE'**
+  String get explore;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'SETTINGS'**
+  String get settings;
+
+  /// No description provided for @matchedItemsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See items matched to your posts'**
+  String get matchedItemsSubtitle;
+
+  /// No description provided for @upgradeToPostAnotherItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to post another item'**
+  String get upgradeToPostAnotherItem;
+
+  /// No description provided for @shareSwapItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Share something you want to swap'**
+  String get shareSwapItem;
+
+  /// No description provided for @managePostsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your listings and matches'**
+  String get managePostsSubtitle;
+
+  /// No description provided for @seeWantedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'See what people are looking for'**
+  String get seeWantedRequests;
+
+  /// No description provided for @activeConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Your active barter conversations'**
+  String get activeConversations;
+
+  /// No description provided for @viewPlanPaymentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View your plan and payment history'**
+  String get viewPlanPaymentHistory;
+
+  /// No description provided for @syncMatchesProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync your matches and profile'**
+  String get syncMatchesProfile;
+
+  /// No description provided for @themeSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save theme setting: {error}'**
+  String themeSaveFailed(String error);
+
+  /// No description provided for @otpCheckEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get otpCheckEmail;
+
+  /// No description provided for @otpCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to\n{email}'**
+  String otpCodeSentTo(String email);
+
+  /// No description provided for @verificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get verificationCode;
+
+  /// No description provided for @verifyContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & continue'**
+  String get verifyContinue;
+
+  /// No description provided for @devOtpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dev mode: no code is actually sent. Use any 6 digits.'**
+  String get devOtpHint;
+
+  /// No description provided for @invalidOtpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code'**
+  String get invalidOtpCode;
+
+  /// No description provided for @loadingBarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your barter'**
+  String get loadingBarter;
 }
 
 class _AppLocalizationsDelegate
@@ -1676,7 +2150,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['am', 'en'].contains(locale.languageCode);
+      <String>['am', 'en', 'om', 'so', 'ti'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1689,6 +2163,12 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsAm();
     case 'en':
       return AppLocalizationsEn();
+    case 'om':
+      return AppLocalizationsOm();
+    case 'so':
+      return AppLocalizationsSo();
+    case 'ti':
+      return AppLocalizationsTi();
   }
 
   throw FlutterError(

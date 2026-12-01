@@ -35,5 +35,8 @@ final localeProvider = NotifierProvider<LocaleNotifier, Locale>(
 /// Convenience list of supported locales for menus.
 const supportedLanguages = [
   {'code': 'en', 'name': 'English'},
+  {'code': 'om', 'name': 'Afaan Oromoo'},
   {'code': 'am', 'name': 'አማርኛ'},
+  {'code': 'ti', 'name': 'ትግርኛ'},
+  {'code': 'so', 'name': 'Soomaali'},
 ];

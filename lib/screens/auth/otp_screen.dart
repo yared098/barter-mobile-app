@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/products_provider.dart';
 import '../../theme.dart';
@@ -28,9 +29,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
   }
 
   Future<void> _verify() async {
+    final t = AppLocalizations.of(context);
     final code = _otpCtrl.text.trim();
     if (code.length != 6) {
-      setState(() => _error = 'Enter the 6-digit code');
+      setState(() => _error = t.invalidOtpCode);
       return;
     }
 
@@ -45,7 +47,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
 
     if (!ok) {
       setState(() {
-        _error = ref.read(authProvider).error ?? 'Login failed';
+        _error = ref.read(authProvider).error ?? t.loginFailed;
         _loading = false;
       });
       return;
@@ -73,6 +75,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppBar(
@@ -88,8 +91,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 16),
-              const Text(
-                'Check your email',
+              Text(
+                t.otpCheckEmail,
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -99,7 +102,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'We sent a 6-digit code to\n${widget.email}',
+                t.otpCodeSentTo(widget.email),
                 style: const TextStyle(
                   fontSize: 15,
                   color: AppColors.textMuted,
@@ -107,8 +110,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 ),
               ),
               const SizedBox(height: 40),
-              const Text(
-                'Verification code',
+              Text(
+                t.verificationCode,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -153,7 +156,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
               ],
               const SizedBox(height: 32),
               PrimaryButton(
-                label: 'Verify & Continue',
+                label: t.verifyContinue,
                 onPressed: _verify,
                 loading: _loading,
               ),
@@ -162,15 +165,13 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                 child: TextButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Dev mode: no code is actually sent. Use any 6 digits.',
-                        ),
+                      SnackBar(
+                        content: Text(t.devOtpHint),
                         backgroundColor: AppColors.primary,
                       ),
                     );
                   },
-                  child: const Text('Resend code'),
+                  child: Text(t.resendCode),
                 ),
               ),
             ],

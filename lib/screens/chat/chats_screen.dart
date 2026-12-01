@@ -67,6 +67,7 @@ class _ChatsScreenState extends ConsumerState<ChatsScreen> {
     final t = AppLocalizations.of(context)!;
     final chatsAsync = ref.watch(allChatsProvider);
     final currentUserId = ref.watch(authProvider).user?['id'] as String?;
+    final colors = Theme.of(context).colorScheme;
 
     final chatCount = chatsAsync.asData?.value.length ?? 0;
 
@@ -77,7 +78,7 @@ class _ChatsScreenState extends ConsumerState<ChatsScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: _ChatsAppBar(
         title: t.chats,
         count: chatCount,
@@ -92,12 +93,12 @@ class _ChatsScreenState extends ConsumerState<ChatsScreen> {
               onChanged: (value) => setState(() => _query = value),
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Search people, items, or messages',
+                hintText: t.searchChatsHint,
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Clear search',
+                        tooltip: t.clearSearch,
                         onPressed: () {
                           _searchController.clear();
                           setState(() => _query = '');
@@ -105,7 +106,7 @@ class _ChatsScreenState extends ConsumerState<ChatsScreen> {
                         icon: const Icon(Icons.close_rounded),
                       ),
                 filled: true,
-                fillColor: AppColors.primaryLight.withValues(alpha: 0.55),
+                fillColor: colors.surfaceContainerHighest,
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -121,22 +122,22 @@ class _ChatsScreenState extends ConsumerState<ChatsScreen> {
               scrollDirection: Axis.horizontal,
               children: [
                 _InboxFilter(
-                  label: 'All',
+                  label: t.allItems,
                   selected: _filter == 'all',
                   onTap: () => setState(() => _filter = 'all'),
                 ),
                 _InboxFilter(
-                  label: 'Unread',
+                  label: t.unread,
                   selected: _filter == 'unread',
                   onTap: () => setState(() => _filter = 'unread'),
                 ),
                 _InboxFilter(
-                  label: 'Active',
+                  label: t.active,
                   selected: _filter == 'active',
                   onTap: () => setState(() => _filter = 'active'),
                 ),
                 _InboxFilter(
-                  label: 'Closed',
+                  label: t.closed,
                   selected: _filter == 'closed',
                   onTap: () => setState(() => _filter = 'closed'),
                 ),
@@ -180,13 +181,13 @@ class _ChatsScreenState extends ConsumerState<ChatsScreen> {
                     onRefresh: refreshAll,
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      children: const [
+                      children: [
                         SizedBox(
                           height: 360,
                           child: Center(
                             child: Text(
                               'No conversations match these filters.',
-                              style: TextStyle(color: AppColors.textMuted),
+                              style: TextStyle(color: colors.onSurfaceVariant),
                             ),
                           ),
                         ),
@@ -229,26 +230,29 @@ class _InboxFilter extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(right: 8),
-    child: ChoiceChip(
-      label: Text(label),
-      selected: selected,
-      onSelected: (_) => onTap(),
-      showCheckmark: false,
-      backgroundColor: Colors.white,
-      selectedColor: AppColors.primaryLight,
-      side: BorderSide(
-        color: selected ? AppColors.primary : AppColors.border,
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: selected,
+        onSelected: (_) => onTap(),
+        showCheckmark: false,
+        backgroundColor: colors.surface,
+        selectedColor: colors.primaryContainer,
+        side: BorderSide(
+          color: selected ? colors.primary : colors.outline,
+        ),
+        labelStyle: TextStyle(
+          color: selected ? colors.primary : colors.onSurfaceVariant,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
-      labelStyle: TextStyle(
-        color: selected ? AppColors.primary : AppColors.textMuted,
-        fontSize: 12,
-        fontWeight: FontWeight.w700,
-      ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-    ),
-  );
+    );
+  }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -267,7 +271,7 @@ class _ChatsAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(60);
+  Size get preferredSize => const Size.fromHeight(56);
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +279,7 @@ class _ChatsAppBar extends StatelessWidget implements PreferredSizeWidget {
         Color.lerp(AppColors.primary, Colors.black, 0.18) ?? AppColors.primary;
 
     return AppBar(
-      toolbarHeight: 60,
+      toolbarHeight: 56,
       elevation: 0,
       scrolledUnderElevation: 0,
       backgroundColor: Colors.transparent,
@@ -359,6 +363,7 @@ class _ChatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
+    final colors = Theme.of(context).colorScheme;
     final direction = offer['_direction'] as String? ?? 'incoming';
     final isIncoming = direction == 'incoming';
 
@@ -415,7 +420,7 @@ class _ChatCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: AppColors.white,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -454,7 +459,7 @@ class _ChatCard extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(12),
                           child: Container(
-                            color: AppColors.primaryLight,
+                            color: colors.primaryContainer,
                             child: imageUrl != null
                                 ? Image.network(
                                     imageUrl,
@@ -470,9 +475,9 @@ class _ChatCard extends StatelessWidget {
                                                     size: 24,
                                                   )
                                                 : child,
-                                    errorBuilder: (_, __, ___) => const Icon(
+                                    errorBuilder: (_, __, ___) => Icon(
                                       Icons.broken_image_outlined,
-                                      color: AppColors.textMuted,
+                                      color: colors.onSurfaceVariant,
                                       size: 22,
                                     ),
                                   )
@@ -494,17 +499,16 @@ class _ChatCard extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: isIncoming
                                 ? AppColors.primary
-                                : AppColors.textMuted,
+                                : colors.onSurfaceVariant,
                             shape: BoxShape.circle,
-                            border:
-                                Border.all(color: AppColors.white, width: 2),
+                            border: Border.all(color: colors.surface, width: 2),
                           ),
                           child: Icon(
                             isIncoming
                                 ? Icons.arrow_downward
                                 : Icons.arrow_upward,
                             size: 10,
-                            color: AppColors.white,
+                            color: colors.onPrimary,
                           ),
                         ),
                       ),
@@ -531,7 +535,7 @@ class _ChatCard extends StatelessWidget {
                                 fontWeight: hasUnread
                                     ? FontWeight.w800
                                     : FontWeight.w700,
-                                color: AppColors.text,
+                                color: colors.onSurface,
                               ),
                             ),
                           ),
@@ -544,7 +548,7 @@ class _ChatCard extends StatelessWidget {
                                   fontSize: 10.5,
                                   color: status == 'PENDING' || hasUnread
                                       ? AppColors.primary
-                                      : AppColors.textMuted,
+                                      : colors.onSurfaceVariant,
                                   fontWeight:
                                       status == 'PENDING' || hasUnread
                                           ? FontWeight.w700
@@ -584,9 +588,9 @@ class _ChatCard extends StatelessWidget {
                         t.aboutProduct(theirTitle),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: AppColors.textMuted,
+                          color: colors.onSurfaceVariant,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -600,8 +604,8 @@ class _ChatCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           color: messages.isEmpty
-                              ? AppColors.textMuted
-                              : AppColors.text,
+                              ? colors.onSurfaceVariant
+                              : colors.onSurface,
                           fontWeight:
                               hasUnread ? FontWeight.w600 : FontWeight.w400,
                         ),
@@ -644,6 +648,7 @@ class _StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     late Color color;
     late String label;
 
@@ -665,11 +670,11 @@ class _StatusPill extends StatelessWidget {
         label = t.declined;
         break;
       case 'CANCELLED':
-        color = AppColors.textMuted;
+        color = colors.onSurfaceVariant;
         label = t.cancelled;
         break;
       default:
-        color = AppColors.textMuted;
+        color = colors.onSurfaceVariant;
         label = status;
     }
 

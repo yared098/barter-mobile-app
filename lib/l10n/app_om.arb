@@ -1,0 +1,817 @@
+{
+  "@@locale": "om",
+  "appName": "Barter Ethio",
+  "@appName": {
+    "description": "Application name"
+  },
+  "tagline": "Wanti qabdu waan barbaaddu waliin jijjiiri.",
+  "@tagline": {
+    "description": "Slogan on login screen"
+  },
+  "welcome": "Baga Nagaan Barter dhuftan",
+  "signInToContinue": "Wal jijjiirraa itti fufuuf seeni.",
+  "continueWithGoogle": "Google waliin itti fufi",
+  "orSignInWithEmail": "yookaan imeelii dhaan seeni",
+  "orContinueWith": "yookaan itti fufi",
+  "email": "Imeelii",
+  "emailHint": "you@example.com",
+  "emailRequired": "Imeelii barbaachisa",
+  "emailInvalid": "Imeelii sirrii galchi",
+  "password": "Jecha iccitii",
+  "passwordHint": "Jecha iccitii kee galchi",
+  "passwordRequired": "Jecha iccitii barbaachisa",
+  "passwordMinLength": "Yoo xiqqaate arfiilee 6",
+  "showPassword": "Jecha iccitii mulʼisi",
+  "hidePassword": "Jecha iccitii dhoksi",
+  "signIn": "Seeni",
+  "signOut": "Baʼi",
+  "facebook": "Facebook",
+  "apple": "Apple",
+  "phone": "Bilbila",
+  "comingSoon": "Seensa {provider} dhufuu irra jira",
+  "@comingSoon": {
+    "description": "Shown when tapping a not-yet-implemented login option",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "testAccounts": "Akkaawuntii qormaataa (jecha iccitii: password123)",
+  "loginFailed": "Seensaan hin milkoofne",
+  "invalidCredentials": "Ragaan seensaa sirrii miti",
+  "homeTitle": "Walitti dhufeenya kee",
+  "noMatchesYet": "Walitti dhufeenyi hin jiru ammatti",
+  "noMatchesMessage": "Meeshaa biraa fi gareewwan barbaaddu dabaltee galchi — walitti dhufeenyi asuma ofumaan mulʼata.",
+  "findingMatches": "Walitti dhufeenya barbaadaa…",
+  "refresh": "Haaromsi",
+  "upgradeForMore": "Baayʼina caaluuf fooyyessi",
+  "matchesCount": "{count, plural, =0{Walitti dhufeenyi hin jiru} =1{Walitti dhufeenya 1} other{Walitti dhufeenya {count}}}",
+  "@matchesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chats": "Haasaawwan",
+  "noChatsYet": "Haasaan hin jiru ammatti",
+  "noChatsMessage": "Walitti dhufeenya irraa dhiyeessa ergiin haasaa jalqabi. Mariin wal jijjiirraa kee hojiirra jiru hundi asitti mulʼata.",
+  "noMessagesYet": "Ergaan hin jiru ammatti",
+  "sayHi": "Nagaa jedhi; odeeffannoo walii mariʼadhaa.",
+  "writeMessage": "Ergaa barreessi…",
+  "send": "Ergi",
+  "postProduct": "Meeshaa galchi",
+  "postYourFirstProduct": "Meeshaa kee jalqabaa galchi",
+  "postProductTitle": "Meeshaa galchi",
+  "title": "Mataduree",
+  "titleHint": "iPhone 15 Pro",
+  "titleMinLength": "Yoo xiqqaate arfiilee 3",
+  "description": "Ibsa",
+  "descriptionHint": "Haala, umurii, dabalataa…",
+  "descriptionMinLength": "Yoo xiqqaate arfiilee 10",
+  "condition": "Haala",
+  "conditionNew": "Haaraa",
+  "conditionLikeNew": "Akka haaraa",
+  "conditionGood": "Gaarii",
+  "conditionFair": "Giddu galeessa",
+  "estimatedValue": "Gatii tilmaamaa (ETB)",
+  "estimatedValueHint": "12000",
+  "invalidNumber": "Lakkoofsa galchi",
+  "categoryPrompt": "Meeshaan kee garee kamii?",
+  "wantedPrompt": "Waan wal jijjiirraaf barbaaddu maali?",
+  "selectCategory": "Garee filadhu",
+  "selectCategoryError": "Meeshaan kee garee kam keessa akka jiru filadhu",
+  "selectWantedError": "Yoo xiqqaate garee tokko barbaaddu filadhu",
+  "addPhoto": "Suuraa dabali",
+  "offer": "Dhiyeessa",
+  "sendOffer": "Dhiyeessa ergi",
+  "acceptOffer": "Fudhadhu",
+  "declineOffer": "Didi",
+  "cancelOffer": "Dhiyeessa haqi",
+  "completeSwap": "Raawwatameetti mallatteessi",
+  "offerAccepted": "Dhiyeessi fudhatame",
+  "offerDeclined": "Dhiyeessi dide",
+  "offerCancelled": "Dhiyeessi haqame",
+  "swapCompleted": "Wal jijjiirraan raawwatame",
+  "offerSent": "Dhiyeessi ergame! Abbaa meeshaichaa beeksisa argata.",
+  "youGive": "Ati kennita",
+  "youGet": "Ati argatta",
+  "barterDeal": "Waliigaltee wal jijjiirraa",
+  "aboutProduct": "Waaʼee: {title}",
+  "@aboutProduct": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "fromPerson": "Kan {name}",
+  "@fromPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pending": "Eeggataa jira",
+  "accepted": "Fudhatame",
+  "completed": "Xumurame",
+  "declined": "Dide",
+  "cancelled": "Haqame",
+  "available": "Argama",
+  "swapped": "Jijjiirame",
+  "errorGeneric": "Wanti tokko dogoggora taʼe",
+  "tryAgain": "Ammas yaali",
+  "cancel": "Haqi",
+  "confirm": "Mirkaneessi",
+  "gotIt": "Naaf gale",
+  "back": "Duubatti",
+  "done": "Xumurame",
+  "language": "Afaan",
+  "english": "English",
+  "amharic": "አማርኛ",
+  "declineOfferConfirmTitle": "Dhiyeessa diduu?",
+  "declineOfferConfirmMessage": "Dhiyeessi ni cufa; meeshaan lamaanuu bifa bilisaa deebiʼu.",
+  "acceptOfferConfirmTitle": "Dhiyeessa fudhachuu?",
+  "acceptOfferConfirmMessage": "Abbummaan meeshaa lamaanii yerootti ni jijjiirama. Meeshaawwan qaamaan jijjiiruuf namicha biraa waliin wal argi.",
+  "cancelOfferConfirmTitle": "Dhiyeessa haquu?",
+  "cancelOfferConfirmMessage": "Dhiyeessi ni haqama; meeshaan lamaanuu bifa bilisaa deebiʼu.",
+  "completeSwapConfirmTitle": "Wal jijjiirraa raawwatameetti mallatteessuu?",
+  "completeSwapConfirmMessage": "Meeshaawwan erga qaamaan wal jijjiirratanii booda qofa kana taasisi.",
+  "chatClosedCompleted": "Wal jijjiirraan xumurame — haasaan cufameera.",
+  "chatClosedOther": "Dhiyeessi kun {status}. Haasaan cufameera.",
+  "@chatClosedOther": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "someone": "Namni tokko",
+  "@someone": {
+    "description": "Fallback when name is missing"
+  },
+  "product": "Meeshaa",
+  "loadingConversations": "Haasaawwan feʼamaa jiru…",
+  "sender": "Ergaa ergee",
+  "receiver": "Ergaa fudhate",
+  "newOffer": "Dhiyeessa haaraa",
+  "attachment": "📎 Ergaa",
+  "timeNow": "amma",
+  "timeMinutes": "{count} daq",
+  "@timeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "{count} saʼ",
+  "@timeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "{count}g",
+  "@timeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productTitle": "Meeshaa",
+  "matchPercentBadge": "Walitti dhufeenya {score}%",
+  "@matchPercentBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "untitled": "Mataduree hin qabu",
+  "categoryLabel": "Garee",
+  "noDescription": "Ibsa hin qabu",
+  "ownerWantsInExchange": "Abbaa meeshaichaa waan wal jijjiirraaf barbaadu",
+  "lookingFor": "Barbaadaa: {kw}",
+  "@lookingFor": {
+    "placeholders": {
+      "kw": {
+        "type": "String"
+      }
+    }
+  },
+  "listedBy": "Kan galmeesse",
+  "productUnavailable": "Meeshaan kun {status} — siʼachi dhiyeessa hin ergisiif.",
+  "@productUnavailable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryFallback": "Garee",
+  "postARequest": "Gaaffii galchi",
+  "@postARequest": {
+    "description": "AppBar title of CreateRequestScreen"
+  },
+  "whatDoYouNeed": "Waan barbaaddu maali?",
+  "@whatDoYouNeed": {
+    "description": "Section label for title field"
+  },
+  "requestTitleHint": "fakkeenyaaf iPhone 12, kuusaa 40GB, RAM 6GB",
+  "@requestTitleHint": {
+    "description": "Hint text for Create Request title field"
+  },
+  "details": "Balʼinaan",
+  "@details": {
+    "description": "Section label for description"
+  },
+  "requestDescriptionHint": "Haala, halluu, fedhii dabalataa…",
+  "@requestDescriptionHint": {
+    "description": "Hint for Create Request description field"
+  },
+  "category": "Garee",
+  "@category": {
+    "description": "Category section label"
+  },
+  "couldNotLoadCategories": "Gareewwan feʼuun hin dandaʼamne",
+  "@couldNotLoadCategories": {
+    "description": "Error when categories fail"
+  },
+  "howWillYouPay": "Akkaamiin kaffalta?",
+  "@howWillYouPay": {
+    "description": "Payment type section label"
+  },
+  "cash": "Maallaqa",
+  "@cash": {
+    "description": "Cash payment type"
+  },
+  "barter": "Wal jijjiirraa",
+  "@barter": {
+    "description": "Barter payment type"
+  },
+  "either": "Lamaanuu",
+  "@either": {
+    "description": "Either cash or barter"
+  },
+  "budgetEthOptional": "Bajata (ETB, filannoo)",
+  "@budgetEthOptional": {
+    "description": "Budget section label"
+  },
+  "min": "Xiqqaa",
+  "@min": {
+    "description": "Minimum label"
+  },
+  "max": "Guddaa",
+  "@max": {
+    "description": "Maximum label"
+  },
+  "specificationsOptional": "Ibsama (filannoo)",
+  "@specificationsOptional": {
+    "description": "Specifications section label"
+  },
+  "add": "Dabali",
+  "@add": {
+    "description": "Add button"
+  },
+  "specKeyHint": "Maqaa (fakkeenyaaf kuusaa)",
+  "@specKeyHint": {
+    "description": "Spec key input hint"
+  },
+  "specValueHint": "Gatii (fakkeenyaaf 40GB)",
+  "@specValueHint": {
+    "description": "Spec value input hint"
+  },
+  "pickupLocationOptional": "Bakka walargii (filannoo)",
+  "@pickupLocationOptional": {
+    "description": "Location section label"
+  },
+  "gettingYourLocation": "Bakka kee argachaa jira…",
+  "@gettingYourLocation": {
+    "description": "Spinner message while GPS is fetching"
+  },
+  "updateMyLocation": "Bakka koo haaromsi",
+  "@updateMyLocation": {
+    "description": "Location button when already captured"
+  },
+  "useMyCurrentLocation": "Bakka koo amma jiruu fayyadami",
+  "@useMyCurrentLocation": {
+    "description": "Location button before capture"
+  },
+  "gpsCaptured": "GPS qabame · {lat}, {lng}",
+  "@gpsCaptured": {
+    "description": "Chip showing captured coordinates",
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNameHint": "fakkeenyaaf Finfinnee, Bole",
+  "@locationNameHint": {
+    "description": "Location name text field hint"
+  },
+  "locationEditHint": "Galtee gulaaluuf dirree kana cuqaasi — Koordineetii GPS waliin hafee jira.",
+  "@locationEditHint": {
+    "description": "Hint shown under the location field when GPS is captured"
+  },
+  "locationAttachHint": "GPS qabachuuf qabduu ol jiru cuqaasi yookaan bakka harkaatiin barreessi.",
+  "@locationAttachHint": {
+    "description": "Hint shown under the location field when no GPS yet"
+  },
+  "postRequest": "Gaaffii galchi",
+  "@postRequest": {
+    "description": "Post request button and FAB label"
+  },
+  "titleTooShort": "Matadureen yoo xiqqaate arfiilee 3 qabaachuu qaba",
+  "@titleTooShort": {
+    "description": "Validation error snackbar"
+  },
+  "addDescriptionPrompt": "Mee ibsa gabaabaa dabali",
+  "@addDescriptionPrompt": {
+    "description": "Validation error snackbar"
+  },
+  "pickCategoryPrompt": "Garee filadhu",
+  "@pickCategoryPrompt": {
+    "description": "Validation error snackbar"
+  },
+  "budgetRangeInvalid": "Bajata xiqqaan bajata guddaa hin caalu",
+  "@budgetRangeInvalid": {
+    "description": "Validation error snackbar"
+  },
+  "requestPostedSuccess": "Gaaffiin galmeeffame — gurgurtoonni wal-fakkaatan beeksifaman ✅",
+  "@requestPostedSuccess": {
+    "description": "Success snackbar after posting a request"
+  },
+  "turnOnLocation": "Mee meeshaa kee irratti tajaajila bakka banuu; itti aanu ammas yaali.",
+  "@turnOnLocation": {
+    "description": "Location service disabled snackbar"
+  },
+  "locationPermissionDenied": "Hayyamni bakka hin kenname.",
+  "@locationPermissionDenied": {
+    "description": "Permission denied snackbar"
+  },
+  "locationPermissionBlocked": "Hayyamni bakka dhaabameera. Seetii appii keessatti banaa.",
+  "@locationPermissionBlocked": {
+    "description": "Permission permanently denied snackbar"
+  },
+  "locationCaptured": "Bakka qabame 📍",
+  "@locationCaptured": {
+    "description": "Success snackbar after GPS capture"
+  },
+  "locationServicesDisabled": "Tajaajilli bakka cufameera.",
+  "@locationServicesDisabled": {
+    "description": "Geolocator exception snackbar"
+  },
+  "locationTimeout": "Bakka yeroo kenname keessa argachuu hin dandaʼamne. Bakka banaatti deebiʼiitii yaali.",
+  "@locationTimeout": {
+    "description": "GPS timeout snackbar"
+  },
+  "locationDeniedByUser": "Hayyamni dhorkame; bakka hin qabanne.",
+  "@locationDeniedByUser": {
+    "description": "Permission exception snackbar"
+  },
+  "locationError": "Dogoggora bakka: {error}",
+  "@locationError": {
+    "description": "Generic location error snackbar",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedBoard": "Gabatee barbaachaa",
+  "@wantedBoard": {
+    "description": "Title of WantedBoardScreen"
+  },
+  "wantedBoardSubtitle": "Namoonni maal akka barbaadan ilaali",
+  "@wantedBoardSubtitle": {
+    "description": "Subtitle of WantedBoardScreen"
+  },
+  "browse": "Daawwadhu",
+  "@browse": {
+    "description": "Browse tab label"
+  },
+  "myRequests": "Gaaffiiwwan koo",
+  "@myRequests": {
+    "description": "My Requests tab label"
+  },
+  "myReplies": "Deebiiwwan koo",
+  "@myReplies": {
+    "description": "My Replies tab label"
+  },
+  "loadingRequests": "Gaaffiiwwan feʼamaa jiru…",
+  "@loadingRequests": {
+    "description": "Loading message"
+  },
+  "noRequestsYet": "Gaaffiin hin jiru ammatti",
+  "@noRequestsYet": {
+    "description": "Empty state title"
+  },
+  "noRepliesYet": "Deebiin hin jiru ammatti",
+  "@noRepliesYet": {
+    "description": "Empty state title"
+  },
+  "nobodyAskingYet": "Ammaatti eenyu gaaffii hin galchine",
+  "@nobodyAskingYet": {
+    "description": "Empty state title"
+  },
+  "tapPostRequestHint": "Waan barbaaddu gurgurtootaaf ibsuuf “Gaaffii galchi” cuqaasi.",
+  "@tapPostRequestHint": {
+    "description": "Empty state hint for My Requests"
+  },
+  "browseBoardHint": "Gabatee daawwadhu; gaaffiiwwan banaaf deebii kenni.",
+  "@browseBoardHint": {
+    "description": "Empty state hint for My Replies"
+  },
+  "boardQuietHint": "Gabateen callisaa dha. Duraan galchi.",
+  "@boardQuietHint": {
+    "description": "Empty state hint for Browse"
+  },
+  "request": "Gaaffii",
+  "@request": {
+    "description": "AppBar title of RequestDetailScreen"
+  },
+  "acceptThisReply": "Deebii kana fudhachuu?",
+  "@acceptThisReply": {
+    "description": "Accept confirmation title"
+  },
+  "acceptReplyBody": "Namni biraan beeksisa argata; waliigaltee xumuruuf haasaan ni bana.",
+  "@acceptReplyBody": {
+    "description": "Accept confirmation body"
+  },
+  "accept": "Fudhadhu",
+  "@accept": {
+    "description": "Accept button label"
+  },
+  "replyAcceptedSuccess": "Deebiin fudhatame — haasaan eegala 🎉",
+  "@replyAcceptedSuccess": {
+    "description": "Success snackbar after accepting a reply"
+  },
+  "replyWithdrawn": "Deebiin haqame",
+  "@replyWithdrawn": {
+    "description": "Success snackbar after withdrawing reply"
+  },
+  "respondToRequest": "Gaaffii kanaaf deebii kenni",
+  "@respondToRequest": {
+    "description": "Primary CTA for non-author"
+  },
+  "pickBestOffer": "Dhiyeessa caalu filadhu",
+  "@pickBestOffer": {
+    "description": "Header above replies for author"
+  },
+  "replyCount": "{count, plural, =0{Deebiin hin jiru ammatti} =1{Deebii 1} other{Deebii {count}}}",
+  "@replyCount": {
+    "description": "Reply count with plural",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noRepliesPullToRefresh": "Deebiin hin jiru ammatti. Gurgurtoonni wal-fakkaatan beeksifaman — haaromsuuf gadi buusi.",
+  "@noRepliesPullToRefresh": {
+    "description": "Empty replies hint for author"
+  },
+  "yourReply": "Deebii kee",
+  "@yourReply": {
+    "description": "Section label for own reply"
+  },
+  "replyAcceptedBanner": "Deebiin fudhatame — waliigalteen adeemsa irra jira.",
+  "@replyAcceptedBanner": {
+    "description": "Banner for closed request"
+  },
+  "withdrawMyReply": "Deebii koo haqi",
+  "@withdrawMyReply": {
+    "description": "Button to withdraw own reply"
+  },
+  "replyToRequest": "Gaaffii kanaaf deebii kenni",
+  "@replyToRequest": {
+    "description": "Reply bottom sheet title"
+  },
+  "requesterWillBeNotified": "Gaafataan beeksisa argata.",
+  "@requesterWillBeNotified": {
+    "description": "Reply bottom sheet subtitle"
+  },
+  "attachProductOptional": "Meeshaa walitti hidhii (filannoo)",
+  "@attachProductOptional": {
+    "description": "Product picker label"
+  },
+  "noAvailableProductsMessage": "Meeshaan hin jiru — deebiin ergaa qofa taʼa.",
+  "@noAvailableProductsMessage": {
+    "description": "Hint when user has no available products"
+  },
+  "askPriceOptional": "Gatii gaafadhu (ETB, filannoo)",
+  "@askPriceOptional": {
+    "description": "Price field hint"
+  },
+  "replyMessageHint": "Ergaa kee barreessi…",
+  "@replyMessageHint": {
+    "description": "Message field hint in reply sheet"
+  },
+  "sendReply": "Deebii ergi",
+  "@sendReply": {
+    "description": "Send button in reply sheet"
+  },
+  "loading": "Feʼamaa jira…",
+  "@loading": {
+    "description": "Generic loading"
+  },
+  "offers": "Dhiyeessa: {title}",
+  "@offers": {
+    "description": "Label for attached product in a reply",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "replySentSuccess": "Deebiin ergame ✅",
+  "@replySentSuccess": {
+    "description": "Success snackbar after replying"
+  },
+  "postedBy": "kan {name}",
+  "@postedBy": {
+    "description": "Author byline",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "etbAmount": "ETB {amount}",
+  "@etbAmount": {
+    "description": "ETB amount label",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "etbRange": "ETB {min} – {max}",
+  "@etbRange": {
+    "description": "Budget range",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "etbMinPlus": "ETB {min}+",
+  "@etbMinPlus": {
+    "description": "Minimum budget",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "etbUpTo": "ETB {max} hanga",
+  "@etbUpTo": {
+    "description": "Maximum budget",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOpen": "BANAME",
+  "@statusOpen": {
+    "description": "Request status OPEN"
+  },
+  "statusClosed": "CUFAME",
+  "@statusClosed": {
+    "description": "Request status CLOSED"
+  },
+  "statusFulfilled": "RAAWATAME",
+  "@statusFulfilled": {
+    "description": "Request status FULFILLED"
+  },
+  "statusExpired": "YEROON DARBE",
+  "@statusExpired": {
+    "description": "Request status EXPIRED"
+  },
+  "statusCancelled": "HAQAME",
+  "@statusCancelled": {
+    "description": "Request status CANCELLED"
+  },
+  "replyPendingStatus": "EGGADAA JIRA",
+  "@replyPendingStatus": {
+    "description": "Reply status PENDING"
+  },
+  "replyAcceptedStatus": "FUDHATAME",
+  "@replyAcceptedStatus": {
+    "description": "Reply status ACCEPTED"
+  },
+  "replyRejectedStatus": "DIDE",
+  "@replyRejectedStatus": {
+    "description": "Reply status REJECTED"
+  },
+  "replyWithdrawnStatus": "HAQAME",
+  "@replyWithdrawnStatus": {
+    "description": "Reply status WITHDRAWN"
+  },
+  "premiumUpgradeTitle": "Pilaanii kee fooyyessi",
+  "premiumPickSubtitle": "Pilaanni fedhii maxxansuu kee waliin walqabatu filadhu.",
+  "premiumSectionDaily": "Dabalata ariifataa",
+  "premiumSectionCredits": "Paakeejii maxxansaa",
+  "premiumSectionPro": "Miseensummaa PRO",
+  "premiumMaybeLater": "Tarii booda",
+  "premiumFallbackBanner": "Gatiin durii agarsiifame — haaromsuuf walitti hidhi.",
+  "planDailyPass": "Paasii Guyyaa",
+  "planDailyPassDesc": "Harʼa maxxansa 10 · halkanii walakkaatti xumurama",
+  "planCredit100": "Maxxansa 100",
+  "planCredit100Desc": "Yeroon hin xumuramtu · guyyaatti 2 ol miti",
+  "planCredit500": "Maxxansa 500",
+  "planCredit500Desc": "Yeroon hin xumuramtu · guyyaatti 2 ol miti",
+  "planCredit1000": "Maxxansa 1000",
+  "planCredit1000Desc": "Yeroon hin xumuramtu · guyyaatti 2 ol miti",
+  "planMonthlyPro": "PRO · Guyyaa 30",
+  "planMonthlyProDesc": "Maxxansa 60 · guyyaatti 2 ol miti",
+  "planYearlyPro": "PRO · Waggaa 1",
+  "planYearlyProDesc": "Maxxansa 720 · guyyaatti 2 ol miti",
+  "badgeSave20": "20% TINSII",
+  "badgeSave16": "16% TINSII",
+  "badgeBestValue": "GATIIN CAALU",
+  "premiumCompletePayment": "Kaffaltii xumuri",
+  "premiumUpdatesAutomatically": "Erga kaffalamee booda fuulli kun ofumaan haaromfa.",
+  "premiumScanWith": "Telebirr, CBE, ykn Chapa wajjin scan godhi",
+  "premiumOpenCheckout": "Kaffaltii Chapa bani",
+  "premiumCopyLink": "Hidhaa kaffaltii waraabi",
+  "premiumLinkCopied": "Hidhaan kaffaltii waraabame",
+  "premiumWaiting": "Kaffaltii eegamaa jira…",
+  "premiumStep1": "Bilbila bira irratti Telebirr ykn Chapa bani",
+  "premiumStep2": "QR ol jiru scan godhi yookaan “Kaffaltii Chapa bani” cuqaasi",
+  "premiumStep3": "Kaffaltii mirkaneessi — fuulli kun ofumaan haaromfa",
+  "premiumPaidTitle": "Kaffaltiin mirkanaaʼe!",
+  "premiumPaidSubtitle": "Pilaanni kee amma akkaawuntii kee irratti hojiirra jira.",
+  "premiumFailedTitle": "Kaffaltiin hin milkoofne",
+  "premiumExpiredTitle": "Yeroon QR darbe",
+  "premiumWindowExpired": "Yeroon kaffaltii darbeera.",
+  "premiumTryAgain": "Ammas yaali",
+  "premiumChooseAnotherPlan": "Pilaanii biraa filadhu",
+  "premiumClose": "Cufi",
+  "limitToMyArea": "Deebiiwwan naannoo koo qofaaf daangessi",
+  "limitToMyAreaHint": "Namoonni bakka kana irraa kiilomeetira ~50 keessatti jiran qofa deebii kennuu dandaʼu.",
+  "locationRequiredToReply": "Gaaffiin kun naannoo murtaaʼeef daangeffame. Deebii kennuuf hayyama bakka banaa.",
+  "locationWillBeShared": "Bakka kee tilmaamaan gaafataaf raabsama akka dhiyeenya kee mirkaneessuuf.",
+  "loadMore": "Dabalata feʼi",
+  "introDiscoverTitle": "Wantoota wal jijjiiramanii argadhu",
+  "introDiscoverBody": "Miʼoota naannoo kee jiran daawwadhu; waan duruu qabduf walitti dhufeenya argadhu.",
+  "introWantedTitle": "Waan barbaaddu himi",
+  "introWantedBody": "Gaaffii barbaachaa galchi yookaan gaaffiiwwan naannoo jiran daawwadhu; wal jijjiirraa sirrii argadhu.",
+  "introChatTitle": "Haasaaʼii wal jijjiiri",
+  "introChatBody": "Ibsa irratti mariʼadhu, walii galtii fi nagaan wal argiitii wal jijjiiri.",
+  "introSkip": "Darbi",
+  "introNext": "Itti aanu",
+  "introStart": "Eegali",
+  "plansAndPayments": "Pilaanoowwan fi kaffaltiiwwan",
+  "getMoreFromBarter": "Barter irraa dabalata argadhu",
+  "managePlan": "Pilaanii kee bulchi",
+  "paymentHistory": "Seenaa kaffaltii",
+  "noPaymentsYet": "Kaffaltiin hin jiru ammatti",
+  "paymentHistoryEmptyMessage": "Kaffaltiiwwan pilaanii xumuramanii fi eegaman asitti mulʼatu.",
+  "explorePlans": "Pilaanoowwan ilaali",
+  "currentPlan": "Pilaanii amma jiru",
+  "dateUnavailable": "Guyyaan hin argamu",
+  "deletePostConfirm": "Maxxansa kana haquu?",
+  "deletePostBody": "“{title}” haala dhaabbataatti ni haqama.",
+  "@deletePostBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "postDeleted": "Maxxansi haqame",
+  "myPosts": "Maxxansawwan koo",
+  "allPosts": "Maxxansawwan hundaa",
+  "edit": "Gulaali",
+  "delete": "Haqi",
+  "viewMatches": "Walitti dhufeenya ilaali",
+  "matched": "Walitti dhufe",
+  "matchesFound": "{count, plural, =0{Walitti dhufeenyi hin jiru} =1{Walitti dhufeenya 1 argame} other{Walitti dhufeenya {count} argaman}}",
+  "@matchesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editDeleteAvailableHint": "Gulaaluu fi haquu maxxansawwan jiru qofaaf ni dandaʼama.",
+  "noPostsYet": "Maxxansi hin jiru ammatti",
+  "myPostsEmptyMessage": "Miʼoonni kee fi sochii walitti dhufeenya isaanii asitti mulʼatu.",
+  "postCount": "{count, plural, =0{Maxxansawwan 0} =1{Maxxansa 1} other{Maxxansawwan {count}}}",
+  "@postCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "availableForMatching": "Walitti dhufeenyaaf {count} argama",
+  "@availableForMatching": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchActivityLoadError": "Sochii walitti dhufeenyaa feʼuun hin dandaʼamne: {error}",
+  "@matchActivityLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "matchActivityUnavailable": "Sochii walitti dhufeenyaa hin argamu. Olitti irra deebiʼii yaali.",
+  "noMatchesForPosts": "Ammaatti maxxansawwan kee jiranif walitti dhufeenyi hin jiru.",
+  "noPostsToShow": "Agarsiisuuf maxxansi hin jiru.",
+  "untitledPost": "Maxxansa mataduree hin qabne",
+  "searchChatsHint": "Namoota, meeshaawwan, ykn ergaa barbaadi",
+  "clearSearch": "Barbaacha qulqulleessi",
+  "allItems": "Hunda",
+  "unread": "Hin dubbifamne",
+  "active": "Hojiirra jiru",
+  "closed": "Cufame",
+  "menu": "Meenuu",
+  "unlockAllMatches": "Walitti dhufeenya hundaa bani",
+  "resendCode": "Koodii irra deebiʼii ergi",
+  "photoNumber": "Suuraa {number}",
+  "@photoNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "offerTradeForProduct": "Meeshaa kee “{title}” waliin jijjiiri",
+  "@offerTradeForProduct": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseProductToOffer": "Meeshaa dhiyeessuuf filadhu",
+  "loadMyProductsFailed": "Meeshaawwan kee feʼuun hin dandaʼamne: {error}",
+  "@loadMyProductsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "messageOptional": "Ergaa (filannoo)",
+  "offerNoteHint": "Namicha biraaf yaada dabali…",
+  "noProductsAvailable": "Meeshaan hin argamu",
+  "needProductToOffer": "Dhiyeessa kennuuf yoo xiqqaate meeshaa tokkicha qabaachuu qabda.",
+  "cancelPayment": "Kaffaltii haqi",
+  "checkoutLoadFailed": "Fuula kaffaltii feʼuun hin dandaʼamne",
+  "checkInternetAndRetry": "Qunnamtii interneetii kee mirkaneessii ammas yaali.",
+  "imageLoadFailed": "Suuraa feʼuun hin milkoofne",
+  "yourAccount": "AKKAAWUNTII KEETII",
+  "explore": "DAAWADHU",
+  "settings": "SAAGANTAAWAA",
+  "matchedItemsSubtitle": "Meeshaawwan maxxansaawwan kee waliin walitti dhufan ilaali",
+  "upgradeToPostAnotherItem": "Meeshaa biraa galchuuf fooyyessi",
+  "shareSwapItem": "Waan wal jijjiirruuf barbaaddu qooddii",
+  "managePostsSubtitle": "Galmee fi walitti dhufeenya kee bulchi",
+  "seeWantedRequests": "Namoonni maal akka barbaadan ilaali",
+  "activeConversations": "Haasaawwan wal jijjiirraa kee hojii irra jiran",
+  "viewPlanPaymentHistory": "Pilaanii fi seenaa kaffaltii kee ilaali",
+  "syncMatchesProfile": "Walitti dhufeenya fi piroofaalii kee haaromsi",
+  "themeSaveFailed": "Qindaaʼina bifa olkaaʼuun hin dandaʼamne: {error}",
+  "@themeSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCheckEmail": "Imeelii kee ilaali",
+  "otpCodeSentTo": "Koodii lakkoofsa 6 {email}\nti ergame",
+  "@otpCodeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "Koodii mirkaneessaa",
+  "verifyContinue": "Mirkaneessi; itti fufi",
+  "devOtpHint": "Haala misoomaa: koodiin dhugumaan hin ergamtu. Lakkoofsa 6 kamiyyuu fayyadami.",
+  "invalidOtpCode": "Koodii lakkoofsa 6 galchi",
+  "loadingBarter": "Wal jijjiirraa kee feʼamaa jira"
+}

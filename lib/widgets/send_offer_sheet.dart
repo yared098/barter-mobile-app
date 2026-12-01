@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/api_provider.dart';
 import '../providers/products_provider.dart';
 import '../theme.dart';
@@ -45,8 +46,9 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
   }
 
   Future<void> _send() async {
+    final t = AppLocalizations.of(context);
     if (_selectedProductId == null) {
-      setState(() => _error = 'Choose which product to offer');
+      setState(() => _error = t.chooseProductToOffer);
       return;
     }
     setState(() {
@@ -75,6 +77,7 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final myProductsAsync = ref.watch(myProductsProvider);
     final target = widget.targetProduct;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
@@ -101,8 +104,8 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
                 ),
               ),
             ),
-            const Text(
-              'Send offer',
+            Text(
+              t.sendOffer,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -112,15 +115,15 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Trade your product for "${target['title']}"',
+              t.offerTradeForProduct(target['title'] as String? ?? ''),
               style: const TextStyle(
                 fontSize: 13,
                 color: AppColors.textMuted,
               ),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Which product will you offer?',
+            Text(
+              t.chooseProductToOffer,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -138,7 +141,9 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
               error: (e, _) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  'Could not load your products: $e',
+                  t.loadMyProductsFailed(
+                    e.toString().replaceFirst('Exception: ', ''),
+                  ),
                   style: const TextStyle(color: AppColors.error, fontSize: 12),
                 ),
               ),
@@ -164,8 +169,8 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
               },
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Message (optional)',
+            Text(
+              t.messageOptional,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -177,8 +182,8 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
               controller: _messageCtrl,
               maxLines: 3,
               maxLength: 500,
-              decoration: const InputDecoration(
-                hintText: 'Add a note for the other person...',
+              decoration: InputDecoration(
+                hintText: t.offerNoteHint,
                 counterText: '',
               ),
             ),
@@ -216,7 +221,7 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
               const SizedBox(height: 16),
             ],
             PrimaryButton(
-              label: 'Send offer',
+              label: t.sendOffer,
               onPressed:
                   _selectedProductId != null && !_sending ? _send : null,
               loading: _sending,
@@ -226,8 +231,8 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
             Center(
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text(
-                  'Cancel',
+                child: Text(
+                  t.cancel,
                   style: TextStyle(color: AppColors.textMuted),
                 ),
               ),
@@ -239,6 +244,7 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
   }
 
   Widget _emptyProducts(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -248,13 +254,13 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(Icons.info_outline, color: AppColors.primary, size: 18),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Text(
-                'No products available',
-                style: TextStyle(
+                t.noProductsAvailable,
+                style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.primary,
@@ -263,8 +269,8 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
-            'You need at least one available product to make an offer.',
+          Text(
+            t.needProductToOffer,
             style: TextStyle(fontSize: 12, color: AppColors.textMuted),
           ),
           const SizedBox(height: 12),
@@ -276,7 +282,7 @@ class _SendOfferSheetState extends ConsumerState<_SendOfferSheet> {
               );
             },
             icon: const Icon(Icons.add, size: 16),
-            label: const Text('Post a product'),
+            label: Text(t.postProduct),
           ),
         ],
       ),

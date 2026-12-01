@@ -7,18 +7,22 @@ import 'package:barter_ethio/screens/barter/my_products_screen.dart';
 import 'package:barter_ethio/widgets/image_gallery.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'subscription_history_screen.dart';
 import '../widgets/match_card.dart';
 import '../widgets/upgrade_prompt_sheet.dart';
 import '../providers/auth_provider.dart';
+import '../providers/locale_provider.dart';
 import '../providers/matches_provider.dart';
 import '../providers/products_provider.dart';
+import '../providers/theme_provider.dart';
 import '../theme.dart';
 import '../utils/subscription_access.dart';
 import '../widgets/premium_checkout_sheet.dart';
 import '../widgets/empty_view.dart';
 import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
+import '../widgets/language_picker_sheet.dart';
 import 'auth/login_screen.dart';
 import 'barter/post_product_screen.dart';
 import 'request/wanted_board_screen.dart';
@@ -36,17 +40,19 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool _showMatches = false;
 
   void _openChats() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const ChatsScreen()),
-    );
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (_) => const ChatsScreen()));
   }
 
   void _openWanted() {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const WantedBoardScreen()),
-    );
+    setState(() => _showMatches = false);
+  }
+
+  void _openMatches() {
+    setState(() => _showMatches = true);
   }
 
   void _openMenu() {
@@ -55,34 +61,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context)!;
-    final matchesAsync = ref.watch(matchesProvider);
+    final t = AppLocalizations.of(context);
+    final matchesAsync = _showMatches ? ref.watch(matchesProvider) : null;
 
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: AppColors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: _HomeAppBar(
-        onOpenWanted: _openWanted,
+        showMatches: _showMatches,
+        onToggleHomeView: _showMatches ? _openWanted : _openMatches,
         onOpenChats: _openChats,
         onOpenMenu: _openMenu,
       ),
-      endDrawer: const _AppDrawer(),
-      body: matchesAsync.when(
-        skipLoadingOnRefresh: true,
-        loading: () => LoadingView(message: t.findingMatches),
-        error: (e, _) => ErrorView(
-          message: e.toString().replaceFirst('Exception: ', ''),
-          onRetry: () => ref.invalidate(matchesProvider),
-        ),
-        data: (data) => _MatchesList(
-          data: data,
-          onRefresh: () async {
-            ref.invalidate(incomingOffersProvider);
-            ref.invalidate(outgoingOffersProvider);
-            await ref.refresh(matchesProvider.future);
-          },
-        ),
+      endDrawer: _AppDrawer(
+        onShowWanted: _openWanted,
+        onShowMatches: _openMatches,
       ),
+      body: _showMatches
+          ? matchesAsync!.when(
+              skipLoadingOnRefresh: true,
+              loading: () => LoadingView(message: t.findingMatches),
+              error: (e, _) => ErrorView(
+                message: e.toString().replaceFirst('Exception: ', ''),
+                onRetry: () => ref.invalidate(matchesProvider),
+              ),
+              data: (data) => _MatchesList(
+                data: data,
+                onRefresh: () async {
+                  ref.invalidate(incomingOffersProvider);
+                  ref.invalidate(outgoingOffersProvider);
+                  await ref.refresh(matchesProvider.future);
+                },
+              ),
+            )
+          : const WantedBoardScreen(showAppBar: false),
     );
   }
 }
@@ -93,18 +105,20 @@ class _DrawerSectionLabel extends StatelessWidget {
   const _DrawerSectionLabel({required this.label});
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
-    child: Text(
-      label,
-      style: const TextStyle(
-        color: AppColors.textSubtle,
-        fontSize: 10,
-        letterSpacing: 1,
-        fontWeight: FontWeight.w800,
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+          fontSize: 10,
+          letterSpacing: 1,
+          fontWeight: FontWeight.w800,
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _DrawerSubscriptionCard extends StatelessWidget {
@@ -121,76 +135,80 @@ class _DrawerSubscriptionCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.symmetric(horizontal: 8),
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: AppColors.primaryLight.withValues(alpha: 0.65),
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: AppColors.primary.withValues(alpha: 0.12)),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            const Icon(
-              Icons.workspace_premium_rounded,
-              color: AppColors.primary,
-              size: 19,
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                paid ? 'Your plan' : 'Get more from Barter',
-                style: const TextStyle(
-                  color: AppColors.text,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final t = AppLocalizations.of(context);
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer.withValues(alpha: 0.65),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: colors.primary.withValues(alpha: 0.12)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.workspace_premium_rounded,
+                color: AppColors.primary,
+                size: 19,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  paid ? t.currentPlan : t.getMoreFromBarter,
+                  style: TextStyle(
+                    color: colors.onSurface,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-            ),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              tooltip: 'Plans & payments',
-              onPressed: onTap,
-              icon: const Icon(
-                Icons.receipt_long_outlined,
-                color: AppColors.primary,
-                size: 20,
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: t.plansAndPayments,
+                onPressed: onTap,
+                icon: const Icon(
+                  Icons.receipt_long_outlined,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
               ),
-            ),
-          ],
-        ),
-        Text(
-          summary,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.textMuted,
-            fontSize: 11,
-            height: 1.35,
+            ],
           ),
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton(
-            onPressed: paid ? onTap : onUpgrade,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(38),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+          Text(
+            summary,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: colors.onSurfaceVariant,
+              fontSize: 11,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: paid ? onTap : onUpgrade,
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(38),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
+              child: Text(paid ? t.managePlan : t.explorePlans),
             ),
-            child: Text(paid ? 'Manage plan' : 'Explore plans'),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -214,35 +232,30 @@ String resolveName(dynamic user) {
   return '';
 }
 
-/// Counts open requests from OTHER users — used by both the app bar
-/// badge and the drawer row. Single source of truth, no duplicated logic.
-int _countOpenWanted(dynamic user) {
-  return 0; // placeholder — replaced at call site with provider value
-}
-
 // ═══════════════════════════════════════════════════════
 //  HOME APP BAR — avatar + title + wanted + chats + menu
 // ═══════════════════════════════════════════════════════
 
 class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
-  final VoidCallback onOpenWanted;
+  final bool showMatches;
+  final VoidCallback onToggleHomeView;
   final VoidCallback onOpenChats;
   final VoidCallback onOpenMenu;
 
   const _HomeAppBar({
-    required this.onOpenWanted,
+    required this.showMatches,
+    required this.onToggleHomeView,
     required this.onOpenChats,
     required this.onOpenMenu,
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(66);
+  Size get preferredSize => const Size.fromHeight(56);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
     final user = ref.watch(authProvider).user;
-    final meId = user?['id'] as String?;
 
     final rawName = resolveName(user);
     final firstName = rawName.split(_whitespace).first;
@@ -253,16 +266,12 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
     final outgoing = ref.watch(outgoingOffersProvider).value ?? const [];
     final chatBadge = _countPendingOffers(incoming, outgoing);
 
-    // ── wanted badge = open requests not authored by me ──
-    final wantedFeed = ref.watch(wantedFeedProvider('all')).asData?.value ?? const [];
-    final wantedBadge = _countWanted(wantedFeed, meId);
-
     final darkPrimary =
         Color.lerp(AppColors.primary, Colors.black, 0.18) ?? AppColors.primary;
 
     return AppBar(
       automaticallyImplyLeading: false,
-      toolbarHeight: 66,
+      toolbarHeight: 56,
       elevation: 0,
       scrolledUnderElevation: 0,
       backgroundColor: Colors.transparent,
@@ -286,7 +295,7 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
       titleSpacing: 12,
       title: Row(
         children: [
-          _Avatar(firstName: firstName, isPro: paid),
+          _Avatar(firstName: firstName, isPro: paid, size: 34),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -294,7 +303,7 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  t.homeTitle,
+                  showMatches ? t.homeTitle : t.wantedBoard,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: const TextStyle(
@@ -323,12 +332,11 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        // ⭐ Wanted Board — request icon
+        // Switch between the two home sections.
         _AppBarIconButton(
-          icon: Icons.campaign_rounded,
-          tooltip: 'Wanted Board',
-          badgeCount: wantedBadge,
-          onTap: onOpenWanted,
+          icon: showMatches ? Icons.campaign_rounded : Icons.swap_horiz_rounded,
+          tooltip: showMatches ? t.wantedBoard : t.homeTitle,
+          onTap: onToggleHomeView,
         ),
 
         // Chats
@@ -342,7 +350,7 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
         // Menu
         _AppBarIconButton(
           icon: Icons.more_vert,
-          tooltip: 'Menu',
+          tooltip: t.menu,
           onTap: onOpenMenu,
         ),
 
@@ -358,18 +366,6 @@ class _HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
     }
     for (final o in outgoing) {
       if (o is Map && o['status'] == 'PENDING') n++;
-    }
-    return n;
-  }
-
-  static int _countWanted(List feed, String? meId) {
-    int n = 0;
-    for (final r in feed) {
-      if (r is Map &&
-          r['status'] == 'OPEN' &&
-          (meId == null || r['authorId'] != meId)) {
-        n++;
-      }
     }
     return n;
   }
@@ -430,10 +426,7 @@ class _AppBarIconButton extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: AppColors.error,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: Colors.white,
-                            width: 1.4,
-                          ),
+                          border: Border.all(color: Colors.white, width: 1.4),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withValues(alpha: 0.2),
@@ -469,7 +462,10 @@ class _AppBarIconButton extends StatelessWidget {
 // ═══════════════════════════════════════════════════════
 
 class _AppDrawer extends ConsumerWidget {
-  const _AppDrawer();
+  final VoidCallback onShowWanted;
+  final VoidCallback onShowMatches;
+
+  const _AppDrawer({required this.onShowWanted, required this.onShowMatches});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -490,12 +486,15 @@ class _AppDrawer extends ConsumerWidget {
         .length;
     final wantedFeed =
         ref.watch(wantedFeedProvider('all')).asData?.value ?? const [];
+    final locale = ref.watch(localeProvider).languageCode;
+    final currentLanguageName = supportedLanguages.firstWhere(
+      (language) => language['code'] == locale,
+      orElse: () => supportedLanguages.first,
+    )['name']!;
 
     int wantedCount = 0;
     for (final r in wantedFeed) {
-      if (r is Map &&
-          r['status'] == 'OPEN' &&
-          r['authorId'] != currentUserId) {
+      if (r is Map && r['status'] == 'OPEN' && r['authorId'] != currentUserId) {
         wantedCount++;
       }
     }
@@ -522,18 +521,13 @@ class _AppDrawer extends ConsumerWidget {
           .length;
 
       if (!paid && activeCount > 0) {
-        await showUpgradePromptSheet(
-          context,
-          reason: UpgradeReason.products,
-        );
+        await showUpgradePromptSheet(context, reason: UpgradeReason.products);
         return;
       }
 
       await nav.push(
         MaterialPageRoute(
-          builder: (_) => PostProductScreen(
-            isFirstProduct: products.isEmpty,
-          ),
+          builder: (_) => PostProductScreen(isFirstProduct: products.isEmpty),
         ),
       );
       ref.invalidate(matchesProvider);
@@ -542,31 +536,28 @@ class _AppDrawer extends ConsumerWidget {
 
     void handleWanted() {
       nav.pop();
-      nav.push(
-        MaterialPageRoute(builder: (_) => const WantedBoardScreen()),
-      );
+      onShowWanted();
+    }
+
+    void handleMatches() {
+      nav.pop();
+      onShowMatches();
     }
 
     void handleMyProducts() {
       nav.pop();
-      nav.push(
-        MaterialPageRoute(builder: (_) => const MyProductsScreen()),
-      );
+      nav.push(MaterialPageRoute(builder: (_) => const MyProductsScreen()));
     }
 
     void handleChats() {
       nav.pop();
-      nav.push(
-        MaterialPageRoute(builder: (_) => const ChatsScreen()),
-      );
+      nav.push(MaterialPageRoute(builder: (_) => const ChatsScreen()));
     }
 
     void handleSubscriptionHistory() {
       nav.pop();
       nav.push(
-        MaterialPageRoute(
-          builder: (_) => const SubscriptionHistoryScreen(),
-        ),
+        MaterialPageRoute(builder: (_) => const SubscriptionHistoryScreen()),
       );
     }
 
@@ -579,14 +570,16 @@ class _AppDrawer extends ConsumerWidget {
     }
 
     Future<void> handleRefresh() async {
-      await ref
-          .read(authProvider.notifier)
-          .refreshUser()
-          .catchError((_) {});
+      await ref.read(authProvider.notifier).refreshUser().catchError((_) {});
       ref.invalidate(incomingOffersProvider);
       ref.invalidate(outgoingOffersProvider);
       ref.refresh(matchesProvider.future);
       if (context.mounted) nav.pop();
+    }
+
+    void handleLanguage() {
+      nav.pop();
+      showLanguagePickerSheet(context);
     }
 
     Future<void> handleLogout() async {
@@ -598,11 +591,13 @@ class _AppDrawer extends ConsumerWidget {
       );
     }
 
+    final colors = Theme.of(context).colorScheme;
+
     return Drawer(
       width: (MediaQuery.of(context).size.width * 0.88)
           .clamp(300.0, 400.0)
           .toDouble(),
-      backgroundColor: Colors.white,
+      backgroundColor: colors.surface,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -629,7 +624,7 @@ class _AppDrawer extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              name.isEmpty ? 'Welcome' : name,
+                              name.isEmpty ? t.welcome : name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -659,7 +654,10 @@ class _AppDrawer extends ConsumerWidget {
                   ),
                   const SizedBox(height: 14),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(20),
@@ -697,7 +695,7 @@ class _AppDrawer extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(8, 14, 8, 10),
                 children: [
-                  const _DrawerSectionLabel(label: 'YOUR ACCOUNT'),
+                  _DrawerSectionLabel(label: t.yourAccount),
                   _DrawerSubscriptionCard(
                     summary: summary,
                     paid: paid,
@@ -705,47 +703,75 @@ class _AppDrawer extends ConsumerWidget {
                     onUpgrade: handleUpgrade,
                   ),
                   const SizedBox(height: 12),
-                  const _DrawerSectionLabel(label: 'EXPLORE'),
+                  _DrawerSectionLabel(label: t.explore),
+                  _DrawerItem(
+                    icon: Icons.auto_awesome_outlined,
+                    label: t.homeTitle,
+                    subtitle: t.matchedItemsSubtitle,
+                    onTap: handleMatches,
+                  ),
                   _DrawerItem(
                     icon: Icons.add_circle_outline_rounded,
-                    label: 'Post Product',
+                    label: t.postProduct,
                     subtitle: !paid && activeProductCount > 0
-                        ? 'Upgrade to post another item'
-                        : 'Share something you want to swap',
+                        ? t.upgradeToPostAnotherItem
+                        : t.shareSwapItem,
                     onTap: handlePost,
                   ),
                   _DrawerItem(
                     icon: Icons.inventory_2_outlined,
-                    label: 'My posts',
-                    subtitle: 'Manage your listings and matches',
+                    label: t.myPosts,
+                    subtitle: t.managePostsSubtitle,
                     onTap: handleMyProducts,
                   ),
                   _DrawerItem(
                     icon: Icons.campaign_rounded,
-                    label: 'Wanted Board',
-                    subtitle: 'See what people are looking for',
+                    label: t.wantedBoard,
+                    subtitle: t.seeWantedRequests,
                     trailingCount: wantedCount,
                     onTap: handleWanted,
                   ),
                   _DrawerItem(
                     icon: Icons.chat_bubble_outline,
                     label: t.chats,
-                    subtitle: 'Your active barter conversations',
+                    subtitle: t.activeConversations,
                     trailingCount: pendingOffers,
                     onTap: handleChats,
                   ),
                   const SizedBox(height: 12),
-                  const _DrawerSectionLabel(label: 'SETTINGS'),
+                  _DrawerSectionLabel(label: t.settings),
+                  _ThemeModeToggle(
+                    onChanged: (enabled) async {
+                      try {
+                        await ref
+                            .read(themeModeProvider.notifier)
+                            .setDarkMode(enabled);
+                      } catch (error) {
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(t.themeSaveFailed(error.toString())),
+                          ),
+                        );
+                      }
+                    },
+                  ),
+                  _DrawerItem(
+                    icon: Icons.language_rounded,
+                    label: t.language,
+                    subtitle: currentLanguageName,
+                    onTap: handleLanguage,
+                  ),
                   _DrawerItem(
                     icon: Icons.receipt_long_outlined,
-                    label: 'Plans & payments',
-                    subtitle: 'View your plan and payment history',
+                    label: t.plansAndPayments,
+                    subtitle: t.viewPlanPaymentHistory,
                     onTap: handleSubscriptionHistory,
                   ),
                   _DrawerItem(
                     icon: Icons.refresh_rounded,
                     label: t.refresh,
-                    subtitle: 'Sync your matches and profile',
+                    subtitle: t.syncMatchesProfile,
                     onTap: handleRefresh,
                   ),
                 ],
@@ -764,11 +790,11 @@ class _AppDrawer extends ConsumerWidget {
                     onTap: handleLogout,
                   ),
                   const SizedBox(height: 4),
-                  const Text(
+                  Text(
                     'Barter Ethio · v1.0',
                     style: TextStyle(
                       fontSize: 10.5,
-                      color: AppColors.textSubtle,
+                      color: colors.onSurfaceVariant,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -788,6 +814,34 @@ class _AppDrawer extends ConsumerWidget {
       'CREDIT' => Icons.confirmation_number_outlined,
       _ => Icons.person_outline,
     };
+  }
+}
+
+class _ThemeModeToggle extends ConsumerWidget {
+  final ValueChanged<bool> onChanged;
+
+  const _ThemeModeToggle({required this.onChanged});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isDark = ref.watch(themeModeProvider) == ThemeMode.dark;
+    final colors = Theme.of(context).colorScheme;
+
+    return SwitchListTile(
+      value: isDark,
+      onChanged: onChanged,
+      secondary: Icon(
+        isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+        color: colors.primary,
+      ),
+      title: const Text(
+        'Dark mode',
+        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+      ),
+      subtitle: Text(isDark ? 'On' : 'Off'),
+      activeTrackColor: colors.primary,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+    );
   }
 }
 
@@ -814,11 +868,12 @@ class _DrawerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconColor = destructive ? AppColors.error : AppColors.primary;
+    final colors = Theme.of(context).colorScheme;
+    final iconColor = destructive ? colors.error : colors.primary;
     final iconBg = destructive
-        ? AppColors.error.withValues(alpha: 0.10)
-        : AppColors.primaryLight;
-    final textColor = destructive ? AppColors.error : AppColors.text;
+        ? colors.error.withValues(alpha: 0.10)
+        : colors.primaryContainer;
+    final textColor = destructive ? colors.error : colors.onSurface;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
@@ -864,9 +919,9 @@ class _DrawerItem extends StatelessWidget {
                           subtitle!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
-                            color: AppColors.textMuted,
+                            color: colors.onSurfaceVariant,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -897,10 +952,10 @@ class _DrawerItem extends StatelessWidget {
                     ),
                   )
                 else
-                  const Icon(
+                  Icon(
                     Icons.chevron_right,
                     size: 18,
-                    color: AppColors.textSubtle,
+                    color: colors.onSurfaceVariant,
                   ),
               ],
             ),
@@ -920,16 +975,13 @@ class _Avatar extends StatelessWidget {
   final bool isPro;
   final double? size;
 
-  const _Avatar({
-    required this.firstName,
-    this.isPro = false,
-    this.size,
-  });
+  const _Avatar({required this.firstName, this.isPro = false, this.size});
 
   @override
   Widget build(BuildContext context) {
-    final initial =
-        firstName.isNotEmpty ? firstName.characters.first.toUpperCase() : '?';
+    final initial = firstName.isNotEmpty
+        ? firstName.characters.first.toUpperCase()
+        : '?';
 
     const proRing = Color(0xFF22C55E);
     const proGlow = Color(0xFF16A34A);
@@ -1052,11 +1104,8 @@ class _MatchesList extends StatelessWidget {
       );
     }
 
-    final openUpgrade = () => showUpgradePromptSheet(
-          context,
-          hiddenCount: hidden,
-          totalCount: total,
-        );
+    final openUpgrade = () =>
+        showUpgradePromptSheet(context, hiddenCount: hidden, totalCount: total);
 
     return RefreshIndicator(
       color: AppColors.primary,
@@ -1091,7 +1140,8 @@ class _MatchesList extends StatelessWidget {
             final match = m as Map<String, dynamic>;
             final p = match['product'] as Map<String, dynamic>;
             final score = (match['score'] as num).toInt();
-            final reasons = (match['reasons'] as List?)?.cast<String>() ?? const [];
+            final reasons =
+                (match['reasons'] as List?)?.cast<String>() ?? const [];
 
             final cardData = MatchCardData.fromMatch(
               match,
@@ -1114,10 +1164,10 @@ class _MatchesList extends StatelessWidget {
               },
               onImageTap: cardData.imageUrl != null
                   ? () => showImageGallery(
-                        context,
-                        images: cardData.allImages,
-                        initialIndex: 0,
-                      )
+                      context,
+                      images: cardData.allImages,
+                      initialIndex: 0,
+                    )
                   : null,
             );
           }),
@@ -1213,7 +1263,7 @@ class _MatchesHero extends StatelessWidget {
           ),
           if (isFree && hidden > 0)
             IconButton(
-              tooltip: 'Unlock all matches',
+              tooltip: AppLocalizations.of(context).unlockAllMatches,
               onPressed: onUpgrade,
               style: IconButton.styleFrom(
                 backgroundColor: Colors.white.withValues(alpha: 0.16),
@@ -1265,11 +1315,7 @@ class _TeaserSection extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.lock,
-                      size: 11,
-                      color: AppColors.primary,
-                    ),
+                    const Icon(Icons.lock, size: 11, color: AppColors.primary),
                     const SizedBox(width: 4),
                     Text(
                       '$hidden locked match${hidden == 1 ? '' : 'es'}',
@@ -1284,9 +1330,7 @@ class _TeaserSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Expanded(
-                child: Container(height: 1, color: AppColors.border),
-              ),
+              Expanded(child: Container(height: 1, color: AppColors.border)),
             ],
           ),
         ),

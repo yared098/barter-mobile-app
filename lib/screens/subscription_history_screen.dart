@@ -17,14 +17,15 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).colorScheme;
     final t = AppLocalizations.of(context);
     final payments = ref.watch(paymentHistoryProvider);
     final user = ref.watch(authProvider).user;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F9F7),
+      backgroundColor: colors.surface,
       appBar: AppBar(
-        title: const Text('Plans & payments'),
+        title: Text(t.plansAndPayments),
         actions: [
           TextButton(
             onPressed: () async {
@@ -33,8 +34,8 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
               await ref.read(authProvider.notifier).refreshUser();
               ref.invalidate(paymentHistoryProvider);
             },
-            child: const Text(
-              'Upgrade',
+            child: Text(
+              t.premiumUpgradeTitle,
               style: TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w800,
@@ -54,13 +55,17 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
           children: [
-            _CurrentPlanCard(summary: tierSummary(user), tier: tierLabel(user)),
-            const Padding(
+            _CurrentPlanCard(
+              summary: tierSummary(user),
+              tier: tierLabel(user),
+              defaultPlanLabel: t.currentPlan,
+            ),
+            Padding(
               padding: EdgeInsets.fromLTRB(2, 24, 2, 10),
               child: Text(
-                'Payment history',
+                t.paymentHistory,
                 style: TextStyle(
-                  color: AppColors.text,
+                  color: colors.onSurface,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                 ),
@@ -84,10 +89,9 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
                     height: 360,
                     child: EmptyView(
                       icon: Icons.receipt_long_outlined,
-                      title: 'No payments yet',
-                      message:
-                          'Your completed and pending plan purchases will appear here.',
-                      actionLabel: 'Explore plans',
+                      title: t.noPaymentsYet,
+                      message: t.paymentHistoryEmptyMessage,
+                      actionLabel: t.explorePlans,
                       onAction: () async {
                         final paid = await showPremiumSheet(context);
                         if (!context.mounted || !paid) return;
@@ -101,7 +105,12 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
                 return Column(
                   children: items
                       .whereType<Map<String, dynamic>>()
-                      .map((payment) => _PaymentHistoryCard(payment: payment))
+                      .map(
+                        (payment) => _PaymentHistoryCard(
+                          payment: payment,
+                          l10n: t,
+                        ),
+                      )
                       .toList(),
                 );
               },
@@ -110,10 +119,7 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
             Text(
               t.premiumUpdatesAutomatically,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.textMuted,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: colors.onSurfaceVariant, fontSize: 12),
             ),
           ],
         ),
@@ -125,8 +131,13 @@ class SubscriptionHistoryScreen extends ConsumerWidget {
 class _CurrentPlanCard extends StatelessWidget {
   final String summary;
   final String tier;
+  final String defaultPlanLabel;
 
-  const _CurrentPlanCard({required this.summary, required this.tier});
+  const _CurrentPlanCard({
+    required this.summary,
+    required this.tier,
+    required this.defaultPlanLabel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -169,7 +180,7 @@ class _CurrentPlanCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isPaid ? '$tier plan' : 'Current plan',
+                  isPaid ? '$tier plan' : defaultPlanLabel,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.78),
                     fontSize: 12,
@@ -199,16 +210,18 @@ class _CurrentPlanCard extends StatelessWidget {
 
 class _PaymentHistoryCard extends StatelessWidget {
   final Map<String, dynamic> payment;
+  final AppLocalizations l10n;
 
-  const _PaymentHistoryCard({required this.payment});
+  const _PaymentHistoryCard({required this.payment, required this.l10n});
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final status = payment['status'] as String? ?? 'pending';
     final paid = status.toLowerCase() == 'paid';
     final createdAt = DateTime.tryParse(payment['createdAt']?.toString() ?? '');
     final date = createdAt == null
-        ? 'Date unavailable'
+        ? l10n.dateUnavailable
         : DateFormat.yMMMd().add_jm().format(createdAt.toLocal());
     final plan = (payment['plan'] as String? ?? 'Plan')
         .replaceAll('_', ' ')
@@ -219,16 +232,16 @@ class _PaymentHistoryCard extends StatelessWidget {
     final statusColor = switch (status.toLowerCase()) {
       'paid' => AppColors.primary,
       'pending' => const Color(0xFF9A6900),
-      _ => AppColors.textMuted,
+      _ => colors.onSurfaceVariant,
     };
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colors.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border.withValues(alpha: 0.65)),
+        border: Border.all(color: colors.outline.withValues(alpha: 0.65)),
       ),
       child: Row(
         children: [
@@ -253,8 +266,8 @@ class _PaymentHistoryCard extends StatelessWidget {
                   plan,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.text,
+                  style: TextStyle(
+                    color: colors.onSurface,
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                   ),
@@ -262,8 +275,8 @@ class _PaymentHistoryCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   date,
-                  style: const TextStyle(
-                    color: AppColors.textMuted,
+                  style: TextStyle(
+                    color: colors.onSurfaceVariant,
                     fontSize: 11,
                   ),
                 ),
@@ -283,8 +296,8 @@ class _PaymentHistoryCard extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             '$amount $currency',
-            style: const TextStyle(
-              color: AppColors.text,
+            style: TextStyle(
+              color: colors.onSurface,
               fontSize: 13,
               fontWeight: FontWeight.w800,
             ),

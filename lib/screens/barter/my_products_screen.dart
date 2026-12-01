@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../config.dart';
+import '../../l10n/app_localizations.dart';
 import '../../providers/api_provider.dart';
 import '../../providers/matches_provider.dart';
 import '../../providers/products_provider.dart';
@@ -37,22 +38,21 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
     WidgetRef ref,
     Map<String, dynamic> product,
   ) async {
+    final t = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete this post?'),
-        content: Text(
-          '"${product['title'] ?? 'This post'}" will be permanently removed.',
-        ),
+        title: Text(t.deletePostConfirm),
+        content: Text(t.deletePostBody(product['title'] as String? ?? t.untitled)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(t.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(t.delete),
           ),
         ],
       ),
@@ -65,7 +65,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
       ref.invalidate(matchesProvider);
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Post deleted')));
+            .showSnackBar(SnackBar(content: Text(t.postDeleted)));
       }
     } catch (error) {
       if (!context.mounted) return;
@@ -79,6 +79,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final productsAsync = ref.watch(myProductsProvider);
     final matchesAsync = ref.watch(matchesProvider);
     final matchResponse = matchesAsync.asData?.value;
@@ -102,7 +103,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
     return Scaffold(
       backgroundColor: AppColors.scaffold,
       appBar: AppBar(
-        title: const Text('My posts'),
+        title: Text(t.myPosts),
         backgroundColor: AppColors.white,
         foregroundColor: AppColors.text,
         elevation: 0,
@@ -130,7 +131,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: () => ref.invalidate(myProductsProvider),
-                  child: const Text('Try again'),
+                  child: Text(t.tryAgain),
                 ),
               ],
             ),
@@ -159,8 +160,8 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'No posts yet',
+                    Text(
+                      t.noPostsYet,
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -168,8 +169,8 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Your items and their match activity will appear here.',
+                    Text(
+                      t.myPostsEmptyMessage,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: AppColors.textMuted),
                     ),
@@ -218,7 +219,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${owned.length} ${owned.length == 1 ? 'post' : 'posts'}',
+                              t.postCount(owned.length),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w800,
@@ -227,7 +228,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              '$activeCount available for matching',
+                              t.availableForMatching(activeCount),
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.82),
                                 fontSize: 12,
@@ -260,8 +261,11 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Match activity could not be loaded: '
-                            '${matchesAsync.error.toString().replaceFirst('Exception: ', '')}',
+                            t.matchActivityLoadError(
+                              matchesAsync.error
+                                  .toString()
+                                  .replaceFirst('Exception: ', ''),
+                            ),
                             style: const TextStyle(
                               color: AppColors.text,
                               fontSize: 12,
@@ -270,7 +274,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                         ),
                         TextButton(
                           onPressed: () => ref.invalidate(matchesProvider),
-                          child: const Text('Retry'),
+                          child: Text(t.tryAgain),
                         ),
                       ],
                     ),
@@ -279,17 +283,17 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                 const SizedBox(height: 14),
                 SegmentedButton<bool>(
                   segments: [
-                    const ButtonSegment(
+                    ButtonSegment(
                       value: false,
-                      label: Text('All posts'),
+                      label: Text(t.allPosts),
                       icon: Icon(Icons.inventory_2_outlined),
                     ),
                     ButtonSegment(
                       value: true,
                       label: Text(
                         matchResponse == null
-                            ? 'Matched'
-                            : 'Matched ($matchedPosts)',
+                            ? t.matched
+                            : '${t.matched} ($matchedPosts)',
                       ),
                       icon: const Icon(Icons.auto_awesome_outlined),
                     ),
@@ -301,7 +305,7 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                 const SizedBox(height: 16),
                 if (_matchedOnly && matchesAsync.isLoading)
                   const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 36),
+                    padding: const EdgeInsets.symmetric(vertical: 36),
                     child: Center(
                       child: CircularProgressIndicator(
                         color: AppColors.primary,
@@ -309,10 +313,10 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                     ),
                   )
                 else if (_matchedOnly && matchesAsync.hasError)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 36),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 36),
                     child: Text(
-                      'Match activity is unavailable. Try again above.',
+                      t.matchActivityUnavailable,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: AppColors.textMuted),
                     ),
@@ -322,8 +326,8 @@ class _MyProductsScreenState extends ConsumerState<MyProductsScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 36),
                     child: Text(
                       _matchedOnly
-                          ? 'No matches for your available posts yet.'
-                          : 'No posts to show.',
+                          ? t.noMatchesForPosts
+                          : t.noPostsToShow,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: AppColors.textMuted),
                     ),
@@ -363,6 +367,7 @@ class _ProductTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final status = product['status'] as String? ?? 'UNKNOWN';
     final images = (product['images'] as List? ?? []).whereType<String>();
     final image = images.isEmpty
@@ -420,7 +425,7 @@ class _ProductTile extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              product['title'] as String? ?? 'Untitled post',
+                              product['title'] as String? ?? t.untitledPost,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -457,7 +462,7 @@ class _ProductTile extends StatelessWidget {
                       if (matchCount > 0) ...[
                         const SizedBox(height: 6),
                         Text(
-                          '$matchCount ${matchCount == 1 ? 'match' : 'matches'} found',
+                          t.matchesFound(matchCount),
                           style: const TextStyle(
                             color: AppColors.primary,
                             fontSize: 11,
@@ -478,7 +483,7 @@ class _ProductTile extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: onEdit,
                       icon: const Icon(Icons.edit_outlined, size: 18),
-                      label: const Text('Edit'),
+                      label: Text(t.edit),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -486,7 +491,7 @@ class _ProductTile extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: onDelete,
                       icon: const Icon(Icons.delete_outline, size: 18),
-                      label: const Text('Delete'),
+                      label: Text(t.delete),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.error,
                         side: BorderSide(
@@ -498,10 +503,10 @@ class _ProductTile extends StatelessWidget {
                 ],
               )
             else
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Editing and deleting are available only for available posts.',
+                  t.editDeleteAvailableHint,
                   style: TextStyle(color: AppColors.textMuted, fontSize: 12),
                 ),
               ),
@@ -511,7 +516,7 @@ class _ProductTile extends StatelessWidget {
                 child: TextButton.icon(
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(Icons.arrow_forward, size: 16),
-                  label: const Text('View matches'),
+                  label: Text(t.viewMatches),
                 ),
               ),
           ],

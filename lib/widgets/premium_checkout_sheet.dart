@@ -1,13 +1,17 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';        // ⭐ ADDED
+import 'package:flutter_riverpod/flutter_riverpod.dart'; 
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'chapa_webview_screen.dart';
+
 import 'package:barter_ethio/l10n/app_localizations.dart';
+
 import '../models/plan_option.dart';
-import '../providers/auth_provider.dart';                        // ⭐ ADDED
+import '../providers/auth_provider.dart'; 
 import '../services/api_service.dart';
 import '../theme.dart';
 
@@ -37,6 +41,8 @@ enum _State { pick, pending, paid, failed, expired }
 // ⭐ CHANGED: State → ConsumerState
 class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   final _api = ApiService();
+
+  ColorScheme get _colors => Theme.of(context).colorScheme;
 
   List<PlanOption>? _plans;
   bool _plansFromFallback = false;
@@ -160,8 +166,10 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
     _tickTimer?.cancel();
 
     _pollTimer = Timer.periodic(const Duration(seconds: 3), (_) => _check());
-    _tickTimer =
-        Timer.periodic(const Duration(seconds: 1), (_) => _updateCountdown());
+    _tickTimer = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => _updateCountdown(),
+    );
 
     Future.delayed(const Duration(minutes: 15), () {
       if (!mounted) return;
@@ -282,9 +290,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
 
     return Container(
       constraints: BoxConstraints(maxHeight: maxHeight),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: _colors.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SafeArea(
         top: false,
@@ -308,16 +316,17 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   }
 
   Widget _buildDragHandle() => Container(
-        width: 40,
-        height: 4,
-        decoration: BoxDecoration(
-          color: AppColors.border,
-          borderRadius: BorderRadius.circular(2),
-        ),
-      );
+    width: 40,
+    height: 4,
+    decoration: BoxDecoration(
+      color: _colors.outline,
+      borderRadius: BorderRadius.circular(2),
+    ),
+  );
 
   Widget _buildHeader() {
     final l10n = AppLocalizations.of(context)!;
+    final colors = _colors;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
       child: Stack(
@@ -331,23 +340,23 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                   Container(
                     width: 64,
                     height: 64,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primaryLight,
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.workspace_premium,
-                      color: AppColors.primary,
+                      color: colors.onPrimaryContainer,
                       size: 34,
                     ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     l10n.premiumUpgradeTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 21,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.text,
+                      color: colors.onSurface,
                       letterSpacing: -0.4,
                     ),
                     textAlign: TextAlign.center,
@@ -356,8 +365,8 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                   Text(
                     widget.reason ?? l10n.premiumPickSubtitle,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.textMuted,
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
                       fontSize: 13,
                       height: 1.4,
                     ),
@@ -365,10 +374,10 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                 ] else if (_state == _State.pending) ...[
                   Text(
                     l10n.premiumCompletePayment,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.text,
+                      color: colors.onSurface,
                       letterSpacing: -0.3,
                     ),
                     textAlign: TextAlign.center,
@@ -377,8 +386,8 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                   Text(
                     l10n.premiumUpdatesAutomatically,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.textMuted,
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
                       fontSize: 12.5,
                     ),
                   ),
@@ -390,17 +399,17 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Material(
-                color: AppColors.primaryFaint,
+                color: colors.surfaceContainerHighest,
                 shape: const CircleBorder(),
                 child: InkWell(
                   customBorder: const CircleBorder(),
                   onTap: () => Navigator.of(context).pop(false),
-                  child: const Padding(
-                    padding: EdgeInsets.all(6),
+                  child: Padding(
+                    padding: const EdgeInsets.all(6),
                     child: Icon(
                       Icons.close_rounded,
                       size: 20,
-                      color: AppColors.textMuted,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -434,6 +443,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   // ─── PICKER ────────────────────────────────────────────────────
 
   Widget _buildPicker(AppLocalizations l10n) {
+    final colors = _colors;
     if (_plans == null) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 60),
@@ -464,14 +474,19 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.info_outline_rounded,
-                    size: 16, color: AppColors.warning),
+                const Icon(
+                  Icons.info_outline_rounded,
+                  size: 16,
+                  color: AppColors.warning,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     l10n.premiumFallbackBanner,
-                    style: const TextStyle(
-                        fontSize: 11.5, color: AppColors.textMuted),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ],
@@ -496,9 +511,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           onPressed: () => Navigator.of(context).pop(false),
           child: Text(
             l10n.premiumMaybeLater,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
-              color: AppColors.textMuted,
+              color: colors.onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -508,30 +523,33 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   }
 
   Widget _sectionLabel(String s) => Padding(
-        padding: const EdgeInsets.only(left: 4, bottom: 8, top: 2),
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            s.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textMuted,
-              letterSpacing: 0.8,
-            ),
-          ),
+    padding: const EdgeInsets.only(left: 4, bottom: 8, top: 2),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        s.toUpperCase(),
+        style: TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: _colors.onSurfaceVariant,
+          letterSpacing: 0.8,
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _planTile(AppLocalizations l10n, PlanOption p) {
     final highlighted = p.highlighted;
     final badgeText = _badgeText(l10n, p.badgeKey);
     final text = _planText(l10n, p);
+    final colors = _colors;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
-        color: highlighted ? AppColors.primaryLight : AppColors.white,
+        color: highlighted
+            ? colors.primaryContainer
+            : colors.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
@@ -540,7 +558,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: highlighted ? AppColors.primary : AppColors.border,
+                color: highlighted ? colors.primary : colors.outline,
                 width: highlighted ? 2 : 1,
               ),
             ),
@@ -555,18 +573,18 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                     children: [
                       Text(
                         text.label,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 14.5,
-                          color: AppColors.text,
+                          color: colors.onSurface,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         text.description,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textMuted,
+                          color: colors.onSurfaceVariant,
                           height: 1.3,
                         ),
                       ),
@@ -580,11 +598,13 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                     if (badgeText != null) ...[
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2),
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: highlighted
                               ? AppColors.primary
-                              : AppColors.primaryMid,
+                              : colors.primaryContainer,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -593,8 +613,8 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                             fontSize: 9,
                             fontWeight: FontWeight.w800,
                             color: highlighted
-                                ? AppColors.white
-                                : AppColors.text,
+                                ? colors.onPrimary
+                                : colors.onPrimaryContainer,
                             letterSpacing: 0.4,
                           ),
                         ),
@@ -603,10 +623,10 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                     ],
                     Text(
                       '${p.price} ${p.currency}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
-                        color: AppColors.text,
+                        color: colors.onSurface,
                       ),
                     ),
                   ],
@@ -620,6 +640,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   }
 
   Widget _planIcon(String tier, {bool highlighted = false}) {
+    final colors = _colors;
     final icon = switch (tier) {
       'daily' => Icons.today_rounded,
       'pro' => Icons.workspace_premium,
@@ -629,7 +650,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
       width: 40,
       height: 40,
       decoration: BoxDecoration(
-        color: highlighted ? AppColors.white : AppColors.primaryLight,
+        color: highlighted ? colors.surface : colors.primaryContainer,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Icon(icon, color: AppColors.primary, size: 20),
@@ -639,10 +660,13 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   // ─── PENDING ──────────────────────────────────────────────────
 
   Widget _buildPending(AppLocalizations l10n) {
-    final isUrgent = _expiresAt != null &&
+    final colors = _colors;
+    final isUrgent =
+        _expiresAt != null &&
         _expiresAt!.difference(DateTime.now()).inMinutes < 2;
-    final planText =
-        _pendingPlan != null ? _planText(l10n, _pendingPlan!) : null;
+    final planText = _pendingPlan != null
+        ? _planText(l10n, _pendingPlan!)
+        : null;
 
     return Column(
       children: [
@@ -650,14 +674,17 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           Container(
             padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
             decoration: BoxDecoration(
-              color: AppColors.primaryFaint,
+              color: colors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: colors.outline),
             ),
             child: Row(
               children: [
-                const Icon(Icons.receipt_long_rounded,
-                    color: AppColors.primary, size: 20),
+                const Icon(
+                  Icons.receipt_long_rounded,
+                  color: AppColors.primary,
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -665,29 +692,31 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                     children: [
                       Text(
                         planText.label,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 13.5,
-                          color: AppColors.text,
+                          color: colors.onSurface,
                         ),
                       ),
                       Text(
                         '${_pendingPlan!.price} ${_pendingPlan!.currency}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: AppColors.textMuted,
+                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     ],
                   ),
                 ),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: isUrgent
                         ? AppColors.error.withValues(alpha: 0.1)
-                        : AppColors.primaryLight,
+                        : colors.primaryContainer,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -704,8 +733,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color:
-                              isUrgent ? AppColors.error : AppColors.primary,
+                          color: isUrgent ? AppColors.error : AppColors.primary,
                         ),
                       ),
                     ],
@@ -720,9 +748,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.white,
+              color: colors.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border, width: 1.5),
+              border: Border.all(color: colors.outline, width: 1.5),
             ),
             child: QrImageView(
               data: _checkoutUrl!,
@@ -741,7 +769,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           const SizedBox(height: 6),
           Text(
             l10n.premiumScanWith,
-            style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+            style: TextStyle(fontSize: 12, color: colors.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
         ],
@@ -749,7 +777,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
         Container(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
           decoration: BoxDecoration(
-            color: AppColors.primaryFaint,
+            color: colors.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(
@@ -776,9 +804,11 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           icon: const Icon(Icons.copy_rounded, size: 16),
           label: Text(l10n.premiumCopyLink),
           style: TextButton.styleFrom(
-            foregroundColor: AppColors.textMuted,
-            textStyle:
-                const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            foregroundColor: colors.onSurfaceVariant,
+            textStyle: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
         const SizedBox(height: 6),
@@ -797,10 +827,10 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
             const SizedBox(width: 10),
             Text(
               l10n.premiumWaiting,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
+                color: colors.onSurfaceVariant,
               ),
             ),
           ],
@@ -810,45 +840,46 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
   }
 
   Widget _step(int n, String text) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 18,
-              height: 18,
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                '$n',
-                style: const TextStyle(
-                  color: AppColors.white,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
+    padding: const EdgeInsets.symmetric(vertical: 3),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 18,
+          height: 18,
+          decoration: const BoxDecoration(
+            color: AppColors.primary,
+            shape: BoxShape.circle,
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            '$n',
+            style: const TextStyle(
+              color: AppColors.white,
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                text,
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  color: AppColors.text,
-                  height: 1.4,
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-      );
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 12.5,
+              color: _colors.onSurface,
+              height: 1.4,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 
   // ─── PAID ─────────────────────────────────────────────────────
 
   Widget _buildPaid(AppLocalizations l10n) {
+    final colors = _colors;
     return Column(
       children: [
         const SizedBox(height: 16),
@@ -861,25 +892,21 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
             child: Container(
               width: 96,
               height: 96,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryLight,
+              decoration: BoxDecoration(
+                color: colors.primaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.check_rounded,
-                color: AppColors.primary,
-                size: 56,
-              ),
+              child: Icon(Icons.check_rounded, color: colors.primary, size: 56),
             ),
           ),
         ),
         const SizedBox(height: 18),
         Text(
           l10n.premiumPaidTitle,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
-            color: AppColors.text,
+            color: colors.onSurface,
             letterSpacing: -0.3,
           ),
         ),
@@ -887,9 +914,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
         Text(
           l10n.premiumPaidSubtitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13.5,
-            color: AppColors.textMuted,
+            color: colors.onSurfaceVariant,
             height: 1.4,
           ),
         ),
@@ -905,6 +932,7 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
     String msg, {
     required bool expired,
   }) {
+    final colors = _colors;
     return Column(
       children: [
         const SizedBox(height: 16),
@@ -912,8 +940,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           width: 88,
           height: 88,
           decoration: BoxDecoration(
-            color: (expired ? AppColors.warning : AppColors.error)
-                .withValues(alpha: 0.12),
+            color: (expired ? AppColors.warning : AppColors.error).withValues(
+              alpha: 0.12,
+            ),
             shape: BoxShape.circle,
           ),
           child: Icon(
@@ -925,10 +954,10 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
         const SizedBox(height: 16),
         Text(
           expired ? l10n.premiumExpiredTitle : l10n.premiumFailedTitle,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: AppColors.text,
+            color: colors.onSurface,
             letterSpacing: -0.2,
           ),
         ),
@@ -938,9 +967,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           child: Text(
             msg,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
-              color: AppColors.textMuted,
+              color: colors.onSurfaceVariant,
               height: 1.45,
             ),
           ),
@@ -963,9 +992,9 @@ class _PremiumCheckoutSheetState extends ConsumerState<PremiumCheckoutSheet> {
           onPressed: () => Navigator.of(context).pop(false),
           child: Text(
             l10n.premiumClose,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
-              color: AppColors.textMuted,
+              color: colors.onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),
           ),

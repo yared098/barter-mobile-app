@@ -8,7 +8,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'config.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
+import 'l10n/fallback_localizations_delegate.dart';
 import 'providers/locale_provider.dart';
+import 'providers/theme_provider.dart';
 import 'screens/auth/splash_screen.dart';
 import 'services/push_service.dart';
 import 'theme.dart';
@@ -28,10 +30,15 @@ Future<void> main() async {
 
   // ─── 2. Load saved locale BEFORE runApp ───
   String initialLocale = 'en';
+  var initialThemeMode = ThemeMode.light;
   try {
     final prefs = await SharedPreferences.getInstance();
     initialLocale = prefs.getString('locale') ?? 'en';
+    initialThemeMode = prefs.getString('themeMode') == 'dark'
+        ? ThemeMode.dark
+        : ThemeMode.light;
     debugPrint('[Locale]  Loaded: $initialLocale');
+    debugPrint('[Theme]  Loaded: ${initialThemeMode.name}');
   } catch (e) {
     debugPrint('[Locale] ❌ Failed to load: $e');
   }
@@ -57,6 +64,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         initialLocaleProvider.overrideWithValue(initialLocale),
+        initialThemeModeProvider.overrideWithValue(initialThemeMode),
       ],
       child: const BarterApp(),
     ),
@@ -69,24 +77,27 @@ class BarterApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp(
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode,
       locale: locale,
 
       // ─── Localization support ───
       localizationsDelegates: const [
         AppLocalizations.delegate,
+        englishFallbackMaterialLocalizationsDelegate,
         GlobalMaterialLocalizations.delegate,
+        englishFallbackWidgetsLocalizationsDelegate,
         GlobalWidgetsLocalizations.delegate,
+        englishFallbackCupertinoLocalizationsDelegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('am'),
-      ],
+      supportedLocales: AppLocalizations.supportedLocales,
 
       home: const SplashScreen(),
     );

@@ -1,0 +1,817 @@
+{
+  "@@locale": "so",
+  "appName": "Barter Ethio",
+  "@appName": {
+    "description": "Application name"
+  },
+  "tagline": "Sii aad haysato waxa aad rabto ku beddel.",
+  "@tagline": {
+    "description": "Slogan on login screen"
+  },
+  "welcome": "Ku soo dhawow Barter",
+  "signInToContinue": "Soo gal si aad u sii wadato dilaalinta.",
+  "continueWithGoogle": "Ku sii wad Google",
+  "orSignInWithEmail": "ama ku soo gal iimaylka",
+  "orContinueWith": "ama ku sii wad",
+  "email": "Iimayl",
+  "emailHint": "you@example.com",
+  "emailRequired": "Iimaylka waa loo baahan yahay",
+  "emailInvalid": "Geli iimayl sax ah",
+  "password": "Erayga sirta ah",
+  "passwordHint": "Geli eraygaaga sirta ah",
+  "passwordRequired": "Erayga sirta ah waa loo baahan yahay",
+  "passwordMinLength": "Ugu yaraan 6 xarfood",
+  "showPassword": "Muuji erayga sirta ah",
+  "hidePassword": "Qari erayga sirta ah",
+  "signIn": "Soo gal",
+  "signOut": "Ka bax",
+  "facebook": "Facebook",
+  "apple": "Apple",
+  "phone": "Telefoon",
+  "comingSoon": "Soo gelida {provider} dhowaan ayaa la heli doonaa",
+  "@comingSoon": {
+    "description": "Shown when tapping a not-yet-implemented login option",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "testAccounts": "Akoonnada tijaabada ah (erayga sirta ah: password123)",
+  "loginFailed": "Soo gelidda way fashilantay",
+  "invalidCredentials": "Xogta gelinta waa khaldan tahay",
+  "homeTitle": "Iswaafajiyaashaaga",
+  "noMatchesYet": "Weli iswaafajin ma jiro",
+  "noMatchesMessage": "Soo geli badeecad kale oo leh qaybaha aad rabto ee dheeraad ah — iswaafajiyaasha halkan ayay si otomaatig ah uga soo muuqanayaan.",
+  "findingMatches": "Iswaafajiyaasha waa la raadinayaa...",
+  "refresh": "Cusboonaysii",
+  "upgradeForMore": "kor u qaad si aad wax badan u hesho",
+  "matchesCount": "{count, plural, =0{Iswaafajin ma jiro} =1{1 iswaafajin} other{{count} iswaafajin}}",
+  "@matchesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chats": "Wadahadal",
+  "noChatsYet": "Weli wadahadallo ma jiraan",
+  "noChatsMessage": "U dir dalab iswaafajin si aad wadahadal u bilowdo. Dhammaan wada xaajoodyadaada Barter ee firfircoon halkan ayay ka muuqdaan.",
+  "noMessagesYet": "Weli fariin ma jirto",
+  "sayHi": "\"Hi\" dheh, adigoo heshiinaya faahfaahinta.",
+  "writeMessage": "Qor fariin...",
+  "send": "Dir",
+  "postProduct": "Soo geli badeeco",
+  "postYourFirstProduct": "Soo geli badeecadaada ugu horraysa",
+  "postProductTitle": "Soo geli badeeco",
+  "title": "Cinwaan",
+  "titleHint": "iPhone 15 Pro",
+  "titleMinLength": "Ugu yaraan 3 xarfood",
+  "description": "Sharaxaad",
+  "descriptionHint": "Xaaladda, da’dii, waxyaabaha dheeraadka ah...",
+  "descriptionMinLength": "Ugu yaraan 10 xarfood",
+  "condition": "Xaalad",
+  "conditionNew": "Cusub",
+  "conditionLikeNew": "Sidii cusub",
+  "conditionGood": "Fiican",
+  "conditionFair": "Dhexdhexaad",
+  "estimatedValue": "Qiimaha la qiyaasay (ETB)",
+  "estimatedValueHint": "12000",
+  "invalidNumber": "Geli tiro",
+  "categoryPrompt": "Badeecadaadu waa noocee?",
+  "wantedPrompt": "Maxaad ku bedelaysaa?",
+  "selectCategory": "Dooro qaybta",
+  "selectCategoryError": "Dooro qaybta badeecadaada",
+  "selectWantedError": "Dooro ugu yaraan hal qayb oo aad rabto",
+  "addPhoto": "Ku dar sawir",
+  "offer": "Dalab",
+  "sendOffer": "Dir dalab",
+  "acceptOffer": "Aqbal",
+  "declineOffer": "Diid",
+  "cancelOffer": "Jooji dalabka",
+  "completeSwap": "U calaamadee sidii la dhammeeyey",
+  "offerAccepted": "Dalabka waa la aqbalay",
+  "offerDeclined": "Dalabka waa la diiday",
+  "offerCancelled": "Dalabka waa la joojiyey",
+  "swapCompleted": "Sarrifka waa la dhammeeyey",
+  "offerSent": "Dalabka waa la diray! Lahaanshaha waa la ogeysiin doonaa.",
+  "youGive": "Waxaad bixisaa",
+  "youGet": "Waxaad helaysaa",
+  "barterDeal": "Heshiis dilaalid",
+  "aboutProduct": "Ku saabsan: {title}",
+  "@aboutProduct": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "fromPerson": "Ka yimid {name}",
+  "@fromPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pending": "La sugayo",
+  "accepted": "La aqbalay",
+  "completed": "La dhammeeyey",
+  "declined": "La diiday",
+  "cancelled": "La joojiyey",
+  "available": "La heli karo",
+  "swapped": "La beddelay",
+  "errorGeneric": "Waxbaa khaldamay",
+  "tryAgain": "Isku day mar kale",
+  "cancel": "Jooji",
+  "confirm": "Xaqiiji",
+  "gotIt": "Waan fahmay",
+  "back": "Dib",
+  "done": "La dhammeeyey",
+  "language": "Luuqadda",
+  "english": "English",
+  "amharic": "አማርኛ",
+  "declineOfferConfirmTitle": "Ma diidaysaa dalabka?",
+  "declineOfferConfirmMessage": "Dalabka waa la xidhayaa labada badeecadoodna waa la furayaa.",
+  "acceptOfferConfirmTitle": "Ma aqbalaysaa dalabka?",
+  "acceptOfferConfirmMessage": "Lahaanshaha labada badeecadood isla markiiba waa la wareejinayaa. La kulma qofka kale si aad si jireed ugu kala beddeshaan alaabta.",
+  "cancelOfferConfirmTitle": "Ma joojisaa dalabka?",
+  "cancelOfferConfirmMessage": "Dalabka waa laga noqonayaa. Labada badeecadoodna waa la furaa.",
+  "completeSwapConfirmTitle": "Ma u calaamadaynaa sarrifka inuu dhammaaday?",
+  "completeSwapConfirmMessage": "Tani samee kaliya ka dib marka aad si jireed isugu beddeshaan alaabta.",
+  "chatClosedCompleted": "Sarrifka waa la dhammeeyey — wada hadalka waa la xidhay.",
+  "chatClosedOther": "Dalabkan waa {status}. Wada hadalka waa la xidhay.",
+  "@chatClosedOther": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "someone": "Qof",
+  "@someone": {
+    "description": "Fallback when name is missing"
+  },
+  "product": "Badeeco",
+  "loadingConversations": "Wadahadalada waa la soo rarayaa...",
+  "sender": "Diraha",
+  "receiver": "Qaataha",
+  "newOffer": "Dalab cusub",
+  "attachment": "📎 Fariin",
+  "timeNow": "hadda",
+  "timeMinutes": "{count} daq",
+  "@timeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "{count} saac",
+  "@timeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "{count} maalm",
+  "@timeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productTitle": "Badeeco",
+  "matchPercentBadge": "{score}% iswaafajin",
+  "@matchPercentBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "untitled": "Cinwaan la’aan",
+  "categoryLabel": "Qaybta",
+  "noDescription": "Sharaxaad ma jirto",
+  "ownerWantsInExchange": "Lahaanshaha waxa uu ku beddelaa",
+  "lookingFor": "Raadinta: {kw}",
+  "@lookingFor": {
+    "placeholders": {
+      "kw": {
+        "type": "String"
+      }
+    }
+  },
+  "listedBy": "Waxaa soo geliyey",
+  "productUnavailable": "Badeecadan waa {status} — mar dambe dalab ma diri kartid.",
+  "@productUnavailable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryFallback": "Qaybta",
+  "postARequest": "Soo geli codsi",
+  "@postARequest": {
+    "description": "AppBar title of CreateRequestScreen"
+  },
+  "whatDoYouNeed": "Maxaad u baahan tahay?",
+  "@whatDoYouNeed": {
+    "description": "Section label for title field"
+  },
+  "requestTitleHint": "tusaale iPhone 12, kayd 40GB, RAM 6GB",
+  "@requestTitleHint": {
+    "description": "Hint text for Create Request title field"
+  },
+  "details": "Faahfaahin",
+  "@details": {
+    "description": "Section label for description"
+  },
+  "requestDescriptionHint": "Xaalad, midab, shuruudo dheeraad ah…",
+  "@requestDescriptionHint": {
+    "description": "Hint for Create Request description field"
+  },
+  "category": "Qaybta",
+  "@category": {
+    "description": "Category section label"
+  },
+  "couldNotLoadCategories": "Qaybaha lama soo dejin karin",
+  "@couldNotLoadCategories": {
+    "description": "Error when categories fail"
+  },
+  "howWillYouPay": "Sidee ayaad ku bixinaysaa?",
+  "@howWillYouPay": {
+    "description": "Payment type section label"
+  },
+  "cash": "Lacag",
+  "@cash": {
+    "description": "Cash payment type"
+  },
+  "barter": "Sarrif",
+  "@barter": {
+    "description": "Barter payment type"
+  },
+  "either": "Midkood",
+  "@either": {
+    "description": "Either cash or barter"
+  },
+  "budgetEthOptional": "Miisaaniyad (ETB, ikhtiyaari)",
+  "@budgetEthOptional": {
+    "description": "Budget section label"
+  },
+  "min": "Ugu yar",
+  "@min": {
+    "description": "Minimum label"
+  },
+  "max": "Ugu badnaan",
+  "@max": {
+    "description": "Maximum label"
+  },
+  "specificationsOptional": "Tilmaamo (ikhtiyaari)",
+  "@specificationsOptional": {
+    "description": "Specifications section label"
+  },
+  "add": "Ku dar",
+  "@add": {
+    "description": "Add button"
+  },
+  "specKeyHint": "Furaha (tusaale kayd)",
+  "@specKeyHint": {
+    "description": "Spec key input hint"
+  },
+  "specValueHint": "Qiimaha (tusaale 40GB)",
+  "@specValueHint": {
+    "description": "Spec value input hint"
+  },
+  "pickupLocationOptional": "Goobta laga soo qaado (ikhtiyaari)",
+  "@pickupLocationOptional": {
+    "description": "Location section label"
+  },
+  "gettingYourLocation": "Goobtaada waa la helayaa…",
+  "@gettingYourLocation": {
+    "description": "Spinner message while GPS is fetching"
+  },
+  "updateMyLocation": "Cusboonaysii goobtaada",
+  "@updateMyLocation": {
+    "description": "Location button when already captured"
+  },
+  "useMyCurrentLocation": "Isticmaal goobtaada hadda",
+  "@useMyCurrentLocation": {
+    "description": "Location button before capture"
+  },
+  "gpsCaptured": "GPS waa la qabtay · {lat}, {lng}",
+  "@gpsCaptured": {
+    "description": "Chip showing captured coordinates",
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNameHint": "tusaale Muqdisho, Hamar Weyne",
+  "@locationNameHint": {
+    "description": "Location name text field hint"
+  },
+  "locationEditHint": "Taabo goobta si aad u tafatirto magaca — isku-duwayaasha GPS-da way ku sii jiraan.",
+  "@locationEditHint": {
+    "description": "Hint shown under the location field when GPS is captured"
+  },
+  "locationAttachHint": "Taabo badhanka kore si aad GPS u lifaaqdo, ama gacanta ku qor goobta.",
+  "@locationAttachHint": {
+    "description": "Hint shown under the location field when no GPS yet"
+  },
+  "postRequest": "Soo geli codsi",
+  "@postRequest": {
+    "description": "Post request button and FAB label"
+  },
+  "titleTooShort": "Cinwaanku waa inuu ahaadaa ugu yaraan 3 xarfood",
+  "@titleTooShort": {
+    "description": "Validation error snackbar"
+  },
+  "addDescriptionPrompt": "Fadlan ku dar sharaxaad gaaban",
+  "@addDescriptionPrompt": {
+    "description": "Validation error snackbar"
+  },
+  "pickCategoryPrompt": "Dooro qayb",
+  "@pickCategoryPrompt": {
+    "description": "Validation error snackbar"
+  },
+  "budgetRangeInvalid": "Miisaaniyadda ugu yar kama badnaan karto tan ugu badan",
+  "@budgetRangeInvalid": {
+    "description": "Validation error snackbar"
+  },
+  "requestPostedSuccess": "Codsiga waa la soo geliyey — iibiyeyaasha iswaafajiya waa la ogeysiiyey ✅",
+  "@requestPostedSuccess": {
+    "description": "Success snackbar after posting a request"
+  },
+  "turnOnLocation": "Fadlan daar adeegga goobta ee qalabkaaga, ka dibna isku day mar kale.",
+  "@turnOnLocation": {
+    "description": "Location service disabled snackbar"
+  },
+  "locationPermissionDenied": "Ogolaanshaha goobta waa la diiday.",
+  "@locationPermissionDenied": {
+    "description": "Permission denied snackbar"
+  },
+  "locationPermissionBlocked": "Ogolaanshaha goobta waa la xannibay. Ka daa furaha dejinta app-ka.",
+  "@locationPermissionBlocked": {
+    "description": "Permission permanently denied snackbar"
+  },
+  "locationCaptured": "Goobta waa la qabtay 📍",
+  "@locationCaptured": {
+    "description": "Success snackbar after GPS capture"
+  },
+  "locationServicesDisabled": "Adeegyada goobta waa naafo.",
+  "@locationServicesDisabled": {
+    "description": "Geolocator exception snackbar"
+  },
+  "locationTimeout": "Waqtiga ku jira lama heli karin goobta. U dhaqaaq meel furan oo mar kale isku day.",
+  "@locationTimeout": {
+    "description": "GPS timeout snackbar"
+  },
+  "locationDeniedByUser": "Ogolaanshaha waa la diiday. Goobta lama qaban.",
+  "@locationDeniedByUser": {
+    "description": "Permission exception snackbar"
+  },
+  "locationError": "Cilad goob: {error}",
+  "@locationError": {
+    "description": "Generic location error snackbar",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedBoard": "Looxa la doonayo",
+  "@wantedBoard": {
+    "description": "Title of WantedBoardScreen"
+  },
+  "wantedBoardSubtitle": "Eeg waxa dadka ay raadinayaan",
+  "@wantedBoardSubtitle": {
+    "description": "Subtitle of WantedBoardScreen"
+  },
+  "browse": "Baadh",
+  "@browse": {
+    "description": "Browse tab label"
+  },
+  "myRequests": "Codsiyadayda",
+  "@myRequests": {
+    "description": "My Requests tab label"
+  },
+  "myReplies": "Jawaabahayga",
+  "@myReplies": {
+    "description": "My Replies tab label"
+  },
+  "loadingRequests": "Codsiyada waa la soo rarayaa…",
+  "@loadingRequests": {
+    "description": "Loading message"
+  },
+  "noRequestsYet": "Weli codsi ma jiro",
+  "@noRequestsYet": {
+    "description": "Empty state title"
+  },
+  "noRepliesYet": "Weli jawaab ma jirto",
+  "@noRepliesYet": {
+    "description": "Empty state title"
+  },
+  "nobodyAskingYet": "Weli qof wax ma weyddiin",
+  "@nobodyAskingYet": {
+    "description": "Empty state title"
+  },
+  "tapPostRequestHint": "Taabo “Soo geli codsi” si aad u sheegto iibiyeyaasha waxa aad u baahan tahay.",
+  "@tapPostRequestHint": {
+    "description": "Empty state hint for My Requests"
+  },
+  "browseBoardHint": "Baadh looxa oo ka jawaab codsiyada furan.",
+  "@browseBoardHint": {
+    "description": "Empty state hint for My Replies"
+  },
+  "boardQuietHint": "Looxu waa deggan yahay. Noqo kii ugu horreeyey ee soo geliya.",
+  "@boardQuietHint": {
+    "description": "Empty state hint for Browse"
+  },
+  "request": "Codsi",
+  "@request": {
+    "description": "AppBar title of RequestDetailScreen"
+  },
+  "acceptThisReply": "Ma aqbalaysaa jawaabtan?",
+  "@acceptThisReply": {
+    "description": "Accept confirmation title"
+  },
+  "acceptReplyBody": "Qofka kale waa la ogeysiinayaa, wada hadalkuna wuu furmi doonaa si aad heshiiska u dhammaystiraan.",
+  "@acceptReplyBody": {
+    "description": "Accept confirmation body"
+  },
+  "accept": "Aqbal",
+  "@accept": {
+    "description": "Accept button label"
+  },
+  "replyAcceptedSuccess": "Jawaabta waa la aqbalay — wada hadalka waa la furayaa 🎉",
+  "@replyAcceptedSuccess": {
+    "description": "Success snackbar after accepting a reply"
+  },
+  "replyWithdrawn": "Jawaabta waa laga noqday",
+  "@replyWithdrawn": {
+    "description": "Success snackbar after withdrawing reply"
+  },
+  "respondToRequest": "Ka jawaab codsigan",
+  "@respondToRequest": {
+    "description": "Primary CTA for non-author"
+  },
+  "pickBestOffer": "Dooro dalabka ugu fiican",
+  "@pickBestOffer": {
+    "description": "Header above replies for author"
+  },
+  "replyCount": "{count, plural, =0{Weli jawaab ma jirto} =1{1 jawaab} other{{count} jawaab}}",
+  "@replyCount": {
+    "description": "Reply count with plural",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noRepliesPullToRefresh": "Weli jawaab ma jirto. Iibiyeyaasha iswaafajiya waa la ogeysiiyey — hoos u jiid si aad u cusboonaysiiso.",
+  "@noRepliesPullToRefresh": {
+    "description": "Empty replies hint for author"
+  },
+  "yourReply": "Jawaabtaada",
+  "@yourReply": {
+    "description": "Section label for own reply"
+  },
+  "replyAcceptedBanner": "Jawaab waa la aqbalay — heshiisku wuu socdaa.",
+  "@replyAcceptedBanner": {
+    "description": "Banner for closed request"
+  },
+  "withdrawMyReply": "Ka noqo jawaabtayda",
+  "@withdrawMyReply": {
+    "description": "Button to withdraw own reply"
+  },
+  "replyToRequest": "Ka jawaab codsiga",
+  "@replyToRequest": {
+    "description": "Reply bottom sheet title"
+  },
+  "requesterWillBeNotified": "Codsadaha waa la ogeysiin doonaa.",
+  "@requesterWillBeNotified": {
+    "description": "Reply bottom sheet subtitle"
+  },
+  "attachProductOptional": "Lifaaq badeeco (ikhtiyaari)",
+  "@attachProductOptional": {
+    "description": "Product picker label"
+  },
+  "noAvailableProductsMessage": "Badeecooyin la heli karo ma jiraan — jawaabtu waxay noqonaysaa fariin keliya.",
+  "@noAvailableProductsMessage": {
+    "description": "Hint when user has no available products"
+  },
+  "askPriceOptional": "Qiimaha la waydiiyo (ETB, ikhtiyaari)",
+  "@askPriceOptional": {
+    "description": "Price field hint"
+  },
+  "replyMessageHint": "Qor fariintaada…",
+  "@replyMessageHint": {
+    "description": "Message field hint in reply sheet"
+  },
+  "sendReply": "Dir jawaab",
+  "@sendReply": {
+    "description": "Send button in reply sheet"
+  },
+  "loading": "Soo raraya…",
+  "@loading": {
+    "description": "Generic loading"
+  },
+  "offers": "Dalabyo: {title}",
+  "@offers": {
+    "description": "Label for attached product in a reply",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "replySentSuccess": "Jawaabta waa la diray ✅",
+  "@replySentSuccess": {
+    "description": "Success snackbar after replying"
+  },
+  "postedBy": "by {name}",
+  "@postedBy": {
+    "description": "Author byline",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "etbAmount": "ETB {amount}",
+  "@etbAmount": {
+    "description": "ETB amount label",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "etbRange": "ETB {min} – {max}",
+  "@etbRange": {
+    "description": "Budget range",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "etbMinPlus": "ETB {min}+",
+  "@etbMinPlus": {
+    "description": "Minimum budget",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "etbUpTo": "ilaa ETB {max}",
+  "@etbUpTo": {
+    "description": "Maximum budget",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOpen": "FURAN",
+  "@statusOpen": {
+    "description": "Request status OPEN"
+  },
+  "statusClosed": "LA XIRAY",
+  "@statusClosed": {
+    "description": "Request status CLOSED"
+  },
+  "statusFulfilled": "LA DHAMMEYEY",
+  "@statusFulfilled": {
+    "description": "Request status FULFILLED"
+  },
+  "statusExpired": "WAKHTIGEEDA DHAMMAADAY",
+  "@statusExpired": {
+    "description": "Request status EXPIRED"
+  },
+  "statusCancelled": "LA JOOJIYEY",
+  "@statusCancelled": {
+    "description": "Request status CANCELLED"
+  },
+  "replyPendingStatus": "LA SUGAYO",
+  "@replyPendingStatus": {
+    "description": "Reply status PENDING"
+  },
+  "replyAcceptedStatus": "LA AQBALAY",
+  "@replyAcceptedStatus": {
+    "description": "Reply status ACCEPTED"
+  },
+  "replyRejectedStatus": "LA DIIDAY",
+  "@replyRejectedStatus": {
+    "description": "Reply status REJECTED"
+  },
+  "replyWithdrawnStatus": "LA JOOJIYEY",
+  "@replyWithdrawnStatus": {
+    "description": "Reply status WITHDRAWN"
+  },
+  "premiumUpgradeTitle": "Kor u qaad qorshahaaga",
+  "premiumPickSubtitle": "Dooro qorshaha ku habboon baahidaada soo gelinta.",
+  "premiumSectionDaily": "Dareen degdeg ah",
+  "premiumSectionCredits": "Xirmooyinka soo gelinta",
+  "premiumSectionPro": "Xubinimada PRO",
+  "premiumMaybeLater": "Waxaa laga yaabaa goor dambe",
+  "premiumFallbackBanner": "Qiimaha caadiga ah ayaa la muujiyaa — ku xir si aad u cusboonaysiiso.",
+  "planDailyPass": "Kaarka Maalinta",
+  "planDailyPassDesc": "10 qoraal maanta · saacda dhexe ayay dhacaysaa",
+  "planCredit100": "100 Qoraal",
+  "planCredit100Desc": "waligeed ma dhacdo · ugu badnaan 2 maalintii",
+  "planCredit500": "500 Qoraal",
+  "planCredit500Desc": "waligeed ma dhacdo · ugu badnaan 2 maalintii",
+  "planCredit1000": "1000 Qoraal",
+  "planCredit1000Desc": "waligeed ma dhacdo · ugu badnaan 2 maalintii",
+  "planMonthlyPro": "PRO · 30 maalmood",
+  "planMonthlyProDesc": "60 qoraal · ugu badnaan 2 maalintii",
+  "planYearlyPro": "PRO · 1 sano",
+  "planYearlyProDesc": "720 qoraal · ugu badnaan 2 maalintii",
+  "badgeSave20": "KEYDI 20%",
+  "badgeSave16": "KEYDI 16%",
+  "badgeBestValue": "QIIMAHII UGU WANAGSANAA",
+  "premiumCompletePayment": "Dhammayso lacag bixintaada",
+  "premiumUpdatesAutomatically": "Shaashadani si otomaatig ah ayey u cusboonaysiinaysaa marka la bixiyo.",
+  "premiumScanWith": "Ku sawir Telebirr, CBE, ama Chapa",
+  "premiumOpenCheckout": "Fur bixinta Chapa",
+  "premiumCopyLink": "Nuqul ka samee xiriirka lacag bixinta",
+  "premiumLinkCopied": "Xiriirka lacag bixinta waa la nuqulay",
+  "premiumWaiting": "Lacagta ayaa la sugayaa…",
+  "premiumStep1": "Telebirr ama Chapa ku fur telefoon kale",
+  "premiumStep2": "Sawir QR-ka sare, ama taabo “Fur bixinta”",
+  "premiumStep3": "Xaqiiji lacag bixinta — shaashadani way is cusboonaysiinaysaa",
+  "premiumPaidTitle": "Lacag bixinta waa la xaqiijiyey!",
+  "premiumPaidSubtitle": "Qorshahaaga hadda waa firfircoon akoonkaaga.",
+  "premiumFailedTitle": "Lacag bixinta way fashilantay",
+  "premiumExpiredTitle": "QR-ka waqtigiisa wuu dhacay",
+  "premiumWindowExpired": "Mudada lacag bixinta waa dhammaatay.",
+  "premiumTryAgain": "Isku day mar kale",
+  "premiumChooseAnotherPlan": "Dooro qorshe kale",
+  "premiumClose": "Xir",
+  "limitToMyArea": "Ku xaddid jawaabaha aaggaaga",
+  "limitToMyAreaHint": "Kaliya dadka ku dhex jira ~50 km goobtan ayay jawaab ka bixin karaan.",
+  "locationRequiredToReply": "Codsigan waxaa lagu xaddiday goob gaar ah. Fadlan dhaqaaji helitaanka goobta si aad uga jawaabto.",
+  "locationWillBeShared": "Goobtaada ku dhow ayaa lala wadaagi doonaa codsadaha si ay u xaqiijiyaan inaad agto tahay.",
+  "loadMore": "Soo rar wax dheeraad ah",
+  "introDiscoverTitle": "Hel waxyaabaha aad isweydaarsan karto",
+  "introDiscoverBody": "Baadh badeecooyinka deegaanka oo hel wax kula iswaafaqaya oo aad hore u haysatay.",
+  "introWantedTitle": "Sheeg waxa aad u baahan tahay",
+  "introWantedBody": "Soo geli codsi aad wax u doonayso ama baadh codsiyada kuugu dhow si aad u hesho sarrif sax ah.",
+  "introChatTitle": "Wada hadal una samee sarrif",
+  "introChatBody": "Faahfaahinta ka wada hadla, ku heshii isweydaarsiga, una kulma si badbaado leh.",
+  "introSkip": "Ka bood",
+  "introNext": "Xiga",
+  "introStart": "Bilow",
+  "plansAndPayments": "Qorshooyinka iyo lacag-bixinta",
+  "getMoreFromBarter": "Wax badan ka faa’iidayso Barter",
+  "managePlan": "Maamul qorshaha",
+  "paymentHistory": "Taariikhda lacag-bixinta",
+  "noPaymentsYet": "Weli lacag-bixin ma jirto",
+  "paymentHistoryEmptyMessage": "Taariikhdaada lacag-bixinta halkan ayay ka muuqan doontaa.",
+  "explorePlans": "Sahami qorshayaasha",
+  "currentPlan": "Qorshaha hadda jira",
+  "dateUnavailable": "Taariikh lama heli karo",
+  "deletePostConfirm": "Ma rabtaa inaad tirtirto qoraalkan?",
+  "deletePostBody": "\"{title}\" si joogto ah ayaa loo tirtiri doonaa.",
+  "@deletePostBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "postDeleted": "Qoraalka waa la tirtiray",
+  "myPosts": "Qoraalladayda",
+  "allPosts": "Dhammaan qoraallada",
+  "edit": "Tafatir",
+  "delete": "Tirtir",
+  "viewMatches": "Eeg iswaafajiyaasha",
+  "matched": "Iswaafajiyey",
+  "matchesFound": "{count, plural, one{1 iswaafajin ayaa la helay} other{{count} iswaafajin ayaa la helay}}",
+  "@matchesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editDeleteAvailableHint": "Tafatirka iyo tirtirka waxaa la heli karaa oo keliya qoraallada la heli karo.",
+  "noPostsYet": "Weli qoraallo ma jiraan",
+  "myPostsEmptyMessage": "Badeecooyinkaaga iyo dhaqdhaqaaqa iswaafajinta halkan ayay ka muuqan doonaan.",
+  "postCount": "{count, plural, one{1 qoraal} other{{count} qoraal}}",
+  "@postCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "availableForMatching": "{count} oo iswaafajin u diyaar ah",
+  "@availableForMatching": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchActivityLoadError": "Lama soo dejin karin dhaqdhaqaaqa iswaafajinta: {error}",
+  "@matchActivityLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "matchActivityUnavailable": "Dhaqdhaqaaqa iswaafajinta lama heli karo",
+  "noMatchesForPosts": "Qoraalladaan iswaafajin looma helin",
+  "noPostsToShow": "Ma jiraan qoraallo la tusi karo",
+  "untitledPost": "Qoraal aan cinwaan lahayn",
+  "searchChatsHint": "Raadi wadahadalada",
+  "clearSearch": "Nadiifi raadinta",
+  "allItems": "Dhammaan alaabta",
+  "unread": "Aan la akhriyin",
+  "active": "Firfircoon",
+  "closed": "La xiray",
+  "menu": "Menu",
+  "unlockAllMatches": "Fur dhammaan iswaafajiyaasha",
+  "resendCode": "Dib u dir lambarka",
+  "photoNumber": "Sawirka {number}",
+  "@photoNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "offerTradeForProduct": "U bixi {title} si aad u beddesho",
+  "@offerTradeForProduct": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseProductToOffer": "Dooro badeeco aad dalab ku bixiso",
+  "loadMyProductsFailed": "Lama soo dejin karin badeecooyinkayga: {error}",
+  "@loadMyProductsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "messageOptional": "Fariin (ikhtiyaari)",
+  "offerNoteHint": "Ku dar faahfaahin ama shuruud (ikhtiyaari)",
+  "noProductsAvailable": "Badeecooyin la heli karo ma jiraan",
+  "needProductToOffer": "Waxaad u baahan tahay badeeco si aad dalab u soo gudbiso",
+  "cancelPayment": "Jooji lacag-bixinta",
+  "checkoutLoadFailed": "Lama soo dejin karin bogga lacag-bixinta",
+  "checkInternetAndRetry": "Hubi internetkaaga oo mar kale isku day",
+  "imageLoadFailed": "Sawirka lama soo dejin karin",
+  "yourAccount": "Akoonkaaga",
+  "explore": "Sahami",
+  "settings": "Dejinta",
+  "matchedItemsSubtitle": "Waxyaabaha aad ku beddelanayso",
+  "upgradeToPostAnotherItem": "Kor u qaad si aad u soo geliso badeeco kale",
+  "shareSwapItem": "La wadaag badeecada sarrifka",
+  "managePostsSubtitle": "Maamul qoraaladaada iyo iswaafajiyaasha",
+  "seeWantedRequests": "Eeg codsiyada la doonayo",
+  "activeConversations": "Wadahadallo firfircoon",
+  "viewPlanPaymentHistory": "Eeg taariikhda qorshaha iyo lacag-bixinta",
+  "syncMatchesProfile": "Iswaafaji profile-kaaga",
+  "themeSaveFailed": "Lama kaydin karin mawduuca: {error}",
+  "@themeSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCheckEmail": "Hubi iimaylkaaga",
+  "otpCodeSentTo": "Waxaan kood 6-god ah u dirnay\n{email}",
+  "@otpCodeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "Koodhka xaqiijinta",
+  "verifyContinue": "Xaqiiji oo sii wad",
+  "devOtpHint": "Habka horumarinta: koodh dhab ah lama dirinayo. Isticmaal 6 lambar oo kasta.",
+  "invalidOtpCode": "Geli koodhka 6-da lambar ah",
+  "loadingBarter": "Barter-kaaga waa la soo rarayaa"
+}

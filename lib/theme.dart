@@ -291,4 +291,88 @@ class AppTheme {
     splashColor: AppColors.primary.withValues(alpha: 0.08),
     highlightColor: AppColors.primary.withValues(alpha: 0.04),
   );
+
+  static final ThemeData dark = light.copyWith(
+    brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+      brightness: Brightness.dark,
+      seedColor: AppColors.primary,
+      primary: AppColors.primary,
+      onPrimary: Colors.white,
+      primaryContainer: const Color(0xFF174B38),
+      onPrimaryContainer: const Color(0xFFE0F4E9),
+      secondary: const Color(0xFF73D6A9),
+      onSecondary: const Color(0xFF062C1D),
+      surface: const Color(0xFF121A16),
+      onSurface: const Color(0xFFE4EEE8),
+      surfaceContainerHighest: const Color(0xFF26332C),
+      error: const Color(0xFFFF8A80),
+      onError: const Color(0xFF4A0002),
+      outline: const Color(0xFF46574C),
+    ),
+    scaffoldBackgroundColor: const Color(0xFF0D1410),
+    appBarTheme: light.appBarTheme.copyWith(
+      backgroundColor: const Color(0xFF121A16),
+      foregroundColor: const Color(0xFFE4EEE8),
+      titleTextStyle: const TextStyle(
+        color: Color(0xFFE4EEE8),
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.3,
+      ),
+      iconTheme: const IconThemeData(color: Color(0xFFE4EEE8)),
+    ),
+    inputDecorationTheme: light.inputDecorationTheme.copyWith(
+      filled: true,
+      fillColor: const Color(0xFF1B251F),
+      hintStyle: const TextStyle(color: Color(0xFF9BAFA2)),
+      labelStyle: const TextStyle(color: Color(0xFFB8C9BE)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: Color(0xFF46574C)),
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: Color(0xFF46574C)),
+      ),
+    ),
+    cardTheme: light.cardTheme.copyWith(
+      color: const Color(0xFF121A16),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFF334239)),
+      ),
+    ),
+    chipTheme: light.chipTheme.copyWith(
+      backgroundColor: const Color(0xFF26332C),
+      labelStyle: const TextStyle(
+        color: Color(0xFFE4EEE8),
+        fontWeight: FontWeight.w600,
+        fontSize: 13,
+      ),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: Color(0xFF29362E),
+      thickness: 1,
+      space: 1,
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.primary,
+      linearTrackColor: Color(0xFF26332C),
+    ),
+    textTheme: light.textTheme.apply(
+      bodyColor: const Color(0xFFE4EEE8),
+      displayColor: const Color(0xFFE4EEE8),
+    ),
+    snackBarTheme: light.snackBarTheme.copyWith(
+      backgroundColor: const Color(0xFFE4EEE8),
+      contentTextStyle: const TextStyle(color: Color(0xFF0D1410)),
+    ),
+    dialogTheme: light.dialogTheme.copyWith(
+      backgroundColor: const Color(0xFF1B251F),
+    ),
+    bottomSheetTheme: light.bottomSheetTheme.copyWith(
+      backgroundColor: const Color(0xFF1B251F),
+    ),
+  );
 }

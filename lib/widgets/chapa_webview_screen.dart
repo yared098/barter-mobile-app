@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../l10n/app_localizations.dart';
 import '../theme.dart';
 
 /// Full-screen in-app WebView that loads Chapa's hosted checkout page.
@@ -169,8 +170,7 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
                   value: _progress / 100,
                   minHeight: 2.5,
                   backgroundColor: AppColors.primaryLight,
-                  valueColor:
-                      const AlwaysStoppedAnimation(AppColors.primary),
+                  valueColor: const AlwaysStoppedAnimation(AppColors.primary),
                 ),
               ),
           ],
@@ -180,6 +180,7 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
   }
 
   PreferredSizeWidget _buildAppBar() {
+    final t = AppLocalizations.of(context);
     return AppBar(
       backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
@@ -187,7 +188,7 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
       leading: IconButton(
         icon: const Icon(Icons.close_rounded),
         onPressed: () => Navigator.of(context).pop(false),
-        tooltip: 'Cancel payment',
+        tooltip: t.cancelPayment,
       ),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,6 +239,7 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
   }
 
   Widget _buildError() {
+    final t = AppLocalizations.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -250,8 +252,8 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
               color: AppColors.textMuted,
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Could not load checkout',
+            Text(
+              t.checkoutLoadFailed,
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -260,7 +262,7 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              _errorMessage ?? 'Check your internet connection and try again.',
+              _errorMessage ?? t.checkInternetAndRetry,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 12.5,
@@ -277,7 +279,7 @@ class _ChapaWebViewScreenState extends State<ChapaWebViewScreen> {
                 _controller.loadRequest(Uri.parse(widget.checkoutUrl));
               },
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Retry'),
+              label: Text(t.tryAgain),
             ),
           ],
         ),

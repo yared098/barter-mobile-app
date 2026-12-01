@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/products_provider.dart';
 import '../../theme.dart';
+import '../../widgets/introduction_screen.dart';
 import 'login_screen.dart';
 import '../home_screen.dart';
 import '../barter/post_product_screen.dart';
@@ -47,6 +50,22 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     await Future.delayed(const Duration(milliseconds: 1200));
     if (!mounted) return;
 
+    var showIntroduction = true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      showIntroduction = !(prefs.getBool('introductionCompleted') ?? false);
+    } catch (error) {
+      debugPrint('[Splash] Could not read introduction state: $error');
+    }
+    if (!mounted) return;
+
+    if (showIntroduction) {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => const IntroductionScreen()),
+      );
+      if (!mounted) return;
+    }
+
     var auth = ref.read(authProvider);
     var waited = 0;
     while (auth.status == AuthStatus.unknown && waited < 10000) {
@@ -87,6 +106,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final t = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: AppColors.primary,
@@ -162,8 +182,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         children: [
                           const _LogoBadge(),
                           const SizedBox(height: 28),
-                          const Text(
-                            'Barter Ethio',
+                          Text(
+                            t.appName,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 30,
@@ -175,7 +195,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Trade what you have',
+                            t.tagline,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 14,
@@ -192,10 +212,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   const Spacer(flex: 5),
 
                   // Loader dots
-                  FadeTransition(
-                    opacity: _fadeAnim,
-                    child: const _LoaderDot(),
-                  ),
+                  FadeTransition(opacity: _fadeAnim, child: const _LoaderDot()),
 
                   const SizedBox(height: 20),
 
@@ -203,7 +220,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   FadeTransition(
                     opacity: _fadeAnim,
                     child: Text(
-                      'Loading your barter',
+                      t.loadingBarter,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 11,
@@ -245,7 +262,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 // ═══════════════════════════════════════════════════════
 
 class _LogoBadge extends StatelessWidget {
-  const _LogoBadge();   // ⭐ add const constructor so `const _LogoBadge()` works
+  const _LogoBadge(); // ⭐ add const constructor so `const _LogoBadge()` works
 
   @override
   Widget build(BuildContext context) {
@@ -322,8 +339,10 @@ class _LoaderDotState extends State<_LoaderDot>
           mainAxisSize: MainAxisSize.min,
           children: List.generate(3, (i) {
             final t = (_ctrl.value + i * 0.15) % 1.0;
-            final opacity =
-                (0.3 + 0.7 * (1 - (t - 0.5).abs() * 2)).clamp(0.3, 1.0);
+            final opacity = (0.3 + 0.7 * (1 - (t - 0.5).abs() * 2)).clamp(
+              0.3,
+              1.0,
+            );
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 3),
               child: Opacity(

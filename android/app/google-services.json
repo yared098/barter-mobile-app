@@ -14,6 +14,62 @@
       },
       "oauth_client": [
         {
+          "client_id": "746403727267-7gptn7k8h5cm1f87289g7o0iqmh80kpb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "83e2a303f507852cf7bcebbcb97b29495c1a338d"
+          }
+        },
+        {
+          "client_id": "746403727267-eabs4alntkf8s63madkh6ddkjf66fnii.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "c0d3fc070000fb387aed0ef5ac53100c01a91e45"
+          }
+        },
+        {
+          "client_id": "746403727267-ivphthu3vprmp9p1hgt1ete1hf13vpld.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "479ba0695b35389df43d84e2f99513c8df8c6383"
+          }
+        },
+        {
+          "client_id": "746403727267-jl23ekrlb3v96iipbt14p46r2co3erdv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "26cdf613fc1e1b72c0048575fcb7bfbfb3039cd7"
+          }
+        },
+        {
+          "client_id": "746403727267-qgim01ter7r68uvgrbj6lc5bufkj6ali.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "28154d6f1ed2ecade9896ab5c08be27549e370b6"
+          }
+        },
+        {
+          "client_id": "746403727267-sonat8iu48qbragpso1jkp5jn8p088cq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "12744c9411b5f76f71641297003b03ea261b5f73"
+          }
+        },
+        {
+          "client_id": "746403727267-va5ovlv6qhccpalo7vk0imq3s4m069vl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barterethio.barter_ethio",
+            "certificate_hash": "f465b69dd2139fef38606fb6dc0874fe4300430f"
+          }
+        },
+        {
           "client_id": "746403727267-h0v4hb5nra24ieq76jhp959v6kdms1fc.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -29,6 +85,13 @@
             {
               "client_id": "746403727267-h0v4hb5nra24ieq76jhp959v6kdms1fc.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "746403727267-qh3p9bd2edjk1lld64hqktmmkedk3c3f.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.barterethio.barterEthio"
+              }
             }
           ]
         }

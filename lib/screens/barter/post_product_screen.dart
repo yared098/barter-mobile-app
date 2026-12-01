@@ -266,7 +266,9 @@ class _PostProductScreenState extends ConsumerState<PostProductScreen> {
                 children: _existingImages.map((url) {
                   return InputChip(
                     avatar: const Icon(Icons.image_outlined, size: 18),
-                    label: Text('Photo ${_existingImages.indexOf(url) + 1}'),
+                    label: Text(
+                      t.photoNumber(_existingImages.indexOf(url) + 1),
+                    ),
                     onDeleted: () =>
                         setState(() => _existingImages.remove(url)),
                   );

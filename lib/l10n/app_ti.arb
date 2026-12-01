@@ -1,0 +1,817 @@
+{
+  "@@locale": "ti",
+  "appName": "ባርተር ኢትዮ",
+  "@appName": {
+    "description": "Application name"
+  },
+  "tagline": "ያለህን አስተካክለህ የፈለግከውን አግኝ።",
+  "@tagline": {
+    "description": "Slogan on login screen"
+  },
+  "welcome": "እንኳን ወደ ባርተር በደህና መጡ",
+  "signInToContinue": "ባርተርን ለመቀጠል ይግቡ።",
+  "continueWithGoogle": "በGoogle ይቀጥሉ",
+  "orSignInWithEmail": "ወይም በኢሜይል ይግቡ",
+  "orContinueWith": "ወይም ይቀጥሉ በ",
+  "email": "ኢሜይል",
+  "emailHint": "you@example.com",
+  "emailRequired": "ኢሜይል ያስፈልጋል",
+  "emailInvalid": "ትክክለኛ ኢሜይል ያስገቡ",
+  "password": "የይለፍ ቃል",
+  "passwordHint": "የይለፍ ቃልዎን ያስገቡ",
+  "passwordRequired": "የይለፍ ቃል ያስፈልጋል",
+  "passwordMinLength": "ቢያንስ 6 ፊደል",
+  "showPassword": "የይለፍ ቃል አሳይ",
+  "hidePassword": "የይለፍ ቃል ደብቅ",
+  "signIn": "ይግቡ",
+  "signOut": "ውጣ",
+  "facebook": "Facebook",
+  "apple": "Apple",
+  "phone": "ስልክ",
+  "comingSoon": "{provider} ግቤት በቅርቡ ይመጣል",
+  "@comingSoon": {
+    "description": "Shown when tapping a not-yet-implemented login option",
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "testAccounts": "የፍተኛ መለያዎች (የይለፍ ቃል: password123)",
+  "loginFailed": "ግቤት አልተሳካም",
+  "invalidCredentials": "ልክ ያልሆነ መረጃ",
+  "homeTitle": "ግጥሚያዎችዎ",
+  "noMatchesYet": "እስካሁን ግጥሚያ የለም",
+  "noMatchesMessage": "ተጨማሪ ምርት ለጥፈው ተጨማሪ ምድቦችን ይምረጡ — ግጥሚያዎች እዚህ ይታያሉ።",
+  "findingMatches": "ግጥሚያዎችን በመፈለግ ላይ...",
+  "refresh": "አድስ",
+  "upgradeForMore": "ለተጨማሪ ያሻሽሉ",
+  "matchesCount": "{count, plural, =0{ግጥሚያ የለም} =1{1 ግጥሚያ} other{{count} ግጥሚያዎች}}",
+  "@matchesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chats": "ቻቶች",
+  "noChatsYet": "እስካሁን ውይይት የለም",
+  "noChatsMessage": "ውይይት ለመጀመር ከግጥሚያ ቅናሽ ይላኩ። ሁሉም ንቁ የባርተር ድርድሮችዎ እዚህ ይታያሉ።",
+  "noMessagesYet": "እስካሁን መልእክት የለም",
+  "sayHi": "ሰላም በሉ እና ዝርዝሮችን ያዘጋጁ።",
+  "writeMessage": "መልእክት ይጻፉ...",
+  "send": "ላክ",
+  "postProduct": "ምርት ለጥፍ",
+  "postYourFirstProduct": "የመጀመሪያ ምርትዎን ይለጥፉ",
+  "postProductTitle": "ምርት ይለጥፉ",
+  "title": "ርዕስ",
+  "titleHint": "iPhone 15 Pro",
+  "titleMinLength": "ቢያንስ 3 ፊደሎች",
+  "description": "መግለጫ",
+  "descriptionHint": "ሁኔታ, ዕድሜ, ተጨማሪ ነገሮች...",
+  "descriptionMinLength": "ቢያንስ 10 ፊደሎች",
+  "condition": "ሁኔታ",
+  "conditionNew": "አዲስ",
+  "conditionLikeNew": "እንደ አዲስ",
+  "conditionGood": "ጥሩ",
+  "conditionFair": "መካከለኛ",
+  "estimatedValue": "የሚገመት ዋጋ (ብር)",
+  "estimatedValueHint": "12000",
+  "invalidNumber": "ቁጥር ያስገቡ",
+  "categoryPrompt": "የእቃዎ ምድብ ምንድነው?",
+  "wantedPrompt": "በምትክ ምን ይፈልጋሉ?",
+  "selectCategory": "ምድብ ይምረጡ",
+  "selectCategoryError": "የእቃዎን ምድብ ይምረጡ",
+  "selectWantedError": "ቢያንስ አንድ ምድብ ይምረጡ",
+  "addPhoto": "ፎቶ ያክሉ",
+  "offer": "ቅናሽ",
+  "sendOffer": "ቅናሽ ላክ",
+  "acceptOffer": "ተቀበል",
+  "declineOffer": "አትቀበል",
+  "cancelOffer": "ቅናሹን ሰርዝ",
+  "completeSwap": "እንደተጠናቀቀ ምልክት አድርግ",
+  "offerAccepted": "ቅናሹ ተቀባይነት አግኝቷል",
+  "offerDeclined": "ቅናሹ አልተቀበለም",
+  "offerCancelled": "ቅናሹ ተሰርዟል",
+  "swapCompleted": "ልውውጡ ተጠናቅቋል",
+  "offerSent": "ቅናሽ ተልኳል! ባለቤቱ ይመለከታል።",
+  "youGive": "የምትሰጡት",
+  "youGet": "የምታገኙት",
+  "barterDeal": "የባርተር ስምምነት",
+  "aboutProduct": "ስለ: {title}",
+  "@aboutProduct": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "fromPerson": "ከ {name}",
+  "@fromPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pending": "በመጠባበቅ ላይ",
+  "accepted": "ተቀባይነት አግኝቷል",
+  "completed": "ተጠናቅቋል",
+  "declined": "አልተቀበለም",
+  "cancelled": "ተሰርዟል",
+  "available": "ይገኛል",
+  "swapped": "ተለውጧል",
+  "errorGeneric": "የተሳሳተ ነገር ተከስቷል",
+  "tryAgain": "እንደገና ሞክር",
+  "cancel": "ሰርዝ",
+  "confirm": "አረጋግጥ",
+  "gotIt": "ገባኝ",
+  "back": "ተመለስ",
+  "done": "ተጠናቀቀ",
+  "language": "ቋንቋ",
+  "english": "English",
+  "amharic": "አማርኛ",
+  "declineOfferConfirmTitle": "ቅናሹን አትቀበል?",
+  "declineOfferConfirmMessage": "ቅናሹ ይዘጋል፤ ሁለቱም ምርቶች እንደገና ይከፈታሉ።",
+  "acceptOfferConfirmTitle": "ቅናሹን ተቀበል?",
+  "acceptOfferConfirmMessage": "የሁለቱም ምርቶች ባለቤትነት ወዲያውኑ ይተላለፋል። እቃዎቹን በአካል ለመለዋወጥ ሌላውን ሰው ያግኙ።",
+  "cancelOfferConfirmTitle": "ቅናሹን ሰርዝ?",
+  "cancelOfferConfirmMessage": "ቅናሹ ይሰረዛል። ሁለቱም ምርቶች ይከፈታሉ።",
+  "completeSwapConfirmTitle": "ልውውጡ ተጠናቅቋል ብለው ያመልክቱ?",
+  "completeSwapConfirmMessage": "እቃዎቹን በአካል ከተለዋወጡ በኋላ ብቻ ይህን ያድርጉ።",
+  "chatClosedCompleted": "ልውውጡ ተጠናቅቋል — ቻቱ ተዘግቷል።",
+  "chatClosedOther": "ይህ ቅናሽ {status} ነው። ቻቱ ተዘግቷል።",
+  "@chatClosedOther": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "someone": "አንድ ሰው",
+  "@someone": {
+    "description": "Fallback when name is missing"
+  },
+  "product": "ምርት",
+  "loadingConversations": "ውይይቶችን በመጫን ላይ...",
+  "sender": "ላኪ",
+  "receiver": "ተቀባይ",
+  "newOffer": "አዲስ ቅናሽ",
+  "attachment": "📎 መልእክት",
+  "timeNow": "አሁን",
+  "timeMinutes": "{count} ደቂቃ",
+  "@timeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHours": "{count} ሰዓት",
+  "@timeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDays": "{count} ቀናት",
+  "@timeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productTitle": "ምርት",
+  "matchPercentBadge": "{score}% ተመሳሳይነት",
+  "@matchPercentBadge": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "untitled": "ያልተሰየመ",
+  "categoryLabel": "ምድብ",
+  "noDescription": "መግለጫ የለም",
+  "ownerWantsInExchange": "ባለቤቱ በምትክ የሚፈልገው",
+  "lookingFor": "የሚፈልገው: {kw}",
+  "@lookingFor": {
+    "placeholders": {
+      "kw": {
+        "type": "String"
+      }
+    }
+  },
+  "listedBy": "የተለጠፈው በ",
+  "productUnavailable": "ይህ ምርት {status} ነው — ከእንግዲህ ቅናሽ መላክ አይቻልም።",
+  "@productUnavailable": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryFallback": "ምድብ",
+  "postARequest": "ጥያቄ ይለጥፉ",
+  "@postARequest": {
+    "description": "AppBar title of CreateRequestScreen"
+  },
+  "whatDoYouNeed": "ምን ይፈልጋሉ?",
+  "@whatDoYouNeed": {
+    "description": "Section label for title field"
+  },
+  "requestTitleHint": "ለምሳሌ፡ iPhone 12፣ 40GB ማከማቻ፣ 6GB RAM",
+  "@requestTitleHint": {
+    "description": "Hint text for Create Request title field"
+  },
+  "details": "ዝርዝር",
+  "@details": {
+    "description": "Section label for description"
+  },
+  "requestDescriptionHint": "ሁኔታ፣ ቀለም፣ ተጨማሪ መስፈርቶች…",
+  "@requestDescriptionHint": {
+    "description": "Hint for Create Request description field"
+  },
+  "category": "ምድብ",
+  "@category": {
+    "description": "Category section label"
+  },
+  "couldNotLoadCategories": "ምድቦችን መጫን አልተቻለም",
+  "@couldNotLoadCategories": {
+    "description": "Error when categories fail"
+  },
+  "howWillYouPay": "እንዴት ይክፈላሉ?",
+  "@howWillYouPay": {
+    "description": "Payment type section label"
+  },
+  "cash": "ጥሬ ገንዘብ",
+  "@cash": {
+    "description": "Cash payment type"
+  },
+  "barter": "ልውውጥ",
+  "@barter": {
+    "description": "Barter payment type"
+  },
+  "either": "ሁለቱም",
+  "@either": {
+    "description": "Either cash or barter"
+  },
+  "budgetEthOptional": "በጀት (ብር፣ አማራጭ)",
+  "@budgetEthOptional": {
+    "description": "Budget section label"
+  },
+  "min": "ዝቅተኛ",
+  "@min": {
+    "description": "Minimum label"
+  },
+  "max": "ከፍተኛ",
+  "@max": {
+    "description": "Maximum label"
+  },
+  "specificationsOptional": "ዝርዝር መረጃ (አማራጭ)",
+  "@specificationsOptional": {
+    "description": "Specifications section label"
+  },
+  "add": "ጨምር",
+  "@add": {
+    "description": "Add button"
+  },
+  "specKeyHint": "ቁልፍ (ለምሳሌ፡ storage)",
+  "@specKeyHint": {
+    "description": "Spec key input hint"
+  },
+  "specValueHint": "እሴት (ለምሳሌ፡ 40GB)",
+  "@specValueHint": {
+    "description": "Spec value input hint"
+  },
+  "pickupLocationOptional": "የመውሰጃ ቦታ (አማራጭ)",
+  "@pickupLocationOptional": {
+    "description": "Location section label"
+  },
+  "gettingYourLocation": "ቦታዎን በማግኘት ላይ…",
+  "@gettingYourLocation": {
+    "description": "Spinner message while GPS is fetching"
+  },
+  "updateMyLocation": "ቦታዬን አዘምን",
+  "@updateMyLocation": {
+    "description": "Location button when already captured"
+  },
+  "useMyCurrentLocation": "የአሁኑን ቦታዬን ተጠቀም",
+  "@useMyCurrentLocation": {
+    "description": "Location button before capture"
+  },
+  "gpsCaptured": "GPS ተይዟል · {lat}፣ {lng}",
+  "@gpsCaptured": {
+    "description": "Chip showing captured coordinates",
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNameHint": "ለምሳሌ፡ አዲስ አበባ፣ ቦሌ",
+  "@locationNameHint": {
+    "description": "Location name text field hint"
+  },
+  "locationEditHint": "መለያውን ለማስተካከል መስኩን ይንኩ — GPS መጋጠሚያዎች እንዳሉ ይቆያሉ።",
+  "@locationEditHint": {
+    "description": "Hint shown under the location field when GPS is captured"
+  },
+  "locationAttachHint": "GPS ለማያያዝ ከላይ ያለውን ቁልፍ ይንኩ፣ ወይም ቦታ በእጅ ይተይቡ።",
+  "@locationAttachHint": {
+    "description": "Hint shown under the location field when no GPS yet"
+  },
+  "postRequest": "ጥያቄ ይለጥፉ",
+  "@postRequest": {
+    "description": "Post request button and FAB label"
+  },
+  "titleTooShort": "ርዕስ ቢያንስ 3 ፊደሎች መሆን አለበት",
+  "@titleTooShort": {
+    "description": "Validation error snackbar"
+  },
+  "addDescriptionPrompt": "እባክዎ አጭር መግለጫ ያክሉ",
+  "@addDescriptionPrompt": {
+    "description": "Validation error snackbar"
+  },
+  "pickCategoryPrompt": "ምድብ ይምረጡ",
+  "@pickCategoryPrompt": {
+    "description": "Validation error snackbar"
+  },
+  "budgetRangeInvalid": "ዝቅተኛ በጀት ከከፍተኛ በጀት መብለጥ አይችልም",
+  "@budgetRangeInvalid": {
+    "description": "Validation error snackbar"
+  },
+  "requestPostedSuccess": "ጥያቄው ተለጥፏል — ተመሳሳይ ሻጮች ተመልክተዋል ✅",
+  "@requestPostedSuccess": {
+    "description": "Success snackbar after posting a request"
+  },
+  "turnOnLocation": "እባክዎ የመሣሪያዎን ቦታ አገልግሎት ያብሩ፣ ከዚያ እንደገና ይሞክሩ።",
+  "@turnOnLocation": {
+    "description": "Location service disabled snackbar"
+  },
+  "locationPermissionDenied": "የቦታ ፈቃድ ተከልክሏል።",
+  "@locationPermissionDenied": {
+    "description": "Permission denied snackbar"
+  },
+  "locationPermissionBlocked": "የቦታ ፈቃድ ታግዷል። በመተግበሪያ ቅንብሮች ውስጥ ያብሩት።",
+  "@locationPermissionBlocked": {
+    "description": "Permission permanently denied snackbar"
+  },
+  "locationCaptured": "ቦታ ተይዟል 📍",
+  "@locationCaptured": {
+    "description": "Success snackbar after GPS capture"
+  },
+  "locationServicesDisabled": "የቦታ አገልግሎቶች ጠፍተዋል።",
+  "@locationServicesDisabled": {
+    "description": "Geolocator exception snackbar"
+  },
+  "locationTimeout": "ቦታውን በሰዓቱ ማግኘት አልተቻለም። ክፍት ቦታ ይሂዱ እና እንደገና ይሞክሩ።",
+  "@locationTimeout": {
+    "description": "GPS timeout snackbar"
+  },
+  "locationDeniedByUser": "ፈቃድ ተከልክሏል። ቦታ አልተያዘም።",
+  "@locationDeniedByUser": {
+    "description": "Permission exception snackbar"
+  },
+  "locationError": "የቦታ ስህተት: {error}",
+  "@locationError": {
+    "description": "Generic location error snackbar",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wantedBoard": "የፍላጎት ሰሌዳ",
+  "@wantedBoard": {
+    "description": "Title of WantedBoardScreen"
+  },
+  "wantedBoardSubtitle": "ሰዎች ምን እንደሚፈልጉ ይመልከቱ",
+  "@wantedBoardSubtitle": {
+    "description": "Subtitle of WantedBoardScreen"
+  },
+  "browse": "ያስሱ",
+  "@browse": {
+    "description": "Browse tab label"
+  },
+  "myRequests": "የእኔ ጥያቄዎች",
+  "@myRequests": {
+    "description": "My Requests tab label"
+  },
+  "myReplies": "የእኔ ምላሾች",
+  "@myReplies": {
+    "description": "My Replies tab label"
+  },
+  "loadingRequests": "ጥያቄዎችን በመጫን ላይ…",
+  "@loadingRequests": {
+    "description": "Loading message"
+  },
+  "noRequestsYet": "እስካሁን ጥያቄዎች የሉም",
+  "@noRequestsYet": {
+    "description": "Empty state title"
+  },
+  "noRepliesYet": "እስካሁን ምላሾች የሉም",
+  "@noRepliesYet": {
+    "description": "Empty state title"
+  },
+  "nobodyAskingYet": "እስካሁን ማንም አልጠየቀም",
+  "@nobodyAskingYet": {
+    "description": "Empty state title"
+  },
+  "tapPostRequestHint": "ሻጮች ምን እንደሚፈልጉ ለመንገር \"ጥያቄ ይለጥፉ\" ን ይንኩ።",
+  "@tapPostRequestHint": {
+    "description": "Empty state hint for My Requests"
+  },
+  "browseBoardHint": "ሰሌዳውን ያስሱ እና ለክፍት ጥያቄዎች ምላሽ ይስጡ።",
+  "@browseBoardHint": {
+    "description": "Empty state hint for My Replies"
+  },
+  "boardQuietHint": "ሰሌዳው ጸጥ ይላል። የመጀመሪያው ይሁኑ።",
+  "@boardQuietHint": {
+    "description": "Empty state hint for Browse"
+  },
+  "request": "ጥያቄ",
+  "@request": {
+    "description": "AppBar title of RequestDetailScreen"
+  },
+  "acceptThisReply": "ይህን ምላሽ ይቀበሉ?",
+  "@acceptThisReply": {
+    "description": "Accept confirmation title"
+  },
+  "acceptReplyBody": "ሌላኛው ሰው ይመለከታል እና ለመጨረሻ ለማድረግ ውይይት ይከፈታል።",
+  "@acceptReplyBody": {
+    "description": "Accept confirmation body"
+  },
+  "accept": "ተቀበል",
+  "@accept": {
+    "description": "Accept button label"
+  },
+  "replyAcceptedSuccess": "ምላሽ ተቀብሏል — ውይይት በመክፈት ላይ 🎉",
+  "@replyAcceptedSuccess": {
+    "description": "Success snackbar after accepting a reply"
+  },
+  "replyWithdrawn": "ምላሽ ተሰርዟል",
+  "@replyWithdrawn": {
+    "description": "Success snackbar after withdrawing reply"
+  },
+  "respondToRequest": "ለዚህ ጥያቄ ምላሽ ይስጡ",
+  "@respondToRequest": {
+    "description": "Primary CTA for non-author"
+  },
+  "pickBestOffer": "ምርጥ ቅናሹን ይምረጡ",
+  "@pickBestOffer": {
+    "description": "Header above replies for author"
+  },
+  "replyCount": "{count, plural, =0{እስካሁን ምላሾች የሉም} =1{1 ምላሽ} other{{count} ምላሾች}}",
+  "@replyCount": {
+    "description": "Reply count with plural",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noRepliesPullToRefresh": "እስካሁን ምላሾች የሉም። ተመሳሳይ ሻጮች ተመልክተዋል — ለማደስ ወደታች ይጎትቱ።",
+  "@noRepliesPullToRefresh": {
+    "description": "Empty replies hint for author"
+  },
+  "yourReply": "የእርስዎ ምላሽ",
+  "@yourReply": {
+    "description": "Section label for own reply"
+  },
+  "replyAcceptedBanner": "ምላሽ ተቀብሏል — ስምምነት በሂደት ላይ ነው።",
+  "@replyAcceptedBanner": {
+    "description": "Banner for closed request"
+  },
+  "withdrawMyReply": "ምላሼን ሰርዝ",
+  "@withdrawMyReply": {
+    "description": "Button to withdraw own reply"
+  },
+  "replyToRequest": "ለጥያቄ ምላሽ ይስጡ",
+  "@replyToRequest": {
+    "description": "Reply bottom sheet title"
+  },
+  "requesterWillBeNotified": "ጠያቂው ይመለከታል።",
+  "@requesterWillBeNotified": {
+    "description": "Reply bottom sheet subtitle"
+  },
+  "attachProductOptional": "ምርት ያያዙ (አማራጭ)",
+  "@attachProductOptional": {
+    "description": "Product picker label"
+  },
+  "noAvailableProductsMessage": "ያሉ ምርቶች የሉም — ምላሹ መልእክት ብቻ ይሆናል።",
+  "@noAvailableProductsMessage": {
+    "description": "Hint when user has no available products"
+  },
+  "askPriceOptional": "የሚጠይቁት ዋጋ (ብር፣ አማራጭ)",
+  "@askPriceOptional": {
+    "description": "Price field hint"
+  },
+  "replyMessageHint": "መልእክትዎን ይጻፉ…",
+  "@replyMessageHint": {
+    "description": "Message field hint in reply sheet"
+  },
+  "sendReply": "ምላሽ ላክ",
+  "@sendReply": {
+    "description": "Send button in reply sheet"
+  },
+  "loading": "በመጫን ላይ…",
+  "@loading": {
+    "description": "Generic loading"
+  },
+  "offers": "ቅናሾች: {title}",
+  "@offers": {
+    "description": "Label for attached product in a reply",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "replySentSuccess": "ምላሽ ተልኳል ✅",
+  "@replySentSuccess": {
+    "description": "Success snackbar after replying"
+  },
+  "postedBy": "በ{name}",
+  "@postedBy": {
+    "description": "Author byline",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "etbAmount": "ብር {amount}",
+  "@etbAmount": {
+    "description": "ETB amount label",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "etbRange": "ብር {min} – {max}",
+  "@etbRange": {
+    "description": "Budget range",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "etbMinPlus": "ብር {min}+",
+  "@etbMinPlus": {
+    "description": "Minimum budget",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "etbUpTo": "እስከ ብር {max}",
+  "@etbUpTo": {
+    "description": "Maximum budget",
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "statusOpen": "ክፍት",
+  "@statusOpen": {
+    "description": "Request status OPEN"
+  },
+  "statusClosed": "ተዘግቷል",
+  "@statusClosed": {
+    "description": "Request status CLOSED"
+  },
+  "statusFulfilled": "ተጠናቅቋል",
+  "@statusFulfilled": {
+    "description": "Request status FULFILLED"
+  },
+  "statusExpired": "ጊዜው አልፎበታል",
+  "@statusExpired": {
+    "description": "Request status EXPIRED"
+  },
+  "statusCancelled": "ተሰርዟል",
+  "@statusCancelled": {
+    "description": "Request status CANCELLED"
+  },
+  "replyPendingStatus": "በመጠባበቅ ላይ",
+  "@replyPendingStatus": {
+    "description": "Reply status PENDING"
+  },
+  "replyAcceptedStatus": "ተቀብሏል",
+  "@replyAcceptedStatus": {
+    "description": "Reply status ACCEPTED"
+  },
+  "replyRejectedStatus": "ተከልክሏል",
+  "@replyRejectedStatus": {
+    "description": "Reply status REJECTED"
+  },
+  "replyWithdrawnStatus": "ተሰርዟል",
+  "@replyWithdrawnStatus": {
+    "description": "Reply status WITHDRAWN"
+  },
+  "premiumUpgradeTitle": "እቅድዎን ያሻሽሉ",
+  "premiumPickSubtitle": "ለልጥፍ ፍላጎትዎ የሚስማማውን እቅድ ይምረጡ።",
+  "premiumSectionDaily": "ፈጣን ጭማሪ",
+  "premiumSectionCredits": "የልጥፍ ጥቅሎች",
+  "premiumSectionPro": "PRO አባልነት",
+  "premiumMaybeLater": "ምናልባት በኋላ",
+  "premiumFallbackBanner": "ነባሪ ዋጋዎች እየታዩ ነው — ለማደስ ይገናኙ።",
+  "planDailyPass": "የቀን ማለፊያ",
+  "planDailyPassDesc": "ዛሬ 10 ልጥፎች · እኩለ ሌሊት ያበቃል",
+  "planCredit100": "100 ልጥፎች",
+  "planCredit100Desc": "ጊዜው አያልቅም · በቀን 2 ብቻ",
+  "planCredit500": "500 ልጥፎች",
+  "planCredit500Desc": "ጊዜው አያልቅም · በቀን 2 ብቻ",
+  "planCredit1000": "1000 ልጥፎች",
+  "planCredit1000Desc": "ጊዜው አያልቅም · በቀን 2 ብቻ",
+  "planMonthlyPro": "PRO · 30 ቀናት",
+  "planMonthlyProDesc": "60 ልጥፎች · በቀን 2 ብቻ",
+  "planYearlyPro": "PRO · 1 ዓመት",
+  "planYearlyProDesc": "720 ልጥፎች · በቀን 2 ብቻ",
+  "badgeSave20": "20% ቆጥብ",
+  "badgeSave16": "16% ቆጥብ",
+  "badgeBestValue": "ምርጥ ዋጋ",
+  "premiumCompletePayment": "ክፍያዎን ያጠናቅቁ",
+  "premiumUpdatesAutomatically": "ከተከፈለ በኋላ ይህ ገጽ በራሱ ይዘምናል።",
+  "premiumScanWith": "በቴሌብር፣ CBE ወይም Chapa ይቃኙ",
+  "premiumOpenCheckout": "የChapa ክፍያ ይክፈቱ",
+  "premiumCopyLink": "የክፍያ አገናኝ ይቅዱ",
+  "premiumLinkCopied": "የክፍያ አገናኝ ተቀድቷል",
+  "premiumWaiting": "ክፍያ በመጠበቅ ላይ…",
+  "premiumStep1": "በሌላ ስልክ ቴሌብር ወይም Chapa ይክፈቱ",
+  "premiumStep2": "ከላይ ያለውን QR ይቃኙ ወይም ክፍያ ይክፈቱ የሚለውን ይንኩ",
+  "premiumStep3": "ክፍያውን ያረጋግጡ — ይህ ገጽ በራሱ ይዘምናል",
+  "premiumPaidTitle": "ክፍያ ተረጋግጧል!",
+  "premiumPaidSubtitle": "አዲሱ እቅድዎ አሁን በመለያዎ ላይ ንቁ ነው።",
+  "premiumFailedTitle": "ክፍያ አልተሳካም",
+  "premiumExpiredTitle": "QR ጊዜው አልፏል",
+  "premiumWindowExpired": "የክፍያ ጊዜው አልፏል።",
+  "premiumTryAgain": "እንደገና ይሞክሩ",
+  "premiumChooseAnotherPlan": "ሌላ እቅድ ይምረጡ",
+  "premiumClose": "ዝጋ",
+  "limitToMyArea": "ምላሾችን በአካባቢዬ ብቻ ገድብ",
+  "limitToMyAreaHint": "ከዚህ ቦታ ~50 ኪሜ ርቀት ውስጥ ያሉ ሰዎች ብቻ ምላሽ መስጠት ይችላሉ።",
+  "locationRequiredToReply": "ይህ ጥያቄ ለተወሰነ አካባቢ ብቻ ተገድቧል። ለመመለስ እባክዎ የአካባቢ ተደራሽነትን ያንቁ።",
+  "locationWillBeShared": "ግምታዊው አካባቢዎ በአቅራቢያዎ መሆንዎን ለማረጋገጥ ለጠያቂው ይጋራል።",
+  "loadMore": "ተጨማሪ ጫን",
+  "introDiscoverTitle": "ንምልውዋጥ ዝኾኑ ነገራት ድለዩ",
+  "introDiscoverBody": "ኣብ ጥቓኻ ዘለዉ ነገራት ኣርእዮም፡ ምስ ኣብ ኣለካ ነገር ዝሰማማዕ ረኽቡ።",
+  "introWantedTitle": "እቲ እትደሊዮ ኣገልግል",
+  "introWantedBody": "እቲ እትደሊዮ ነገር ኣሕቲ ወይ ኣብ ጥቓኻ ዘለዉ ሕቶታት ድለይ፡ እቲ ዝበለጸ ምልውዋጥ ክትረኽብ።",
+  "introChatTitle": "ተዛረቡን ምልውዋጥ ግበሩ",
+  "introChatBody": "ዝርዝር ተዛረቡ፡ ምልውዋጥ ተስማማዕን ንውሕስነት ተራኸቡ።",
+  "introSkip": "ወግዒ",
+  "introNext": "ቀጻሊ",
+  "introStart": "ጀምር",
+  "plansAndPayments": "ዕቅባትን ክፍሊታትን",
+  "paymentHistory": "ታሪኽ ክፍሊት",
+  "noPaymentsYet": "ክፍሊት ገና የለን",
+  "paymentHistoryEmptyMessage": "ዝተወዳእካዮምን ዳግማዊ ዝጽበቡን ዕቅባት ኣቕዲሞም ኣብዚ ይርአ።",
+  "explorePlans": "ዕቅባት ርአ",
+  "currentPlan": "እዋናዊ ዕቅብ",
+  "dateUnavailable": "ዕለት ኣይተረኸበን",
+  "deletePostConfirm": "እዚ ልኡኽ ክትድምስሶዮ ትደሊ ዲኻ?",
+  "deletePostBody": "\"{title}\" ብቋሚ ክወገድ እዩ።",
+  "@deletePostBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "postDeleted": "ልኡኽ ተደምሲሱ",
+  "myPosts": "ዝተለጠፍኩዮም",
+  "allPosts": "ኩሎም ልኡኽታት",
+  "edit": "ኣርትዖ",
+  "delete": "ደምስስ",
+  "viewMatches": "ምውዳባታት ርአ",
+  "matched": "ተዛመደ",
+  "matchesFound": "{count, plural, one{1 ምውዳብ ተረኺቡ} other{{count} ምውዳባታት ተረኺቡ}}",
+  "@matchesFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editDeleteAvailableHint": "ምእራምን ምድምሳስን ንዝርከቡ ልኡኽታት ጥራይ ይከኣል።",
+  "noPostsYet": "ልኡኽ ገና የለን",
+  "myPostsEmptyMessage": "ኣቕሓታትካን ዝተገብረ ንምውዳብ እንቅስቃሴኣቶምን ኣብዚ ይረኽበ።",
+  "postCount": "{count, plural, one{1 ልኡኽ} other{{count} ልኡኽታት}}",
+  "@postCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "availableForMatching": "{count} ንምውዳብ ዝተዳለወ",
+  "@availableForMatching": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "matchActivityLoadError": "ንጥፈት ምውዳብ ክድፍኣ ኣይከኣለን: {error}",
+  "@matchActivityLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "matchActivityUnavailable": "ንጥፈት ምውዳብ ኣይርከብን። ኣብ ላዕሊ እንደገና ፈትኑ።",
+  "noMatchesForPosts": "ንእንተዘለካዮም ልኡኽታት ገና ምውዳብ የለን።",
+  "noPostsToShow": "ዝርአ ልኡኽ የለን።",
+  "untitledPost": "ዘይሰየመ ልኡኽ",
+  "searchChatsHint": "ሰባት፡ ነገራት ወይ መልእክታት ድለዩ",
+  "clearSearch": "ፍቱል ኣላግስ",
+  "allItems": "ኩሎም",
+  "unread": "ዘይተነበብዎ",
+  "active": "ንጡፍ",
+  "closed": "ዕጹው",
+  "menu": "ሜኑ",
+  "unlockAllMatches": "ኩሎም ምውዳባታት ኣኽፍት",
+  "resendCode": "ኮድ እንደገና ስደድ",
+  "photoNumber": "ፎቶ {number}",
+  "@photoNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "offerTradeForProduct": "እቲ ምልዋዊኻ ን\"{title}\" ኣቕርቦ",
+  "@offerTradeForProduct": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseProductToOffer": "እንተ ክትበል ምልዋጥ ዝኾን ነገር ምረጽ",
+  "loadMyProductsFailed": "እቲ ነገርኻ ክድፍኦ ኣይከኣለን: {error}",
+  "@loadMyProductsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "messageOptional": "መልእክቲ (ኣማራጭ)",
+  "offerNoteHint": "ንኻልእ ሰብ መጻሕፍቲ ጽሓፍ...",
+  "noProductsAvailable": "ዝርከብ ነገር የለን",
+  "needProductToOffer": "ንሓደ ቅናዕ ንምልዋጥ እንተ ወሓደ ሓደ ዝርከብ ነገር የድሊ።",
+  "cancelPayment": "ክፍሊት ሰርዝ",
+  "checkoutLoadFailed": "ናይ ክፍሊት መስነ ክድፍኦ ኣይከኣለን",
+  "checkInternetAndRetry": "ናይ መስርሕ ሓበሬታ ኣረጋግጽን እንደገና ፈትን።",
+  "imageLoadFailed": "ምስሊ ክድፍኦ ኣይከኣለን",
+  "yourAccount": "ናይካ መለለይ",
+  "explore": "ድለይ",
+  "settings": "ቅጥዕታት",
+  "matchedItemsSubtitle": "ምስ ዝለጠፍካዮም ነገራት ዝዛመዱ ነገራት ርአ",
+  "upgradeToPostAnotherItem": "ካልእ ነገር ንምልኣኽ ዕቅብካ ኣሻሽል",
+  "shareSwapItem": "ንምልዋጥ ዝተወደእካዮ ነገር ኣጋርኡ",
+  "managePostsSubtitle": "ልኡኽታትን ምውዳባታትን ኣስተዳድር",
+  "seeWantedRequests": "ሰባት እንታይ ከምዝደልዩ ርአ",
+  "activeConversations": "ናይካ ንቁሓት ዝኾኑ ውይይታት ባርተር",
+  "viewPlanPaymentHistory": "ዕቅብካን ታሪኽ ክፍሊትካን ርአ",
+  "syncMatchesProfile": "ምውዳባታትካን መግለጺኻን ኣስማምዕ",
+  "themeSaveFailed": "ቅያር መሳልቲ ክድሕን ኣይከኣለን: {error}",
+  "@themeSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCheckEmail": "ኢመይልኻ ኣረጋግጽ",
+  "otpCodeSentTo": "ናይ 6 ኣሃዝ ኮድ ናብ\n{email} ሰደድናዮ",
+  "@otpCodeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "ናይ ምርግጋጽ ኮድ",
+  "verifyContinue": "ኣረጋግጽን ቀጽል",
+  "devOtpHint": "Dev mode: ኮድ ኣይተሰደደን። ዝኾነ ናይ 6 ኣሃዝ ኮድ ተጠቐም።",
+  "invalidOtpCode": "ናይ 6 ኣሃዝ ኮድ ኣእትው",
+  "loadingBarter": "Barterኻ የኣልኢ ኣሎና",
+  "getMoreFromBarter": "ካብ Barter ተወሳኺ ተረኺብ",
+  "managePlan": "ዕቅብ ኣስተዳድር"
+}

@@ -8,16 +8,13 @@ class RequestCard extends ConsumerWidget {
   final Map<String, dynamic> request;
   final VoidCallback onTap;
 
-  const RequestCard({
-    super.key,
-    required this.request,
-    required this.onTap,
-  });
+  const RequestCard({super.key, required this.request, required this.onTap});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
     final primary = AppColors.primary;
+    final colors = Theme.of(context).colorScheme;
 
     final author = request['author'] as Map<String, dynamic>?;
     final authorName = (author?['name'] as String?)?.trim() ?? 'Someone';
@@ -47,7 +44,7 @@ class RequestCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
-        color: AppColors.white,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(14),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -96,10 +93,10 @@ class RequestCard extends ConsumerWidget {
                         authorName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
-                          color: AppColors.text,
+                          color: colors.onSurface,
                         ),
                       ),
                     ),
@@ -115,10 +112,10 @@ class RequestCard extends ConsumerWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.text,
+                    color: colors.onSurface,
                     height: 1.3,
                   ),
                 ),
@@ -128,9 +125,9 @@ class RequestCard extends ConsumerWidget {
                     description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppColors.textMuted,
+                      color: colors.onSurfaceVariant,
                       height: 1.35,
                     ),
                   ),
@@ -176,15 +173,15 @@ class RequestCard extends ConsumerWidget {
                         Icon(
                           Icons.payments_outlined,
                           size: 12,
-                          color: AppColors.textMuted,
+                          color: colors.onSurfaceVariant,
                         ),
                         const SizedBox(width: 3),
                         Text(
                           _budgetLabel(budgetMin, budgetMax),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.text,
+                            color: colors.onSurface,
                           ),
                         ),
                       ],
@@ -196,7 +193,7 @@ class RequestCard extends ConsumerWidget {
                         Icon(
                           Icons.place_outlined,
                           size: 12,
-                          color: AppColors.textMuted,
+                          color: colors.onSurfaceVariant,
                         ),
                         const SizedBox(width: 3),
                         Expanded(
@@ -204,9 +201,9 @@ class RequestCard extends ConsumerWidget {
                             location,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.textMuted,
+                              color: colors.onSurfaceVariant,
                             ),
                           ),
                         ),
@@ -238,7 +235,7 @@ class RequestCard extends ConsumerWidget {
                             size: 10,
                             color: replyCount > 0
                                 ? primary
-                                : AppColors.textMuted,
+                                : colors.onSurfaceVariant,
                           ),
                           const SizedBox(width: 3),
                           Text(
@@ -248,7 +245,7 @@ class RequestCard extends ConsumerWidget {
                               fontWeight: FontWeight.w700,
                               color: replyCount > 0
                                   ? primary
-                                  : AppColors.textMuted,
+                                  : colors.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -258,9 +255,9 @@ class RequestCard extends ConsumerWidget {
                     if (created != null)
                       Text(
                         _timeAgo(created, t),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
-                          color: AppColors.textMuted,
+                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     const SizedBox(width: 4),
@@ -333,13 +330,14 @@ class _StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final (label, color) = switch (status) {
       'OPEN' => ('OPEN', AppColors.primary),
       'CLOSED' => ('CLOSED', const Color(0xFF2E7D32)),
       'FULFILLED' => ('DONE', const Color(0xFF2E7D32)),
-      'EXPIRED' => ('EXPIRED', AppColors.textMuted),
+      'EXPIRED' => ('EXPIRED', colors.onSurfaceVariant),
       'CANCELLED' => ('CANCELLED', AppColors.error),
-      _ => (status, AppColors.textMuted),
+      _ => (status, colors.onSurfaceVariant),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

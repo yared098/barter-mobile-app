@@ -1,5 +1,7 @@
 // lib/widgets/image_gallery.dart
 import 'package:flutter/material.dart';
+
+import '../l10n/app_localizations.dart';
 import '../theme.dart';
 
 /// Full-screen swipeable gallery. Tap the X or swipe down to close.
@@ -7,11 +9,7 @@ class ImageGallery extends StatefulWidget {
   final List<String> images;
   final int initialIndex;
 
-  const ImageGallery({
-    super.key,
-    required this.images,
-    this.initialIndex = 0,
-  });
+  const ImageGallery({super.key, required this.images, this.initialIndex = 0});
 
   @override
   State<ImageGallery> createState() => _ImageGalleryState();
@@ -36,6 +34,7 @@ class _ImageGalleryState extends State<ImageGallery> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
@@ -68,13 +67,20 @@ class _ImageGalleryState extends State<ImageGallery> {
                     child: CircularProgressIndicator(color: Colors.white),
                   );
                 },
-                errorBuilder: (_, __, ___) => const Center(
+                errorBuilder: (_, __, ___) => Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.broken_image_outlined, color: Colors.white, size: 48),
-                      SizedBox(height: 12),
-                      Text('Failed to load image', style: TextStyle(color: Colors.white)),
+                      const Icon(
+                        Icons.broken_image_outlined,
+                        color: Colors.white,
+                        size: 48,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        t.imageLoadFailed,
+                        style: const TextStyle(color: Colors.white),
+                      ),
                     ],
                   ),
                 ),
