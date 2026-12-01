@@ -23,6 +23,7 @@ Flutter mobile client for **Barter Ethio** — a peer-to-peer barter exchange pl
 - [Testing](#testing)
 - [Common Issues](#common-issues)
 - [Build & Release](#build--release)
+- [Release hardening](#release-hardening)
 - [Roadmap](#roadmap)
 
 ---
@@ -104,3 +105,22 @@ The mobile app is a thin client — all business logic lives in the NestJS backe
 ---
 
 ## Architecture
+
+The mobile app is a client. Authentication, authorization, and sensitive
+business rules must be enforced by the backend.
+
+## Release hardening
+
+Build an obfuscated, minified Android App Bundle with:
+
+```sh
+./tool/build_release.sh
+```
+
+The script requires Android release signing configuration in
+`android/key.properties`. Keep the generated Dart symbol directory private and
+back it up securely; it is needed to symbolicate release crash reports. Never
+ship passwords, signing keys, or other confidential credentials in the app:
+client-side assets and configuration can be extracted from a mobile package.
+The release script also rejects enabled development helpers or test login
+credentials in `.env`, which Flutter bundles as an asset.

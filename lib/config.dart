@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// Central configuration. Values come from `.env`.
@@ -29,7 +30,7 @@ class AppConfig {
   // Dev toggles
   // ─────────────────────────────────────────────
   static bool get showDevHelpers =>
-      dotenv.env['SHOW_DEV_HELPERS']?.toLowerCase() == 'true';
+      !kReleaseMode && dotenv.env['SHOW_DEV_HELPERS']?.toLowerCase() == 'true';
 
   static String get devTestEmail =>
       dotenv.env['DEV_TEST_EMAIL'] ?? 'test@barter.local';
