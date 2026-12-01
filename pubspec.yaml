@@ -55,16 +55,22 @@ flutter:
     - assets/logo.jpg
     - .env
     - assets/splash_icon.png
+    - assets/native.png
 
 
 # ─── Native splash screen config ───
 flutter_native_splash:
-  color: "#00A86B"
-  image: assets/splash_icon.png
+  color: "#F5F8F6"
+  image: assets/native.png
 
-  color_dark: "#00A86B"
-  image_dark: assets/splash_icon.png
+  color_dark: "#0D1410"
+  image_dark: assets/native.png
 
   android: true
   ios: true
   web: false
+  android_12:
+    color: "#F5F8F6"
+    image: assets/native.png
+    color_dark: "#0D1410"
+    image_dark: assets/native.png

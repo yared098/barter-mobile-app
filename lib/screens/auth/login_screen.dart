@@ -107,7 +107,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     await _navigateAfterAuth();
   }
 
-  void _showLanguageSheet() {
+  void _showLanguageSheet(BuildContext context) {
     showLanguagePickerSheet(context);
   }
 
@@ -115,210 +115,236 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final currentLang = ref.watch(localeProvider).languageCode;
-    final langLabel = supportedLanguages
-        .firstWhere(
-          (language) => language['code'] == currentLang,
-          orElse: () => supportedLanguages.first,
-        )['name']!;
+    final langLabel = supportedLanguages.firstWhere(
+      (language) => language['code'] == currentLang,
+      orElse: () => supportedLanguages.first,
+    )['name']!;
 
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      resizeToAvoidBottomInset: true,
-      body: Stack(
-        children: [
-          // ══════ Soft green glow behind logo ══════
-          Positioned(
-            top: -60,
-            left: 0,
-            right: 0,
-            height: 340,
-            child: IgnorePointer(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: const Alignment(0, -0.3),
-                    radius: 1.1,
-                    colors: [
-                      AppColors.primaryLight,
-                      AppColors.primaryLight.withValues(alpha: 0.35),
-                      AppColors.white.withValues(alpha: 0),
-                    ],
-                    stops: const [0.0, 0.55, 1.0],
-                  ),
-                ),
-              ),
-            ),
-          ),
+    return Theme(
+      data: AppTheme.dark,
+      child: Builder(
+        builder: (context) {
+          final colors = Theme.of(context).colorScheme;
 
-          // ══════ Content ══════
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final h = constraints.maxHeight;
-                final isCompact = h < 700;
-
-                final gapL = isCompact ? 22.0 : 30.0;
-                final gapM = isCompact ? 14.0 : 18.0;
-                final gapS = isCompact ? 10.0 : 12.0;
-                final logoSize = isCompact ? 64.0 : 76.0;
-                final titleSize = isCompact ? 24.0 : 28.0;
-                final subtitleSize = isCompact ? 13.5 : 14.5;
-
-                return SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: h),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 420),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: isCompact ? 16 : 20,
-                          ),
-                          child: _AnimatedEntrance(
-                            child: Form(
-                              key: _formKey,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  // ══════ HEADER: Logo + Language chip ══════
-                                  Row(
-                                    children: [
-                                      _Logo(size: logoSize),
-                                      const Spacer(),
-                                      _LanguageChip(
-                                        label: langLabel,
-                                        onTap: _showLanguageSheet,
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: gapL),
-
-                                  // ══════ HEADLINE ══════
-                                  Text(
-                                    t.welcome,
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: titleSize,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.text,
-                                      letterSpacing: -0.6,
-                                      height: 1.15,
-                                    ),
-                                  ),
-                                  SizedBox(height: gapS),
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                    ),
-                                    child: Text(
-                                      t.signInToContinue,
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontSize: subtitleSize,
-                                        color: AppColors.textMuted,
-                                        height: 1.5,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(height: gapL),
-
-                                  // ══════ EMAIL ══════
-                                  _FloatingField(
-                                    label: t.email,
-                                    hint: t.emailHint,
-                                    controller: _emailCtrl,
-                                    keyboardType: TextInputType.emailAddress,
-                                    textInputAction: TextInputAction.next,
-                                    validator: (v) {
-                                      final value = (v ?? '').trim();
-                                      if (value.isEmpty) return t.emailRequired;
-                                      final re =
-                                          RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
-                                      if (!re.hasMatch(value)) {
-                                        return t.emailInvalid;
-                                      }
-                                      return null;
-                                    },
-                                  ),
-                                  SizedBox(height: gapS),
-
-                                  // ══════ PASSWORD ══════
-                                  _FloatingField(
-                                    label: t.password,
-                                    hint: t.passwordHint,
-                                    controller: _passwordCtrl,
-                                    obscure: _obscure,
-                                    textInputAction: TextInputAction.done,
-                                    onFieldSubmitted: (_) => _loginWithEmail(),
-                                    validator: (v) {
-                                      if ((v ?? '').isEmpty) {
-                                        return t.passwordRequired;
-                                      }
-                                      if ((v ?? '').length < 6) {
-                                        return t.passwordMinLength;
-                                      }
-                                      return null;
-                                    },
-                                    suffix: IconButton(
-                                      onPressed: () =>
-                                          setState(() => _obscure = !_obscure),
-                                      icon: Icon(
-                                        _obscure
-                                            ? Icons.visibility_off_outlined
-                                            : Icons.visibility_outlined,
-                                        size: 20,
-                                        color: AppColors.textMuted,
-                                      ),
-                                      splashRadius: 20,
-                                      tooltip: _obscure
-                                          ? t.showPassword
-                                          : t.hidePassword,
-                                    ),
-                                  ),
-
-                                  // ══════ ERROR ══════
-                                  if (_error != null) ...[
-                                    SizedBox(height: gapS),
-                                    _ErrorBanner(message: _error!),
-                                  ],
-
-                                  SizedBox(height: gapM),
-
-                                  // ══════ SIGN IN ══════
-                                  _PrimaryButton(
-                                    label: t.signIn,
-                                    loading: _emailLoading,
-                                    onPressed: _loginWithEmail,
-                                  ),
-                                  SizedBox(height: gapL),
-
-                                  // ══════ OR DIVIDER ══════
-                                  _OrDivider(text: t.orContinueWith),
-                                  SizedBox(height: gapM),
-
-                                  // ══════ GOOGLE (single, full-width) ══════
-                                  _GoogleSignInButton(
-                                    loading: _googleLoading,
-                                    disabled: _emailLoading,
-                                    onPressed: _loginWithGoogle,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+          return Scaffold(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            resizeToAvoidBottomInset: true,
+            body: Stack(
+              children: [
+                // ══════ Soft green glow behind logo ══════
+                Positioned(
+                  top: -60,
+                  left: 0,
+                  right: 0,
+                  height: 340,
+                  child: IgnorePointer(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(
+                          center: const Alignment(0, -0.3),
+                          radius: 1.1,
+                          colors: [
+                            colors.primary.withValues(alpha: 0.2),
+                            colors.primary.withValues(alpha: 0.06),
+                            colors.surface.withValues(alpha: 0),
+                          ],
+                          stops: const [0.0, 0.55, 1.0],
                         ),
                       ),
                     ),
                   ),
-                );
-              },
+                ),
+
+                // ══════ Content ══════
+                SafeArea(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final h = constraints.maxHeight;
+                      final isCompact = h < 700;
+
+                      final gapL = isCompact ? 22.0 : 30.0;
+                      final gapM = isCompact ? 14.0 : 18.0;
+                      final gapS = isCompact ? 10.0 : 12.0;
+                      final logoSize = isCompact ? 112.0 : 132.0;
+                      final titleSize = isCompact ? 24.0 : 28.0;
+                      final subtitleSize = isCompact ? 13.5 : 14.5;
+
+                      return SingleChildScrollView(
+                        physics: const ClampingScrollPhysics(),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: h),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 420),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                  vertical: isCompact ? 16 : 20,
+                                ),
+                                child: _AnimatedEntrance(
+                                  child: Form(
+                                    key: _formKey,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        Align(
+                                          alignment: Alignment.centerRight,
+                                          child: _LanguageChip(
+                                            label: langLabel,
+                                            onTap: () =>
+                                                _showLanguageSheet(context),
+                                          ),
+                                        ),
+                                        SizedBox(height: gapM),
+                                        Center(child: _Logo(size: logoSize)),
+                                        SizedBox(height: gapS),
+                                        Text(
+                                          t.tagline,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            fontSize: subtitleSize,
+                                            color: colors.onSurfaceVariant,
+                                            height: 1.5,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        SizedBox(height: gapM),
+
+                                        // ══════ HEADLINE ══════
+                                        Text(
+                                          t.welcome,
+                                          textAlign: TextAlign.center,
+                                          style: TextStyle(
+                                            fontSize: titleSize,
+                                            fontWeight: FontWeight.w800,
+                                            color: colors.onSurface,
+                                            letterSpacing: -0.6,
+                                            height: 1.15,
+                                          ),
+                                        ),
+                                        SizedBox(height: gapS),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                          ),
+                                          child: Text(
+                                            t.signInToContinue,
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: subtitleSize,
+                                              color: colors.onSurfaceVariant,
+                                              height: 1.5,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ),
+                                        SizedBox(height: gapL),
+
+                                        // ══════ EMAIL ══════
+                                        _FloatingField(
+                                          label: t.email,
+                                          hint: t.emailHint,
+                                          controller: _emailCtrl,
+                                          keyboardType:
+                                              TextInputType.emailAddress,
+                                          textInputAction: TextInputAction.next,
+                                          validator: (v) {
+                                            final value = (v ?? '').trim();
+                                            if (value.isEmpty) {
+                                              return t.emailRequired;
+                                            }
+                                            final re = RegExp(
+                                              r'^[\w.+-]+@[\w-]+\.[\w.-]+$',
+                                            );
+                                            if (!re.hasMatch(value)) {
+                                              return t.emailInvalid;
+                                            }
+                                            return null;
+                                          },
+                                        ),
+                                        SizedBox(height: gapS),
+
+                                        // ══════ PASSWORD ══════
+                                        _FloatingField(
+                                          label: t.password,
+                                          hint: t.passwordHint,
+                                          controller: _passwordCtrl,
+                                          obscure: _obscure,
+                                          textInputAction: TextInputAction.done,
+                                          onFieldSubmitted: (_) =>
+                                              _loginWithEmail(),
+                                          validator: (v) {
+                                            if ((v ?? '').isEmpty) {
+                                              return t.passwordRequired;
+                                            }
+                                            if ((v ?? '').length < 6) {
+                                              return t.passwordMinLength;
+                                            }
+                                            return null;
+                                          },
+                                          suffix: IconButton(
+                                            onPressed: () => setState(
+                                              () => _obscure = !_obscure,
+                                            ),
+                                            icon: Icon(
+                                              _obscure
+                                                  ? Icons
+                                                        .visibility_off_outlined
+                                                  : Icons.visibility_outlined,
+                                              size: 20,
+                                              color: colors.onSurfaceVariant,
+                                            ),
+                                            splashRadius: 20,
+                                            tooltip: _obscure
+                                                ? t.showPassword
+                                                : t.hidePassword,
+                                          ),
+                                        ),
+
+                                        // ══════ ERROR ══════
+                                        if (_error != null) ...[
+                                          SizedBox(height: gapS),
+                                          _ErrorBanner(message: _error!),
+                                        ],
+
+                                        SizedBox(height: gapM),
+
+                                        // ══════ SIGN IN ══════
+                                        _PrimaryButton(
+                                          label: t.signIn,
+                                          loading: _emailLoading,
+                                          onPressed: _loginWithEmail,
+                                        ),
+                                        SizedBox(height: gapL),
+
+                                        // ══════ OR DIVIDER ══════
+                                        _OrDivider(text: t.orContinueWith),
+                                        SizedBox(height: gapM),
+
+                                        // ══════ GOOGLE (single, full-width) ══════
+                                        _GoogleSignInButton(
+                                          loading: _googleLoading,
+                                          disabled: _emailLoading,
+                                          onPressed: _loginWithGoogle,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -367,10 +393,7 @@ class _AnimatedEntranceState extends State<_AnimatedEntrance>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _fade,
-      child: SlideTransition(
-        position: _slide,
-        child: widget.child,
-      ),
+      child: SlideTransition(position: _slide, child: widget.child),
     );
   }
 }
@@ -385,35 +408,29 @@ class _Logo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(size * 0.3),
+        color: const Color(0xFFF5F8F6),
+        borderRadius: BorderRadius.circular(size * 0.28),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.20),
-            blurRadius: 24,
-            offset: const Offset(0, 6),
-          ),
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.08),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            color: colors.primary.withValues(alpha: 0.2),
+            blurRadius: 26,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: Center(
-        child: Text(
-          'B',
-          style: TextStyle(
-            fontSize: size * 0.5,
-            fontWeight: FontWeight.w900,
-            color: AppColors.primary,
-            height: 1,
-            letterSpacing: -1,
-          ),
+      padding: EdgeInsets.all(size * 0.04),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.24),
+        child: Image.asset(
+          'assets/native.png',
+          fit: BoxFit.contain,
+          semanticLabel: AppLocalizations.of(context).appName,
         ),
       ),
     );
@@ -432,6 +449,8 @@ class _LanguageChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -440,11 +459,9 @@ class _LanguageChip extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.white,
+            color: colors.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.2),
-            ),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
             boxShadow: [
               BoxShadow(
                 color: AppColors.primary.withValues(alpha: 0.06),
@@ -456,14 +473,14 @@ class _LanguageChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.language, size: 14, color: AppColors.primary),
+              Icon(Icons.language, size: 14, color: colors.primary),
               const SizedBox(width: 5),
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  color: colors.primary,
                 ),
               ),
             ],
@@ -510,21 +527,26 @@ class _FloatingField extends StatelessWidget {
       obscureText: obscure,
       validator: validator,
       onFieldSubmitted: onFieldSubmitted,
-      style: const TextStyle(fontSize: 15, color: AppColors.text),
+      style: TextStyle(
+        fontSize: 15,
+        color: Theme.of(context).colorScheme.onSurface,
+      ),
       decoration: InputDecoration(
+        filled: true,
+        fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
         labelText: label,
         hintText: hint,
-        hintStyle: const TextStyle(
+        hintStyle: TextStyle(
           fontSize: 14,
-          color: AppColors.textSubtle,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
-        labelStyle: const TextStyle(
+        labelStyle: TextStyle(
           fontSize: 14,
-          color: AppColors.textMuted,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
-        floatingLabelStyle: const TextStyle(
+        floatingLabelStyle: TextStyle(
           fontSize: 13,
-          color: AppColors.primary,
+          color: Theme.of(context).colorScheme.primary,
           fontWeight: FontWeight.w600,
         ),
         suffixIcon: suffix,
@@ -534,16 +556,16 @@ class _FloatingField extends StatelessWidget {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.outline),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.outline),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.primary,
             width: 2,
           ),
         ),
@@ -569,6 +591,8 @@ class _PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Container(
       height: 54,
       decoration: BoxDecoration(
@@ -585,19 +609,19 @@ class _PrimaryButton extends StatelessWidget {
         onPressed: loading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: AppColors.white,
+          foregroundColor: colors.onPrimary,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  color: AppColors.white,
+                  color: colors.onPrimary,
                 ),
               )
             : Text(
@@ -623,30 +647,27 @@ class _ErrorBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.error.withValues(alpha: 0.08),
+        color: colors.error.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.error.withValues(alpha: 0.25)),
+        border: Border.all(color: colors.error.withValues(alpha: 0.35)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 1),
-            child: Icon(Icons.error_outline,
-                color: AppColors.error, size: 16),
+            child: Icon(Icons.error_outline, color: colors.error, size: 16),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(
-                color: AppColors.error,
-                fontSize: 13,
-                height: 1.4,
-              ),
+              style: TextStyle(color: colors.error, fontSize: 13, height: 1.4),
             ),
           ),
         ],
@@ -665,22 +686,24 @@ class _OrDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.divider, height: 1)),
+        Expanded(child: Divider(color: colors.outline, height: 1)),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
-              color: AppColors.textMuted,
+              color: colors.onSurfaceVariant,
               fontWeight: FontWeight.w500,
               letterSpacing: 0.2,
             ),
           ),
         ),
-        const Expanded(child: Divider(color: AppColors.divider, height: 1)),
+        Expanded(child: Divider(color: colors.outline, height: 1)),
       ],
     );
   }
@@ -704,18 +727,19 @@ class _GoogleSignInButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isEnabled = !loading && !disabled;
+    final colors = Theme.of(context).colorScheme;
 
     return SizedBox(
       height: 54,
       child: OutlinedButton(
         onPressed: isEnabled ? onPressed : null,
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.white,
-          foregroundColor: AppColors.text,
+          backgroundColor: colors.surfaceContainerHighest,
+          foregroundColor: colors.onSurface,
           side: BorderSide(
             color: isEnabled
-                ? AppColors.border
-                : AppColors.border.withValues(alpha: 0.5),
+                ? colors.outline
+                : colors.outline.withValues(alpha: 0.5),
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -744,8 +768,8 @@ class _GoogleSignInButton extends StatelessWidget {
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: isEnabled
-                          ? AppColors.text
-                          : AppColors.text.withValues(alpha: 0.5),
+                          ? colors.onSurface
+                          : colors.onSurface.withValues(alpha: 0.5),
                       letterSpacing: 0.1,
                     ),
                   ),
